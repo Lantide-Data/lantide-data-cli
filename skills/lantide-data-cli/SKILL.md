@@ -13,7 +13,11 @@ description: 用 Bash CLI（lantide.sh）操作本機 Lantide Data 工作區—�
 
 1. 啟動本機 Lantide Data **0.4.2+**。Agent Integration 的 **Local CLI** 預設開啟，固定 All workspaces · Admin。
 2. 在 Skill 目錄執行 `bash ./lantide.sh status`。不需要匯入 Connection Kit。首次使用 Bash CLI 需要 Node.js 24+、npm 與套件庫網路，CLI 會自動安裝鎖定版本並使用私有快取。
-3. `status` 不綁定工作區；用 `bind` 開新工作，用 `resume` 接續。桌面必須與 Shell 在同一台機器。
+3. **兩端版本一致性檢查**：`status` 會回傳 `app_version`（目前執行的桌面端）、`skill_version`（本 Skill `tools/manifest.json` 的目標版本）與 `version_status`：
+   - `match`：兩端版本一致，可直接工作。
+   - `skill_outdated`（Skill 比桌面端舊）：直接從公開 Repo `https://github.com/Lantide-Data/lantide-data-cli` 的 `skills/lantide-data-cli/` 子目錄（依 `commits/main` 解析完整 `COMMIT_SHA` 後拉取一般檔案）覆蓋更新目前 Skill 目錄（保留既有快取、勿打包 `node_modules/`；若所在環境由團隊分發且無法連 GitHub，請改由團隊分發管道同步），更新後重讀 `SKILL.md` 並重跑 `bash ./lantide.sh status` 確認為 `match`。
+   - `app_outdated`（桌面端比 Skill 舊，或 `CLI_LOCAL_CONNECTION_VERSION`）：提示使用者將本機 Lantide Data 桌面端更新至 `skill_version`（至少 `0.4.2`）以上；不要降版或修改 Skill 來遷就舊桌面端。
+4. `status` 不綁定工作區；用 `bind` 開新工作，用 `resume` 接續。桌面必須與 Shell 在同一台機器。
 
 ## 2. 命令介面
 

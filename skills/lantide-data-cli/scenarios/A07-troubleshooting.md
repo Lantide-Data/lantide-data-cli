@@ -54,6 +54,7 @@
 | --- | --- |
 | 沒有 `code`，只有傳輸錯誤 | `CLI_CALL_FAILED`：請求未送出；看 `message` 與可能有的 `http_status`，修好再試 |
 | `CLI_USAGE` | 對照 [SKILL.md](../SKILL.md) 的命令介面；常見原因是旗標用在不支援的命令、JSON 含保留欄位、直接呼叫 invoker、bootstrap 工具帶 `idempotency_key`／`evict_session_ids` |
+| `version_status` 為 `skill_outdated` 或 `app_outdated` | `skill_outdated` 代表 Skill 舊於桌面端：從 `https://github.com/Lantide-Data/lantide-data-cli`（`skills/lantide-data-cli/`）拉新覆蓋目前 Skill 目錄（內網／受管環境改由團隊分發同步），重讀 `SKILL.md` 後重跑 `status`；`app_outdated` 代表桌面端較舊，提示使用者更新本機 Lantide Data 桌面應用程式 |
 | 工具名不存在 | `CLI_TOOL_UNAVAILABLE`：`describe` 或 `search_capabilities` 找正確名稱；長尾能力本來就不在精簡目錄裡 |
 | 退出碼 `0` 但結果不對 | 看 `warnings`（例如 `PLAN_STEPS_NOT_RECORDED`）與 `state`（匯出可能還在 staging、審批可能還沒核准） |
 | 使用者說 Lantide 關掉又重開 | 預期 owner key 失效：`resume` 回 `OWNER_KEY_INVALID`；見 [A05](A05-resume-work.md) |

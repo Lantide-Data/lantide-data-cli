@@ -33,7 +33,7 @@ export function localConnection() {
   if (!['127.0.0.1','localhost','[::1]'].includes(url.hostname)||url.protocol!=='http:'||url.username||url.password||url.search||url.hash||url.pathname!=='/mcp'||typeof payload.profile_id!=='string'||!/^pc_[a-f0-9]{32}$/.test(payload.profile_id)||!isObject(payload.headers)||!/^Bearer [A-Za-z0-9_-]+$/.test(payload.headers.Authorization||'')) {
     fail('CLI_LOCAL_CONNECTION_INVALID','Expected the desktop-owned loopback Local CLI connection.');
   }
-  return {profileId:payload.profile_id,connection:{url:url.href,headers:{Authorization:payload.headers.Authorization}}};
+  return {profileId:payload.profile_id,appVersion:payload.app_version,connection:{url:url.href,headers:{Authorization:payload.headers.Authorization}}};
 }
 export async function openTransport(connection,timeout) {
   const {createRuntime} = await loadMcporter();

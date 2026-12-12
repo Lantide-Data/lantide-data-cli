@@ -13,10 +13,53 @@ const BOOTSTRAP=new Set(['select_workspace','create_workspace_and_select']);
 const HASH=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const CLI_OPTIONS=new Set(['work','expect-workspace','in','snapshot','source-workspace-id','timeout','args-file']);
 const TOOL=/^[a-z][a-z0-9_]{0,95}$/;
+const SEMVER=/^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+.*)?$/;
 const secretValues=new Set();
 let transport;
 let reportExit=0;
 let requestDispatched=false;
+
+function readSkillVersion() {
+  try {
+    const manifest=JSON.parse(fs.readFileSync(new URL('./tools/manifest.json',import.meta.url),'utf8'));
+    return typeof manifest?.source?.app_version==='string'?manifest.source.app_version:null;
+  } catch { return null; }
+}
+function compareVersion(a,b) {
+  const ma=typeof a==='string'?SEMVER.exec(a.trim()):null;
+  const mb=typeof b==='string'?SEMVER.exec(b.trim()):null;
+  if(!ma||!mb) return null;
+  for(let i=1;i<=3;i++) {
+    const diff=Number(ma[i])-Number(mb[i]);
+    if(diff!==0) return diff>0?1:-1;
+  }
+  const pa=ma[4], pb=mb[4];
+  if(!pa&&!pb) return 0;
+  if(!pa) return 1;
+  if(!pb) return -1;
+  const sa=pa.split('.'), sb=pb.split('.');
+  for(let i=0;i<Math.max(sa.length,sb.length);i++) {
+    if(i>=sa.length) return -1;
+    if(i>=sb.length) return 1;
+    const na=/^\d+$/.test(sa[i]), nb=/^\d+$/.test(sb[i]);
+    if(na&&nb) { const diff=Number(sa[i])-Number(sb[i]); if(diff!==0) return diff>0?1:-1; }
+    else if(na!==nb) return na?-1:1;
+    else if(sa[i]!==sb[i]) return sa[i]>sb[i]?1:-1;
+  }
+  return 0;
+}
+function versionInfo(appVersion) {
+  const skillVersion=readSkillVersion();
+  const cmp=compareVersion(skillVersion,appVersion);
+  const versionStatus=cmp===null?'unknown':cmp===0?'match':cmp<0?'skill_outdated':'app_outdated';
+  return {
+    app_version:appVersion??null,
+    skill_version:skillVersion,
+    version_status:versionStatus,
+    ...(versionStatus==='skill_outdated'?{version_action:'Skill is older than running Lantide Data; update lantide-data-cli from https://github.com/Lantide-Data/lantide-data-cli (skills/lantide-data-cli) or your team distribution channel.'}:{}),
+    ...(versionStatus==='app_outdated'?{version_action:`Lantide Data (${appVersion}) is older than this Skill (${skillVersion}); ask the user to update Lantide Data desktop app.`}:{}),
+  };
+}
 
 function mask(v) {
   if(typeof v==='string') { for(const s of secretValues) if(s) v=v.split(s).join('[redacted]'); return v; }
@@ -152,14 +195,14 @@ async function main(argv) {
           expected(actual,work.workspace); expected(actual,opts['expect-workspace']);
           if(current) fail('CLI_WORK_SWITCH_UNCERTAIN','The old workspace is still selected. Wait for any in-flight switch, then explicitly retry the same switch.');
         }
-        return {...data,profile,work:workName,workspace_id:actual};
+        return {...data,profile,work:workName,workspace_id:actual,...versionInfo(config.appVersion)};
       });
     }
     const data=await checkBound(work,catalog);
     const actual=data?.context_identity?.bound_workspace;
     if(work?.key&&!pending) expected(actual,work.workspace);
     expected(actual,opts['expect-workspace']);
-    return {...data,profile,work:work?.key||pending?workName:null,workspace_id:actual??null,...(pending?{local_transition:{kind:pending.kind,target:pending.target,recovery:'Check resume or repeat the exact original bind if no owner was returned.'}}:{})};
+    return {...data,profile,work:work?.key||pending?workName:null,workspace_id:actual??null,...versionInfo(config.appVersion),...(pending?{local_transition:{kind:pending.kind,target:pending.target,recovery:'Check resume or repeat the exact original bind if no owner was returned.'}}:{})};
   }
   if(cmd==='describe') {
     guardNoOptions(opts,['in','snapshot','source-workspace-id']); expected(work?.workspace,opts['expect-workspace']);
