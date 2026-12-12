@@ -118,7 +118,30 @@ function requireSuccess(result) {
   err.exit=result.exit;
   throw err;
 }
-function getCatalog() { return transport.tools().then(list=>new Map(list.map(x=>[x.name,x]))); }
+function readCachedCatalog(profile,appVersion,url) {
+  let cached;
+  try { cached=readState(`catalog.${profile}.json`); }
+  catch(e) { if(e instanceof CliError&&e.payload?.code==='CLI_PRIVATE_STATE_REQUIRED') throw e; return null; }
+  if(!cached||cached.schema_version!==1||cached.app_version!==(appVersion??null)||cached.url!==url||!Array.isArray(cached.tools)) return null;
+  const map=new Map();
+  for(const item of cached.tools) {
+    if(!isObject(item)||typeof item.name!=='string') return null;
+    map.set(item.name,item);
+  }
+  return map;
+}
+async function fetchCatalog(profile,appVersion,url) {
+  const list=await transport.tools();
+  writeState(`catalog.${profile}.json`,{schema_version:1,app_version:appVersion??null,url,tools:list});
+  return {map:new Map(list.map(x=>[x.name,x])),fresh:true};
+}
+async function getCatalog(profile,appVersion,url,force=false) {
+  if(!force) {
+    const cached=readCachedCatalog(profile,appVersion,url);
+    if(cached) return {map:cached,fresh:false};
+  }
+  return fetchCatalog(profile,appVersion,url);
+}
 async function descriptor(name,work,catalog) {
   if(!catalog.has('search_capabilities')) return null;
   const data=requireSuccess(await raw('search_capabilities',{query:name,limit:10,include_contract:true,...identity(work,catalog.get('search_capabilities')?.inputSchema)}));
@@ -172,7 +195,14 @@ async function main(argv) {
     return finish({data:await transport.guide(params[0]),exit:0});
   }
   transport=await openTransport(config.connection,timeout);
-  const catalog=await getCatalog();
+  let catalogState=await getCatalog(profile,config.appVersion,config.connection.url,cmd==='tools');
+  let catalog=catalogState.map;
+  const refreshCatalog=async()=>{
+    if(catalogState.fresh) return false;
+    catalogState=await fetchCatalog(profile,config.appVersion,config.connection.url);
+    catalog=catalogState.map;
+    return true;
+  };
   if(cmd==='tools') {
     if(params.length) fail('CLI_USAGE','tools accepts no positional arguments.');
     guardNoOptions(opts,['in','snapshot','source-workspace-id']); expected(work?.workspace,opts['expect-workspace']);
@@ -207,8 +237,12 @@ async function main(argv) {
   if(cmd==='describe') {
     guardNoOptions(opts,['in','snapshot','source-workspace-id']); expected(work?.workspace,opts['expect-workspace']);
     if(params.length!==1||!TOOL.test(params[0])) fail('CLI_USAGE','describe TOOL');
-    const name=params[0], direct=catalog.get(name);
-    const cap=await descriptor(name,work,catalog);
+    const name=params[0];
+    let direct=catalog.get(name), cap=await descriptor(name,work,catalog);
+    if(!direct&&!cap&&await refreshCatalog()) {
+      direct=catalog.get(name);
+      cap=await descriptor(name,work,catalog);
+    }
     if(!direct&&!cap) fail('CLI_TOOL_UNAVAILABLE','The tool is not available on this connection.');
     return {status:'ok',tool_name:name,...(direct?{direct}:{}),...(cap?{capability:cap}:{})};
   }
@@ -222,6 +256,7 @@ async function main(argv) {
   if(INVOKERS.has(name)) fail('CLI_USAGE','Call the canonical target tool by name; the CLI chooses the invoker.');
   if(BOOTSTRAP.has(name)) {
     guardNoOptions(opts,['in','snapshot','source-workspace-id']);
+    if(!catalog.has(name)) await refreshCatalog();
     if(!catalog.has(name)) fail('CLI_TOOL_UNAVAILABLE','The bootstrap tool is not available on this profile.');
     if(Object.hasOwn(args,'evict_session_ids')||Object.hasOwn(args,'idempotency_key')) fail('CLI_USAGE','Binding idempotency is managed locally; perform explicit writer eviction in the Lantide GUI.');
     const dest=name==='select_workspace'?args.workspace_id:args.workspace_name?.trim();
@@ -261,11 +296,16 @@ async function main(argv) {
   const target=opts.in;
   if(!target&&(opts.snapshot||opts['source-workspace-id'])) fail('CLI_USAGE','Snapshot identity flags require --in.');
   if(target&&!work?.key) fail('CLI_WORK_MISSING','Cross-workspace snapshot reads require saved bound work.');
-  const direct=catalog.get(name);
-  const cap=target||!direct?await descriptor(name,work,catalog):null;
+  let direct=catalog.get(name);
+  let cap=target||!direct?await descriptor(name,work,catalog):null;
+  if(!direct&&!cap&&await refreshCatalog()) {
+    direct=catalog.get(name);
+    cap=target||!direct?await descriptor(name,work,catalog):null;
+  }
   if(target&&(target===work.workspace||cap?.workspace_read_scope!=='cross_workspace_snapshot'||cap?.direct_only||!catalog.has('invoke_read_capability'))) fail('CLI_CROSS_WORKSPACE_UNAVAILABLE','Use --in for a different workspace on a capability advertised for snapshot reads; do not switch automatically.');
   if(!direct&&!cap) fail('CLI_TOOL_UNAVAILABLE','The exact tool name is not available on this connection.');
   const route=target?'invoke_read_capability':direct?name:cap.invocation==='read'?'invoke_read_capability':cap.invocation==='write'?'invoke_write_capability':name;
+  if(!catalog.has(route)) await refreshCatalog();
   if(!catalog.has(route)) fail('CLI_TOOL_UNAVAILABLE','The selected tool or invocation route is not exposed.');
   if(!work?.key&&!DISCOVERY.has(name)&&!IMPORT.has(name)&&!SKILLS.has(name)) fail('CLI_WORK_MISSING','Specify the original work to resume, or bind a new work explicitly.');
   const bootImport=!work?.key&&IMPORT.has(name);
