@@ -45,6 +45,13 @@ CLI 每次工作呼叫都自動帶 `owner_key` 與 `expected_workspace_id`，所
 
 已保存的 work 不能再 `bind`（`CLI_WORK_EXISTS`）；沒有 key 的 work 不能 `switch` 或 `resume`（`CLI_WORK_MISSING`）。key 遺失、被撤銷或後端重啟後，**要求明確交接**，不要用新的 `bind` 假裝接續。
 
+## 多工作與並行會話（怎麼決定 `--work`）
+
+- **新工作或多個外部 session 並行**：為每個獨立任務指定專屬 `--work <任務或工作區短名>`（例如 `--work sales-q4`），不要共用 `default` 或照抄範例裡的 `review`；需要不干擾桌面當前畫面時，在 `bind`／`switch` 加 `--keep-gui`。
+- **接續或交接既有工作**：必須沿用原本的 `--work` 並先執行 `resume`，不要另起新名稱假裝接續。
+- **遇到 `--work` 已被佔用（`CLI_WORK_EXISTS` 或 `status` 顯示已綁到其他工作區）**：先確認是否為同一份工作；如果不是同一份工作，**絕對不要用 `switch` 搶蓋別人的 work**，直接換一個新的 `--work` 名稱去 `status`／`bind`。
+- **並行寫入限制**：不同 `--work` 綁到**不同工作區**時可安全並行，各自持有獨立 `owner_key`；但**同一個工作區同一時間只允許一個 writer**（第二個會回 `WORKSPACE_OCCUPIED`），若只需查另一個工作區的資料請用 `--in`（[A06](../scenarios/A06-cross-workspace-snapshot-read.md)）。
+
 ## 三件事互不推論
 
 - **工作區選擇**（`bind`／`switch`）：這份工作在哪個資料與安全邊界裡。

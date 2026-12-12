@@ -11,13 +11,15 @@
 
 ## 流程
 
-1. 看目前狀態：
+1. 先決定這次要用的 `--work` 名稱，再看目前狀態：
+   - **新開工作／與其他 session 並行**：自訂專屬 `--work`（如 `--work sales-q4`），不要共用 `default` 或照抄範例的 `review`；不想切換桌面視窗可加上 `--keep-gui`。
+   - **接續舊工作**：沿用原 `--work` 名稱。
 
    ```bash
-   bash ./lantide.sh status --work review
+   bash ./lantide.sh status --work <work_name>
    ```
 
-   `workspace_selection_required: true` 且 `workspace_id` 為 `null` 表示未綁定。這不是權限失敗。
+   `workspace_selection_required: true` 且 `workspace_id` 為 `null` 表示未綁定。這不是權限失敗。若 `status` 顯示該 `--work` 已綁到**別的任務**（`work` 非 `null`），不要用 `switch` 搶走它——換一個新的 `--work` 名稱重新 `status`／`bind`。
 
 2. 用探索讀取比較工作區（不改變綁定、不切 GUI、不讀專案或資料內容）：
 
@@ -62,7 +64,7 @@
 | --- | --- |
 | `WORKSPACE_OCCUPIED`，回 `evictable_sessions` | 向使用者說明是哪個 session（`display_name`、`owner_kind`）佔用；取得同意後，請使用者到 **Agent Integration** 處理（**Disconnect session**／**Resolve conflict**，或 Header 的 link-off）。CLI 不接受 `evict_session_ids`，系統不會靜默搶占 |
 | `WORKSPACE_SWITCH_IN_FLIGHT` | 有切換或查詢進行中；等它完成再試同一個命令 |
-| `CLI_WORK_EXISTS` | 這個 work 已綁定：用 `resume`／`switch`，或換一個 `--work` 開新工作 |
+| `CLI_WORK_EXISTS` | 這個 work 已綁定：確認是否就是本次要接續的工作——是就用 `resume`（同一工作換區才用 `switch`）；若屬於別的並行任務，換一個新的 `--work` 名稱再開新工作 |
 | `CLI_WORK_MISSING` | 沒有已保存的 key：新工作用 `bind`；要接續舊工作則要求明確交接（[A05](A05-resume-work.md)） |
 | `WORKSPACE_BINDING_MISMATCH`（退出碼 3） | `status` 看後端實際綁定；不要用 `bind` 繞過 |
 | `CLI_WORK_SWITCH_UNCERTAIN` | 舊工作區仍是選中狀態；等進行中的切換結束，再重試同一個 `switch` |

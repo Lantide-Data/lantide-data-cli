@@ -34,12 +34,12 @@ description: 用 Bash CLI（lantide.sh）操作本機 Lantide Data 工作區—�
 
 旗標：
 
-- `--work NAME`：本機工作名稱，預設 `default`。名稱只接受英數、`_`、`-`（最多 64 字元，會轉小寫）。
+- `--work NAME`：本機工作名稱，預設 `default`。名稱只接受英數、`_`、`-`（最多 64 字元，會轉小寫）。**新開工作或與其他 session 並行時，務必依任務／工作區自訂獨立的 `--work`（如 `--work sales-q4`），不要共用 `default` 或照抄範例的 `review`；只有接續同一份工作時才沿用原 `--work`。**
 - `--expect-workspace WS`：核對**目前**工作身分，不是目標。與後端回報的已綁定工作區不同就以 `WORKSPACE_BINDING_MISMATCH` 失敗。
 - `--in TARGET`：對另一個工作區做單次快照讀取，不切區、不改寫入端。
 - `--snapshot ID`、`--source-workspace-id ID`：搭配 `--in`，核對來源身分；沒有 `--in` 不能單獨使用。
 - `--timeout MS`：100 到 3600000，預設 120000；適用於工具清單和工具呼叫。
-- `--keep-gui`：使用者要求維持畫面時，在 `bind` 或 `switch` 上使用；不影響工作區綁定本身。
+- `--keep-gui`：使用者要求維持畫面或多個 session 並行時，在 `bind` 或 `switch` 上使用；不影響工作區綁定本身。
 
 參數可以是行內 JSON、`--args-file FILE`、`@檔案` 或 `-`（stdin），且必須是 JSON 物件。**撰寫 Plan、Report 或包含換行、破折號（`-`）與特殊字元的請求時（尤其在 Windows 終端機），優先使用 `--args-file FILE`、`@檔案` 或 `-`（stdin）**，避免行內字串遭終端編碼損毀。`owner_key`、`expected_workspace_id`、`target_workspace_id`、`expected_source` 由 CLI 帶入，不能寫在參數裡；`invoke_read_capability`／`invoke_write_capability` 也不能直接呼叫。
 
@@ -81,7 +81,7 @@ stdout 只有一行 JSON。成功時直接輸出工具的結構化回執（已�
 
 ## 6. 硬規則
 
-- **不要重新綁定來假裝接續。** 已保存的工作用 `resume`；owner key 遺失或失效就要求明確交接。
+- **不要重新綁定來假裝接續，也不要搶覆蓋別人的 `--work`。** 已保存的工作用原 `--work` 配 `resume`；owner key 遺失或失效就要求明確交接；若是新任務卻撞到已綁定的 `--work`（`CLI_WORK_EXISTS` 或不同工作區），換一個新的 `--work` 名稱再開新工作（不同工作區可並行，同工作區同時僅能有一個 writer）。
 - **不要把 owner key 或 kit 寫進 artifact、筆記、聊天或日誌。**
 - **探索不是 Report 證據。** 沒有 `execution_plan_ref` 的查詢可稽核，但不能當成正式數字。
 - **核准跟著 Plan 版本，不跟著 session。** Plan 內容改變後，舊核准不能沿用。
