@@ -2,7 +2,7 @@
 
 **目標**：從一行 JSON 錯誤與退出碼出發，判斷問題屬於哪一類、先做哪個不改變狀態的檢查，以及該由 Agent 修正命令，還是請使用者到 GUI 處理。
 **連線**：任意。
-**工具**：[`get_analysis_context`](../tools/get_analysis_context.md)、[`search_capabilities`](../tools/search_capabilities.md)、[`get_gui_review`](../tools/get_gui_review.md)；CLI 的 `status`、`resume`、`describe`。完整代碼表見[退出碼與錯誤](../concepts/exit-codes-and-errors.md)。
+**工具**：[`get_analysis_context`](../tools/get_analysis_context.md)、[`search_capabilities`](../tools/search_capabilities.md)、[`get_gui_review`](../tools/get_gui_review.md)、[`export_issue_diagnostics`](../tools/export_issue_diagnostics.md)；CLI 的 `status`、`resume`、`describe`。完整代碼表見[退出碼與錯誤](../concepts/exit-codes-and-errors.md)。
 
 ## 前置條件
 
@@ -48,6 +48,31 @@
 
 6. 回報：`code`、退出碼、已做過的檢查、下一步（命令或 GUI 位置）。回報裡不貼 kit、bearer 或 owner key。
 
+## 診斷包匯出
+
+使用者要的是本機診斷 ZIP（等同 Help → Report issue 的套件），不是工作區匯出，也不是把問題修好：
+
+1. 直接呼叫，不要先 `bind`／`resume`，也不要為了它去修復既有綁定或切換工作區：
+
+   ```bash
+   bash ./lantide.sh call export_issue_diagnostics '{"include_frontend_errors":true,"include_backend_log":false,"include_screenshot":false}'
+   ```
+
+2. 開關：三個都是選填布林值，維持單行 JSON；不傳用預設（前端錯誤開、後端 log 關、截圖關）。**只有使用者明確要求才開截圖**；後端 log 依要求開。`--work`、`--expect-workspace`、`--in`、`--snapshot`、`--source-workspace-id` 一律拒絕（`CLI_USAGE`），不要換別的旗標或工具繞過。
+3. 讀回執：`status: "ok"` 且退出碼 `0` 代表匯出成功；`completeness` 是 `complete` 或 `partial`（要求了卻採不到的項目在 `items` 裡是 `unavailable` 並附 `reason`）。只回報 `zip_path` 與缺項原因；不開表單、不上傳、不自動分享。截圖未經文字遮蔽，分享前請使用者檢查。
+4. 失敗時：
+
+   | `code` | 意義 | 處理 |
+   | --- | --- | --- |
+   | `CLI_TOOL_UNAVAILABLE` | 這個桌面版本沒有這項能力，或契約不是未綁定可用的寫入能力 | 請使用者更新 Lantide Data 桌面端；不要改用工作區匯出或綁定來替代 |
+   | `ISSUE_DIAGNOSTICS_BRIDGE_UNAVAILABLE` | 桌面沒在跑，或沒接手這次請求 | 請使用者啟動 Lantide Data 後再試 |
+   | `ISSUE_DIAGNOSTICS_BUSY` | 另一個診斷匯出還在進行 | 等它結束再試 |
+   | `ISSUE_DIAGNOSTICS_WRITE_FAILED` | 桌面寫不出 ZIP | 回報失敗；不要宣稱有路徑 |
+   | `ISSUE_DIAGNOSTICS_RESULT_UNKNOWN` | 桌面接了請求但沒確認結果 | 不自動重送；先看本機診斷目錄 |
+   | `CLI_RESULT_UNKNOWN` | 請求已送出但沒收到回執 | 不自動重送；先看本機診斷目錄 |
+
+5. Local CLI 被關閉但桌面在跑：可改用已經授權的 All workspaces · Admin 本地 MCP，先 `search_capabilities` 查到 `export_issue_diagnostics`，再以 `invoke_write_capability` 呼叫 `lantide.tool.export_issue_diagnostics`，不帶 `owner_key`、不選工作區。不要代使用者開啟連線或提升權限。
+
 ## 分支
 
 | 情況 | 處理 |
@@ -57,7 +82,7 @@
 | `version_status` 為 `skill_outdated` 或 `app_outdated` | `skill_outdated` 代表 Skill 舊於桌面端：從 `https://github.com/Lantide-Data/lantide-data-cli`（`skills/lantide-data-cli/`）拉新覆蓋目前 Skill 目錄（內網／受管環境改由團隊分發同步），重讀 `SKILL.md` 後重跑 `status`；`app_outdated` 代表桌面端較舊，提示使用者更新本機 Lantide Data 桌面應用程式 |
 | 工具名不存在 | `CLI_TOOL_UNAVAILABLE`：`describe` 或 `search_capabilities` 找正確名稱；長尾能力本來就不在精簡目錄裡 |
 | 退出碼 `0` 但結果不對 | 看 `warnings`（例如 `PLAN_STEPS_NOT_RECORDED`）與 `state`（匯出可能還在 staging、審批可能還沒核准） |
-| 使用者說 Lantide 關掉又重開 | 預期 owner key 失效：`resume` 回 `OWNER_KEY_INVALID`；見 [A05](A05-resume-work.md) |
+| 使用者說 Lantide 關掉又重開 | 預期舊 owner key 失效；`status` 提示 `resume`，由 CLI 重綁原工作區；見 [A05](A05-resume-work.md) |
 | 需要使用者授權 | 給出具體位置：Plan 分頁的 **Approve & Execute**、頂端的 **Pending Admin approvals**、**Agent Integration** |
 | 同一個問題連續出現 | 保留不含憑證的 `code`、External MCP Activity 的展開內容與重現步驟，再回報 |
 
@@ -75,6 +100,7 @@
 - 已跑過 `status`，或說明為何不適用。
 - 下一步是明確的命令或 GUI 位置。
 - 沒有重送結果未知的請求，也沒有為了繞過錯誤而改用別的工具或新的綁定。
+- 診斷包只回報 `zip_path` 與缺項原因；沒有開表單、上傳或分享，也沒有為它綁定或切換工作區。
 
 ## 未完成
 
@@ -83,6 +109,7 @@
 - 用新的 `bind` 繞過工作身分錯誤。
 - 清掉鎖或狀態檔，卻沒確認對應程序已停止。
 - 把退出碼 `2` 當成故障，或把退出碼 `0` 當成業務完成。
+- 把診斷包當成工作區匯出，或沒問使用者就開啟截圖。
 
 ## 相關
 

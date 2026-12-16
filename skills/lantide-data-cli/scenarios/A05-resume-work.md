@@ -65,7 +65,9 @@
 | 情況 | 處理 |
 | --- | --- |
 | `resume` 回 `CLI_WORK_MISSING` | 沒有已保存的 key。若 `status` 有 `local_transition.kind: "bind"`，是首次綁定沒拿到回執：只有**完全相同**的 `bind` 命令（profile、work、工作區、旗標都一樣）能沿用原 idempotency key 恢復。否則要求明確交接，不要用 `bind` 假裝接續 |
-| `resume` 回 `OWNER_KEY_INVALID`（退出碼 3） | key 失效：後端重啟、撤銷、踢除或工作結束。先和使用者確認原因；要重新取得工作身分時，用**新的 work 名稱** `bind`（例如 `--work review-r2`），並明說這是新的工作身分。Plan 版本核准仍保留，但即時查詢快取不保證存活 |
+| `status` 回 `OWNER_KEY_INVALID` 並附 `next_action.command: "resume"` | 沿用回執的 `work` 與 `expected_workspace_id` 執行 `resume`。重綁成功回 `binding: "recreated"`；Plan 版本核准仍保留，但不要假定舊會話記憶或即時查詢快取仍有效 |
+| `resume` 仍回 `OWNER_KEY_INVALID` 或 `WORKSPACE_OCCUPIED` | CLI 未能重綁（例如有未完成的切區，或原工作區已有 writer）。保留現況，不另起 work 或踢人來繞過 |
+| `status` 顯示 `local_transition.kind: "resume"`，或提示對同一 work 執行 `resume` | 若上次重綁沒有回執，以相同 work／工作區重跑 `resume`；CLI 沿用原重試鍵，不重放工作操作 |
 | `resume` 回 `WORKSPACE_BINDING_MISMATCH` | `status` 看後端實際綁定；不要 `bind` |
 | 有未完成的切區（`local_transition.kind: "switch"`） | `resume` 會核對並收尾。若後端仍停在舊工作區，會回 `CLI_WORK_SWITCH_UNCERTAIN`：等進行中的切換結束，再重試**同一個** `switch` |
 | 有未完成的綁定時呼叫工作工具 | `CLI_WORK_BINDING_UNCERTAIN`：先處理完那次綁定；探索讀取不受影響 |

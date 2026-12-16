@@ -42,7 +42,7 @@ CLI 把每一個結果印成一行 JSON。錯誤的形狀是 `{"status":"error",
 | `code` | 意義 |
 | --- | --- |
 | `OWNER_KEY_REQUIRED` | 這個工具需要已綁定的工作 |
-| `OWNER_KEY_INVALID` | key 失效（後端重啟、撤銷、踢除、工作結束） |
+| `OWNER_KEY_INVALID` | key 失效（如後端重啟或工作結束）；`status` 若附 `next_action.command: "resume"`，直接以原 work 和工作區執行 `resume` |
 | `OWNER_BOOTSTRAP_KEY_REQUIRED`／`OWNER_BOOTSTRAP_CONFLICT` | 首次綁定需要或衝突 idempotency key |
 | `OWNER_LIMIT_REACHED` | 這條連線的工作數到上限 |
 | `WORKSPACE_SELECTION_REQUIRED` | 尚未選工作區；不是權限失敗 |
@@ -54,6 +54,20 @@ CLI 把每一個結果印成一行 JSON。錯誤的形狀是 `{"status":"error",
 ## 跨工作區快照讀取
 
 `CROSS_WORKSPACE_READ_NOT_AVAILABLE`（非 multi-workspace）、`CROSS_WORKSPACE_TARGET_REQUIRED`、`CROSS_WORKSPACE_READ_FORBIDDEN`（能力未獲准）、`CROSS_WORKSPACE_TARGET_NOT_FOUND`、`SOURCE_SNAPSHOT_MISMATCH`（來源身分已變，回 `source`）、`SOURCE_CHANGED_DURING_READ`（讀取期間變更，回 `source_before`／`source_after`）、`CROSS_WORKSPACE_READ_POLICY_VIOLATION`。全部帶 `binding_unchanged: true`：目前的寫入端綁定沒有被改動。
+
+## 診斷包匯出
+
+`export_issue_diagnostics` 的失敗回執。完整或部分匯出都是退出碼 `0`。
+
+| `code` | 退出碼 | 意義 | 處理 |
+| --- | --- | --- | --- |
+| `CLI_TOOL_UNAVAILABLE` | `4` | 這個桌面版本沒有這項能力，或契約不是未綁定可用的寫入能力 | 請使用者更新 Lantide Data 桌面端；不要改用工作區匯出或綁定 |
+| `CAPABILITY_NOT_FOUND` | `4` | 這條連線的授權看不到這項能力 | 請使用者檢查 Agent Integration 的連線範圍；不要提升權限 |
+| `ISSUE_DIAGNOSTICS_BRIDGE_UNAVAILABLE` | `4` | 桌面沒在跑，或沒接手這次請求 | 請使用者啟動 Lantide Data 後再試 |
+| `ISSUE_DIAGNOSTICS_BUSY` | `1` | 另一個診斷匯出還在進行 | 等它結束再試 |
+| `ISSUE_DIAGNOSTICS_WRITE_FAILED` | `1` | 桌面寫不出 ZIP | 回報失敗；不要宣稱有路徑 |
+| `ISSUE_DIAGNOSTICS_RESULT_UNKNOWN` | `1` | 桌面接了請求但沒確認結果 | 不自動重送；先看本機診斷目錄 |
+| `INVALID_CAPABILITY_ARGUMENTS` | `1` | 開關不是布林值，或夾帶了工作區身分欄位 | 依 `validation_error` 修正；不要帶工作區參數 |
 
 ## 治理與生命週期
 
@@ -71,7 +85,7 @@ CLI 把每一個結果印成一行 JSON。錯誤的形狀是 `{"status":"error",
 ## 恢復原則
 
 1. 先 `status`：它不會建立、切換或撤銷任何東西。
-2. `CLI_RESULT_UNKNOWN` 不重送；查 `operation_id`、`review_id`、`export_id`、`import_id` 對應的狀態。
+2. `CLI_RESULT_UNKNOWN` 不重送；查 `operation_id`、`review_id`、`export_id`、`import_id` 對應的狀態。`ISSUE_DIAGNOSTICS_RESULT_UNKNOWN` 也一樣：先看本機診斷目錄。
 3. 首次 `bind` 沒拿到回執時，只有**同 profile、同 work、同參數**的明確重試會沿用原本的 idempotency key。
 4. 切區逾時先 `resume` 核對，不要直接再 `switch` 到別處。
 5. 退出碼 `2` 是流程的一部分，不是故障：到 GUI 處理，再查結果。

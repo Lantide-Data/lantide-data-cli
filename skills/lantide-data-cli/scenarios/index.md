@@ -12,6 +12,7 @@
 | 「接著上次繼續」「重連了」「交給另一個 Agent」 | [A05](A05-resume-work.md) |
 | 「讀另一個工作區的報告，但不要切過去」 | [A06](A06-cross-workspace-snapshot-read.md) |
 | 「失敗了」「為什麼不能用」 | [A07](A07-troubleshooting.md) |
+| 「匯出診斷包」「給我 Report issue 的 zip」「桌面壞了，幫我打包 log」 | [A07](A07-troubleshooting.md) |
 | 「這張表有哪些欄位」「有哪些表」 | [B01](B01-schema.md) |
 | 「把這個資料夾接進來」「雲端 bucket」 | [B02](B02-data-folders.md) |
 | 「連 SQL Server／Postgres」 | [B03](B03-database-connections.md) |
@@ -50,7 +51,7 @@
 | A04 | [解讀拖入的物件](A04-dropped-object.md) | 依物件 | `read_artifact`、`show_tables`、`read_schema`、`open_sql_tab`、`get_cache_source`、`query_result`、`get_html_report_metadata` |
 | A05 | [接續工作](A05-resume-work.md) | 任意 | `resume`、`status`、`read_workspace_manifest`、`read_workspace_changes` |
 | A06 | [跨工作區快照讀取](A06-cross-workspace-snapshot-read.md) | All workspaces | `call … --in --snapshot`、`invoke_read_capability` |
-| A07 | [排查](A07-troubleshooting.md) | 任意 | `status`、`resume`、`describe` |
+| A07 | [排查](A07-troubleshooting.md) | 任意（診斷包匯出：All workspaces · Admin） | `status`、`resume`、`describe`、`export_issue_diagnostics` |
 | B01 | [讀 schema](B01-schema.md) | Observe+ | `show_tables`、`read_schema` |
 | B02 | [資料夾](B02-data-folders.md) | Execute／Admin | `admin_preview_*`、`admin_bind_workspace_directory`、`admin_add_*`、`admin_rebind_*`、`admin_list_*` |
 | B03 | [資料庫連線](B03-database-connections.md) | Execute／Admin | `admin_list_connections`、`admin_preview_sqlserver_connection`、`admin_create_sqlserver_connection`、`admin_test_connection`、`admin_attach_connection`、`admin_read_connection_schema`、`admin_refresh_connection_schema` |

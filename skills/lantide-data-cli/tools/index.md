@@ -1,9 +1,9 @@
 # Lantide Data CLI 工具參考
 
-由 `lantide_cli_skill/scripts/generate_tool_reference.py` 依 Lantide Data 0.4.2 的外部 MCP 投影生成（MCP 伺服器 `lantide-data` 0.4.2）。請勿手改。
+由 `lantide_cli_skill/scripts/generate_tool_reference.py` 依 Lantide Data 0.4.3 的外部 MCP 投影生成（MCP 伺服器 `lantide-data` 0.4.3）。請勿手改。
 
-- 工具頁 165 頁：核心 21、長尾 136、綁定／探索 5、meta 3。
-- Context-gated（只有帶 session context 才投影）77 頁；附結果契約 17 頁；可跨工作區快照讀取 13 頁。
+- 工具頁 166 頁：核心 21、長尾 137、綁定／探索 5、meta 3。
+- Context-gated（只有帶 session context 才投影）77 頁；附結果契約 18 頁；可跨工作區快照讀取 13 頁。
 - 內部專用工具（registry 有、外部投影永遠沒有）10 個，不生成本頁。
 - 即時契約以 `describe` 與伺服器回執為準；本目錄是導航，不是授權。
 
@@ -39,7 +39,7 @@ bash ./lantide.sh call TOOL_NAME @request.json
 | `execute` | `single_workspace` | persistent_native, native, stdio_bridge | 28 | 148 |
 | `execute` | `multi_workspace` | persistent_native | 28 | 152 |
 | `admin` | `single_workspace` | persistent_native, native, stdio_bridge | 29 | 155 |
-| `admin` | `multi_workspace` | persistent_native | 29 | 162 |
+| `admin` | `multi_workspace` | persistent_native | 29 | 163 |
 
 直接目錄由 `build_multi_workspace_tool_descriptors` 產生，選區前後不變，兩種 scope 共用；搜尋能力由 `get_callable_tools` 與 `build_capability_descriptors` 產生，multi_workspace 才會多出綁定／探索的 bootstrap 能力。
 
@@ -61,6 +61,12 @@ fixture 的 draft 列是 single_workspace 的精簡投影，所以不含 bootstr
 - [search_capabilities](search_capabilities.md)：`direct`
 
 三個 meta 工具的綁定標註見各頁的「標註」一節。
+
+## 應用層能力
+
+- [export_issue_diagnostics](export_issue_diagnostics.md)：`invoke_write_capability`；連線授權：admin（僅 multi_workspace）；不需要工作身分
+
+應用層能力不在精簡目錄裡：CLI 先用 `search_capabilities` 確認契約，再以 `invoke_write_capability` 呼叫；不選工作區、不帶 `owner_key`，也不接受工作區旗標。可用性依連線授權（access mode／scope），與用 CLI 或 MCP 呼叫無關。
 
 ## 工具頁
 
@@ -113,6 +119,7 @@ fixture 的 draft 列是 single_workspace 的精簡投影，所以不含 bootstr
 | [delete_html_chunk](delete_html_chunk.md) | 長尾（搜尋 + invoker） | `html` | `workspace_write` | — | draft、execute、admin | `invoke_write_capability` | 是 | — |
 | [deprecate_plan](deprecate_plan.md) | 長尾（搜尋 + invoker） | `plan` | `workspace_write` | — | execute、admin | `invoke_write_capability` | 否 | — |
 | [edit_sql_tab](edit_sql_tab.md) | 長尾（搜尋 + invoker） | `query` | `workspace_write` | — | draft、execute、admin | `invoke_write_capability` | 否 | — |
+| [export_issue_diagnostics](export_issue_diagnostics.md) | 長尾（搜尋 + invoker） | `report` | `external_write` | — | admin（僅 multi_workspace） | `invoke_write_capability` | — | 有 |
 | [focus_project](focus_project.md) | 核心（精簡目錄直接呼叫） | `project` | `external_write` | observe、draft、execute、admin | observe、draft、execute、admin | `direct` | 否 | — |
 | [get_analysis_context](get_analysis_context.md) | 核心（精簡目錄直接呼叫） | `artifact` | `none` | observe、draft、execute、admin | observe、draft、execute、admin | `direct` | 是 | — |
 | [get_cache_source](get_cache_source.md) | 長尾（搜尋 + invoker） | `query` | `none` | — | observe、draft、execute、admin | `invoke_read_capability` | 否 | — |

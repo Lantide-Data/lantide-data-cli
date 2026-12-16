@@ -3,10 +3,10 @@
   "generator": "lantide_cli_skill/scripts/generate_tool_reference.py",
   "checker": "lantide_cli_skill/scripts/check_tool_reference.py",
   "source": {
-    "app_version": "0.4.2",
+    "app_version": "0.4.3",
     "server": {
       "name": "lantide-data",
-      "version": "0.4.2"
+      "version": "0.4.3"
     },
     "inventory_version": 1,
     "inventory_unknown_policy_tools": []
@@ -115,6 +115,9 @@
       "invoke_read_capability",
       "invoke_write_capability"
     ],
+    "app_capabilities": [
+      "export_issue_diagnostics"
+    ],
     "call_command": true,
     "describe_command": true,
     "file_argument": true,
@@ -132,16 +135,17 @@
     "discovery": true,
     "imports": true,
     "bootstrap": true,
-    "invokers": true
+    "invokers": true,
+    "app_capabilities": true
   },
   "counts": {
-    "tools": 165,
+    "tools": 166,
     "core": 21,
-    "long_tail": 136,
+    "long_tail": 137,
     "bootstrap": 5,
     "meta": 3,
     "context_gated": 77,
-    "result_contracts": 17,
+    "result_contracts": 18,
     "cross_workspace_snapshot": 13,
     "internal_only_tools": 10
   },
@@ -174,7 +178,7 @@
     "execute/single_workspace": 148,
     "execute/multi_workspace": 152,
     "admin/single_workspace": 155,
-    "admin/multi_workspace": 162
+    "admin/multi_workspace": 163
   },
   "inventory_crosscheck": {
     "observe": {
@@ -219,840 +223,846 @@
     {
       "path": "add_plan.md",
       "bytes": 9401,
-      "sha256": "sha256:be194e7a4867f0aa6050d3c271cb662573204f70f69fa5b9df60897f2f169e31"
+      "sha256": "sha256:e927368860f26de40df86e0d147793feb87421be08ccfe52bdc235703c3a446e"
     },
     {
       "path": "add_reference.md",
       "bytes": 8178,
-      "sha256": "sha256:d4763c3646621b829ed135f6fddca33a25a59aa8c45be49055eecc0d5913de7c"
+      "sha256": "sha256:ef385fae4b609449e018818b2e56b52d4cdd2c2ce4d6180ad998da810a42f6fc"
     },
     {
       "path": "add_report.md",
       "bytes": 9419,
-      "sha256": "sha256:f85352a7e059b3a37fe53ee113a56b8c02832006dcd4d58081893df3f29e38d2"
+      "sha256": "sha256:459bae133f0b5dd83ca1eedf3d0fd8fa30547f89c3ea1ae7d96fc641ceac43bd"
     },
     {
       "path": "admin_add_additional_folder.md",
       "bytes": 5625,
-      "sha256": "sha256:9c3d2137926600d277f7152a60a0eb5033e82e7616979e3fd5b700bdd89d684f"
+      "sha256": "sha256:2e0e5063c368fa8f6766007ff093cbe0af283672bf49cef76009816aba311109"
     },
     {
       "path": "admin_add_cloud_folder.md",
       "bytes": 7484,
-      "sha256": "sha256:1a9b96f1644112c8fb7cd6c50a2e49fb6f07b38911beb2dc75368ed4ef3d59e0"
+      "sha256": "sha256:17e69805de6e9fd9ce911857ec0f5e70d3968b45c70840b6c54370cdc83d7245"
     },
     {
       "path": "admin_attach_connection.md",
       "bytes": 5392,
-      "sha256": "sha256:a3f76b798e1c23705788f988fe9357532c985215517677a556f0b90a6562dd79"
+      "sha256": "sha256:9b0f17fab22851a2671ada9f3bc3035a055d67ac205b878e97a9f664c2116a01"
     },
     {
       "path": "admin_bind_workspace_directory.md",
       "bytes": 5753,
-      "sha256": "sha256:4dd2eafa27505a6a771869fc9e0e051f108c16127463b5b4a73343b7c2c21505"
+      "sha256": "sha256:db30442173546950d10cd6cb616ca299cc99da5a2ecfa2388dc310dd8bcaf9db"
     },
     {
       "path": "admin_create_sqlserver_connection.md",
       "bytes": 5953,
-      "sha256": "sha256:bf64232ca7f5c96e1d560d44d727517ebd1bb33f9d09c0a84b9c70d77f36b685"
+      "sha256": "sha256:d323753a017f3fa89c7bfa9f8515753758374939472c0c83375579638c9cf3e5"
     },
     {
       "path": "admin_create_workspace.md",
       "bytes": 5407,
-      "sha256": "sha256:93e5c80b1db4118698db9147a1ba25131fedebbe1be195c32a2172dca14a24f3"
+      "sha256": "sha256:d0058cb5f3e0de53c04ec1a06167bac9a09ba9b1da9299ffe80209f8eab87794"
     },
     {
       "path": "admin_detach_connection.md",
       "bytes": 5333,
-      "sha256": "sha256:352dab63eaee21f2c3f11c2b32de9d5df0dd9bc55e72b640b21b806d8e8c8336"
+      "sha256": "sha256:8da1f0c37599109abbc82205235cbf247caa7561e6977175304ebab7debc3e18"
     },
     {
       "path": "admin_list_additional_folders.md",
       "bytes": 4974,
-      "sha256": "sha256:a3e7f5b4f16e2683d06a0084b73f289a6f175cd68a78faf3abfd0830d106a0cd"
+      "sha256": "sha256:4e220c9ce024dae719c085c8977f45ddc3af830bbd99c23121e7ba3ff3eaff56"
     },
     {
       "path": "admin_list_cloud_folders.md",
       "bytes": 4865,
-      "sha256": "sha256:df5feba1fc437712320bf7cef964013ac3ad9dbc1b76e9449d9901c33c71562d"
+      "sha256": "sha256:ead41b29ebb1565f9d3f8c7b3c8abbbed562724848fbc26bd91b37e26811d823"
     },
     {
       "path": "admin_list_connections.md",
       "bytes": 4808,
-      "sha256": "sha256:b4f9250191012607095ae5cba2b7afff0fc96d9ceaa368899a23296ee77289b7"
+      "sha256": "sha256:953095f8f3cfc2f2763c50143d9c0c10687f266ffb3d9462ae1bf78c83ea3138"
     },
     {
       "path": "admin_list_workspaces.md",
       "bytes": 4839,
-      "sha256": "sha256:1b25851b0c1a3038a622b5fd41364c757f18502e4a7e8d2afa5a6d2103a18a44"
+      "sha256": "sha256:400f4b675c7a3d846045d6da56984b986a1765bcc02dbea413d026d15bc97375"
     },
     {
       "path": "admin_patch_knowledge.md",
       "bytes": 7915,
-      "sha256": "sha256:cfa955a0b017a644c1fcfef1f21ca7242e2766a549bde7a717e0133bb592ee5b"
+      "sha256": "sha256:e6075a2edeb7a82b70eed8191dd4f7d5f4381273ea799c7e49db4a164a5d5718"
     },
     {
       "path": "admin_preview_additional_folder.md",
       "bytes": 5511,
-      "sha256": "sha256:6e59bb5cba730ba7a3117c8709aef4b754344911fe6bacb0bf81e777039b9411"
+      "sha256": "sha256:6e83e7a49bbb6d76afaa3afe4e821f88781fb3800d1fcab7a55df344e4a07a89"
     },
     {
       "path": "admin_preview_bind_workspace_directory.md",
       "bytes": 5260,
-      "sha256": "sha256:0df90f67170ca4d560d2980867c5d539dc6143949353528e8948c38395f056a1"
+      "sha256": "sha256:3eaf351cdeb1298e09708b6ef8904e08543adac4cd59b14bce75db4bbdbe327d"
     },
     {
       "path": "admin_preview_cloud_folder.md",
       "bytes": 6403,
-      "sha256": "sha256:669fc55cf5490c817a542f84acab81bb6f2b787be640ad54574cf2e5de33b6ee"
+      "sha256": "sha256:de3fff4c3faa69857b0d0e9da83678f67d0e92d330396f968acbea34d4247e90"
     },
     {
       "path": "admin_preview_sqlserver_connection.md",
       "bytes": 5664,
-      "sha256": "sha256:afed63900a2617cb9ae6a1f4df64c6c19409ffa11c3e53446f6bb5c646434e46"
+      "sha256": "sha256:efbf13d356b6ec3f2d6086fb2b2f1a707cb35b3d890ba5b1d6f1f1b56f0c52f4"
     },
     {
       "path": "admin_read_connection_schema.md",
       "bytes": 5045,
-      "sha256": "sha256:889f847d327e14f933384f5f96b431c16890ceb8048bb0140d0fc6e7cf2b4ea5"
+      "sha256": "sha256:2bf0c2c6feac07d5b7f080d5a9f8e7223f3076564bc2f9476d4ef8657a8d549a"
     },
     {
       "path": "admin_read_knowledge.md",
       "bytes": 5531,
-      "sha256": "sha256:64ded0bdcc29a1474a0380ced7197d6b86ea4156ebc82fb0a99eb03e3bd486c1"
+      "sha256": "sha256:6d537121719bb16321221547ebe283f8610dcddcd174475a23db31f89feeb2b7"
     },
     {
       "path": "admin_read_mcp_server_config.md",
       "bytes": 4872,
-      "sha256": "sha256:b3f7be783d1e0ed8a6450d20bdbc74d94038de0c68c05b2ada12d05e4a411a8b"
+      "sha256": "sha256:6875fe25f73649475c8079e6c19e2c58b096ce56ac455221d23c3c242e4eaa15"
     },
     {
       "path": "admin_rebind_additional_folder.md",
       "bytes": 5568,
-      "sha256": "sha256:4014bb1d89064c4e6a781e6014c0ae5dfc91a4907e152a75414386f4edf5a310"
+      "sha256": "sha256:df738aca8905cfa6c2283ab3ef7809cdb8615f519097545a2d4136bd7b53b8b0"
     },
     {
       "path": "admin_rebind_cloud_folder.md",
       "bytes": 7505,
-      "sha256": "sha256:f3c8d7c6a7624ad4717d7f841cbc9a031a553794450aeb3591404ff9a73663c0"
+      "sha256": "sha256:8266b446148dcabf57dfd2b99b6ab9a6a68dedec09b7d21bcb72d27cfb7497f6"
     },
     {
       "path": "admin_rebind_sqlserver_credential.md",
       "bytes": 5956,
-      "sha256": "sha256:fcff8abad0b3ac990cf59f1149da6b9bc11a73638d1a364952f520909b69d3dd"
+      "sha256": "sha256:14edd9c7c37c5b61081c594637ad53f95f5a99b9364d6b97831d5aa33654aa38"
     },
     {
       "path": "admin_reconnect_connection.md",
       "bytes": 5303,
-      "sha256": "sha256:91b475a8bdf1767b61d3574869bca8171270a1a46bbf36310d3d304a2c826474"
+      "sha256": "sha256:35bd20692bb059a82c3e4f5f31cdd47587918a707d80f91e3d38e9e7148d3bd6"
     },
     {
       "path": "admin_refresh_connection_schema.md",
       "bytes": 5062,
-      "sha256": "sha256:446bba1f22e56923055563081ee78227b392b6f0a4ef0c8368ae9bcd7de61621"
+      "sha256": "sha256:16b6a639eac4bb5ba9c0f69d4092eef70ffa09d79134839abe80a2e7a3e6b122"
     },
     {
       "path": "admin_remove_connection.md",
       "bytes": 4539,
-      "sha256": "sha256:d8c0a3d0d3c87919e7b16a1882ec8ce9f83157d6bbf9b84e3d5573253434e96e"
+      "sha256": "sha256:99a4162e9c5cb6b3140af83b159716bb20525ac853558ac4067efc31ed23e506"
     },
     {
       "path": "admin_rename_project.md",
       "bytes": 5585,
-      "sha256": "sha256:f263f68ee753f6a43348c46891da7fe457a65be4c76d7db9687f92700220db89"
+      "sha256": "sha256:8f041a6ae6f21c0d1883f6350fabfb9f365887b7e3ad9f892592aa7b69ae192e"
     },
     {
       "path": "admin_rename_workspace.md",
       "bytes": 5877,
-      "sha256": "sha256:eb6f152b05e7971f6f90296c30651ada6c5cc2d9f12246281aba7e1a63079c79"
+      "sha256": "sha256:9f5e84553b34b8512a876a558af8cac59acdfcff82a522c992959d528273175b"
     },
     {
       "path": "admin_test_connection.md",
       "bytes": 5393,
-      "sha256": "sha256:7277878d7f2f87c0b7262581067289cb1c00e3a3637477603819fa985c37b156"
+      "sha256": "sha256:00f77710a0b8d802ac6936739e94ca44470708de2a08852ad11522a8fa6a3c3b"
     },
     {
       "path": "announce_html_report_ready.md",
       "bytes": 6290,
-      "sha256": "sha256:33a6797bfb40ce50760af59d453c83704afb16d67da2d82dc70f9343a6dc3062"
+      "sha256": "sha256:db713d3027f93988655bfb2802bfaf2e752b244da257583aa6ceb6b6fb04e997"
     },
     {
       "path": "append_html_report_draft.md",
       "bytes": 5837,
-      "sha256": "sha256:c5b4e676c3536a0ad2c8bd3750123964c632f5b57570bfe67a5235c404560dc5"
+      "sha256": "sha256:20badfd9b5d8fe1527d20a3a262b812f1edda6ba9febffb936babac0e7bd2d7f"
     },
     {
       "path": "apply_workspace_import.md",
       "bytes": 5503,
-      "sha256": "sha256:bed8ac0c35708122c874170035c3253da47974cc4a83981f522bcbd9806cb626"
+      "sha256": "sha256:de0533bdde86d96d5b4f8266546393d775dd499a3bb02c304866370320c3ee90"
     },
     {
       "path": "archive_workspace_export.md",
       "bytes": 6022,
-      "sha256": "sha256:d713cc672e575b20cc1bb0b98beb3e0fef9e2779c4e175ee4f29cc7ce92208e1"
+      "sha256": "sha256:9a9863d6198f2b5464e4ffe99b50c0bbfa38656d0ab6bd1fe779d6b8beb9ddb3"
     },
     {
       "path": "begin_html_report_draft.md",
       "bytes": 6221,
-      "sha256": "sha256:3d613f30a5c8acccb8e6d4c7ff4800252a4d985d71a7d065b6e7b8c494032e74"
+      "sha256": "sha256:bdea2c048c899d886d2864c1b2c8af6333b10355ad62f633b4ce1d954ac7c62f"
     },
     {
       "path": "cancel_workspace_export.md",
       "bytes": 5969,
-      "sha256": "sha256:9534365a118128832715211635af82dbac51200be5136f1d0f74c195aac4255b"
+      "sha256": "sha256:68bc7d0a5bbf0c6e41341d119c2748dc9f9f325cfc1470fd6d0f235c255d99e4"
     },
     {
       "path": "cancel_workspace_import.md",
       "bytes": 6096,
-      "sha256": "sha256:f4bb7d942031b42647db0d5b5cdb439a993685c1dcf5abab1b46ba7eaba26a3b"
+      "sha256": "sha256:ef09dfd369c24e2f81ab4a279a6838131e827a84b59fc45c603e3cab7aeb1fb1"
     },
     {
       "path": "claim_plan_approved.md",
       "bytes": 6989,
-      "sha256": "sha256:4e100ead7d5fe327653973aaf7529fba3d6b500d056c703c227cc76c97daab9a"
+      "sha256": "sha256:a3dfd6b44564f2a9a9e138357e4d88133dc9eb64de221c73a3b6c82810741b8a"
     },
     {
       "path": "commit_html_report_draft.md",
       "bytes": 10708,
-      "sha256": "sha256:01764b7509ab881e2b32ef87bdc84611060f642544f6cc7286146fc639f59a7e"
+      "sha256": "sha256:cdd207d2c15df21b433a7f6556f29f91e1909c05daa18181a70f59087951dab6"
     },
     {
       "path": "create_html_report.md",
       "bytes": 11546,
-      "sha256": "sha256:f58617ada5eddf060bea36be8a67863bc3d6f6a7b54660ca967336978d58b5c8"
+      "sha256": "sha256:274a32f98e3bbdcddf0b7d8e95c14ade7fcf359691c55a8f8d870ac8f3ddafc9"
     },
     {
       "path": "create_project.md",
       "bytes": 5438,
-      "sha256": "sha256:a815b4540b3d4d6e8e3dd30a5176e08c06743bfd955427502426239cb46c4655"
+      "sha256": "sha256:5bdaca095790d228be4164502a6c104e8e354dadce0d3eabf6cb64b0c9a8215c"
     },
     {
       "path": "create_sql_tab.md",
       "bytes": 6336,
-      "sha256": "sha256:460dcbc4c12a7ea7c217e1848f374e318bc9f2081f31311c10c7f07cbf373925"
+      "sha256": "sha256:7aa21f3accceca9e2e4e6dd39abc044f9145c74343059aa310cb31409c08ba6c"
     },
     {
       "path": "create_workspace_and_select.md",
       "bytes": 6382,
-      "sha256": "sha256:d9bfcc531dbd84503fc5e085985b2ce6c61309487ac12d23e4108fc91608066d"
+      "sha256": "sha256:0cdf0959d3d9899b0980b3cbe9487aa75f535a23b8640449b8b98fbd5cbb9bfe"
     },
     {
       "path": "delete_html_chunk.md",
       "bytes": 7692,
-      "sha256": "sha256:4bc6b1286e524ba85ec91474e8a6c6436142567185eb6d149d19e497fb17b831"
+      "sha256": "sha256:a91914a88c32640b795bf4cd16fa34bd229a835a9ea18f448c1c471686109ebd"
     },
     {
       "path": "deprecate_plan.md",
       "bytes": 7638,
-      "sha256": "sha256:fe93007cc68d0fa32d6acee1cddd649fb0beadfdb2a383053f8961271752af52"
+      "sha256": "sha256:8ef2881d21276698d2b25437da0a809a6b076aa692ea265a1de566582aa0c65c"
     },
     {
       "path": "edit_sql_tab.md",
       "bytes": 6534,
-      "sha256": "sha256:472bcc80e712906b9e48910be1614fa9ff14ee8399ff634d5c1a476e7c0dc7b4"
+      "sha256": "sha256:c7ef6a2e5a1355f6ba792f977d9ca60b54b5fc6870624a0838b0e32ff9ce352e"
+    },
+    {
+      "path": "export_issue_diagnostics.md",
+      "bytes": 6103,
+      "sha256": "sha256:741b10bfa635ce47875f74206c70dbc7ca4d17d9be1b4bc31cd45d9054247eae"
     },
     {
       "path": "focus_project.md",
       "bytes": 5769,
-      "sha256": "sha256:71cd66d679dd0d02c6308ae2df34c6c9b605d72a418eae2aca0547af5587c16b"
+      "sha256": "sha256:d0bf5ede39784f298138ff43d5afa6081e6ec57b46ad61d24afb460e5d5a7d3f"
     },
     {
       "path": "get_analysis_context.md",
       "bytes": 6598,
-      "sha256": "sha256:33731f21df7788621048f0a46d29a77d1b83336826e1330001abf87b29e09fa5"
+      "sha256": "sha256:bcd01566d78810c3da6ca10d8106070accb879130bd2e4e747e44c252321f230"
     },
     {
       "path": "get_cache_source.md",
       "bytes": 5895,
-      "sha256": "sha256:36951ed67dcecb5e01cf70d0cb6e19343824ee0ed06dfe5fc59fe1795af4d1a7"
+      "sha256": "sha256:2e8b4387bf0acd4846333c974e9996d4186bc2db321fe5a82e526ef22a1b7be6"
     },
     {
       "path": "get_external_ref_import.md",
       "bytes": 5693,
-      "sha256": "sha256:f4effca894086c81307175bae9b5db03583e5bddc36d3ea630665fc36931c077"
+      "sha256": "sha256:4ad6b536e97f1086ca8e76a5c70158b01a9e67f4cba4bcc5e6e82be372e0caaa"
     },
     {
       "path": "get_gui_review.md",
       "bytes": 5558,
-      "sha256": "sha256:65262deb019b0f23aabba23e5b0423572ed2336d0c36eb4c5cd9162512a77537"
+      "sha256": "sha256:9b13ae724ed8c88e3a22c833812b1f7d8248415f4f38b1259e19ab1c2b6d288f"
     },
     {
       "path": "get_html_chunk_by_id.md",
       "bytes": 6682,
-      "sha256": "sha256:969860a56a975166ec5b57c476a59ae0090824e77a3649d0f8892879581d9443"
+      "sha256": "sha256:05cb094ba5ac04eaab43cd3e396998468a6749603d64fe9045024a58a67e03ed"
     },
     {
       "path": "get_html_live_preview.md",
       "bytes": 6187,
-      "sha256": "sha256:06296f1e713de5ecbd50f4699c227fd37552e4410d792ec7bac74024e0d16beb"
+      "sha256": "sha256:12c82f1bca70bc403120bd1baba16d57790b079f1164324fb9d9ad0a855f5ac5"
     },
     {
       "path": "get_html_profile_contract.md",
       "bytes": 5780,
-      "sha256": "sha256:c08d940b47a204be82cc1269b3f0adbcd8338d932c0d27f4f4328836df088cf9"
+      "sha256": "sha256:66fc47a9df9d4622af7e76cd07f6d05ae5d2f6061540744331deaa75b43984cd"
     },
     {
       "path": "get_html_report_draft.md",
       "bytes": 5718,
-      "sha256": "sha256:18eba0a72040f90178bcc3d2e7e27b87f9be092a8876a4f4b0077a3430d3cac1"
+      "sha256": "sha256:694dc23d8c5072bb296b46a0eb301e28ea4e3942a0b6abd7deb6716b36c02798"
     },
     {
       "path": "get_html_report_metadata.md",
       "bytes": 6685,
-      "sha256": "sha256:80c2383c6aa3403426155be862f39663cbdf6d56ca75b10a29143ccd5dcd09f1"
+      "sha256": "sha256:8eebeaadfe475e597a4ffcaa4853cdcc6c21aae7c52d8ab62dffdee4de9f8a18"
     },
     {
       "path": "get_html_scripts.md",
       "bytes": 6112,
-      "sha256": "sha256:e4906c3bc26a64b89a6088fe4f25a520de1a57f4603e74e123b7b83832f2aa66"
+      "sha256": "sha256:25e8eb9d687559b86d60c831029746ecbd059945e6410a93b2120eaa4be15c90"
     },
     {
       "path": "get_html_styles.md",
       "bytes": 6460,
-      "sha256": "sha256:d3dac64a8d47045e8f5041a421548e6f2c8aa4c5d39de1b4f1670e3e3390d202"
+      "sha256": "sha256:04492e20d97e9014092b43d97cccae0dfe4e726ef0e08185d00371275c52c8ca"
     },
     {
       "path": "get_staged_html_export.md",
       "bytes": 5834,
-      "sha256": "sha256:98cd993e7f76f1829b62ade6278e69e3a7c7492adc6eae85ba20777d7ba11620"
+      "sha256": "sha256:7a2989bfba82944a721e4136961409040a3d4d14033ed5bf166d3488d8a8e0d9"
     },
     {
       "path": "get_staged_result_export.md",
       "bytes": 6724,
-      "sha256": "sha256:0020bd418cb3ea97f2e91e248e5ca1f72915e8c65244e8349380d4caba755047"
+      "sha256": "sha256:dafaa3487ad16f49c190910da31b20c2b77a44177ed7dcb9eabceb2cfc3857d7"
     },
     {
       "path": "get_workspace_export.md",
       "bytes": 7044,
-      "sha256": "sha256:cd820273f09bd4e3e19c68a3ffb4c3dbdceb53c8484dea3debf9324f2dcc1077"
+      "sha256": "sha256:3e29c90b7f7472c7004d321053e11dd15c6fbd64b8391aaf5da6e101c536bc8c"
     },
     {
       "path": "get_workspace_import.md",
       "bytes": 6087,
-      "sha256": "sha256:74006d48cef448d25caee6b30d72455ed55d7676591397824a1683dd41aef9a9"
+      "sha256": "sha256:2781d796d98084366ee81b8be7b35bb01610a5d0333ee4035c7afe989e39a6e7"
     },
     {
       "path": "get_workspace_overview.md",
       "bytes": 4940,
-      "sha256": "sha256:ba7fa68505f00bb8d46e0b29258b05e7932f10182c4760c79d03cbf8d26e2690"
+      "sha256": "sha256:5094f5d7975de49524b229679de5370318e37e32243a50cd76167322568ac019"
     },
     {
       "path": "index.md",
-      "bytes": 34537,
-      "sha256": "sha256:ee2f67d8685583dbef63fc50443906af8e62cf5c406c1b7ffdab9b6decfe7d1f"
+      "bytes": 35202,
+      "sha256": "sha256:9a58a1270880f18779c8717a93f1c248217174e77b3b9464575c2fb476d0926d"
     },
     {
       "path": "insert_html_chunk.md",
       "bytes": 8453,
-      "sha256": "sha256:8242a94fa6a662ec5d51f1168e0f9b2e62a6fa8f32b5ff1403a76aca3326b7cc"
+      "sha256": "sha256:b4d8334fff2c3153652b3c6268756d61354aad5c9a53c5de66765d9d9966acc0"
     },
     {
       "path": "invoke_read_capability.md",
       "bytes": 6971,
-      "sha256": "sha256:130f3e8447e56fd006ed833bd40be394e6907df32791d65202ff8ad3dfcc70f5"
+      "sha256": "sha256:15d75036d86e313a35e04d7a6d1c6eba2069ca5c77d54e6817933d5dc97f8b7f"
     },
     {
       "path": "invoke_write_capability.md",
       "bytes": 6709,
-      "sha256": "sha256:f930471762e2e724aae7c9cfb441aeceb1ff4a00ea4538fb561795c6e5fd7daf"
+      "sha256": "sha256:d3643293af2f6303bb419e15223485d9e20c3934ee78222f8ba0b206b5e4311d"
     },
     {
       "path": "link_external_delivery.md",
       "bytes": 6676,
-      "sha256": "sha256:3642b6f668214b09b738cc15a040e9c52c022f1a922c62fd87d9cd0d3d6cd186"
+      "sha256": "sha256:92e693efd1ebf48aecadd1cf15aa4c9de2ed85f2840617ecea866cf7a4be4114"
     },
     {
       "path": "list_analysis_notes.md",
       "bytes": 6098,
-      "sha256": "sha256:07ad91cc3b53036e3d391887484ab8e9aaef29730bd69b4ac848ab0caecb365b"
+      "sha256": "sha256:fc63ad95a34e9f7da75950843aed6bdf8ba5973cd7467df4d30e1eaa717dd508"
     },
     {
       "path": "list_available_workspaces.md",
       "bytes": 4816,
-      "sha256": "sha256:b1b4fb67ddfef9305b02575e616e3b995ed97947189e0464bda6f44d8e53c42b"
+      "sha256": "sha256:380db20bf309d58536651bccf3091c8facd4a6437e2e0ccb1745d046257d9c70"
     },
     {
       "path": "list_external_deliveries.md",
       "bytes": 6426,
-      "sha256": "sha256:30f1ce022b42f6fc852cc47c385344c13ef173a60db2a554bec973f003166054"
+      "sha256": "sha256:59ec6a3448dd6ffaf1c6b8e6ce5788e793b60cda76ea665c4873a30b1804cec8"
     },
     {
       "path": "list_gui_reviews.md",
       "bytes": 5540,
-      "sha256": "sha256:ce0962a1384273f1513601df4fc7b54ccebfb7895bc7f39c84e6e13318ad2689"
+      "sha256": "sha256:ded68902884019547dc4a4a69ee2cc044603b67a2f8cb37c0534dd7e69350019"
     },
     {
       "path": "list_project_files.md",
       "bytes": 6604,
-      "sha256": "sha256:d4cae600a074c793a8d29829f933c6d4b5dbce76865d08bd76fd05f8b33e6f83"
+      "sha256": "sha256:abf69ef71e825e19dfb04bea6f2cd26dceee01e76671fa80a6c1b519199d2d78"
     },
     {
       "path": "list_projects.md",
       "bytes": 6023,
-      "sha256": "sha256:358d885992107aca5f6f9e456c1d1e72b85ea5b735ce12b40ee360890d90bf27"
+      "sha256": "sha256:0e2674d3ad2ecaa6f400876781c9c80d605dfd66a06e17f822d658334456279d"
     },
     {
       "path": "list_query_steps.md",
       "bytes": 5872,
-      "sha256": "sha256:4a92a3415559edddb6d116d0a635c4ee29a09857fa8e39e713048c557816854a"
+      "sha256": "sha256:57ab61de8b094d2b4df07dbac0d77be3d6f0f642df58626d37cb43aa6cab7d20"
     },
     {
       "path": "list_skills.md",
-      "bytes": 6231,
-      "sha256": "sha256:2b2d03f23a23babc2d21408900da01654934ab8c48441826ce60b92dfa1c82d9"
+      "bytes": 6298,
+      "sha256": "sha256:437b3701b48293cf701bc44942c5197f91baf0dda486f5f422bc2e6bda3f6ab8"
     },
     {
       "path": "list_sql_tab.md",
       "bytes": 6559,
-      "sha256": "sha256:c73a39aed7b5ae95257da69f705710576f1032d488c11f774613aeb86a40f202"
+      "sha256": "sha256:eb0f9cd0632fefc5ace558d0e9d59630dc3d059764126ff40e7bcd295e6e5bc4"
     },
     {
       "path": "list_workspace_projects.md",
       "bytes": 4913,
-      "sha256": "sha256:04e1a35e3831ab97b38886fdb7cb95891a6a051b4a144d2f163f3b9b062c9abf"
+      "sha256": "sha256:25ef7b56ce7f3e8dbd9bdbdaaddc1fc910912168f8baf713fe086d13cac2c796"
     },
     {
       "path": "load_skill.md",
-      "bytes": 5873,
-      "sha256": "sha256:a87dbad66739210009b68333f6cafc15110b1f810db55da6536482a2dbc61e0b"
+      "bytes": 5940,
+      "sha256": "sha256:c9e80cb2ff8356d7b1abe85c76179692ceaf2b9ea0f2195e7eb9d2b409a15300"
     },
     {
       "path": "mcp_cancel_operation.md",
       "bytes": 5954,
-      "sha256": "sha256:6e7d5573c00bb649079ef09acec2feabd96a21ea1691b8e88c4a091bcdcd7542"
+      "sha256": "sha256:c4214cd92da16d394a1cc194d2aa7f4d01eb624b004083113f5dcab926b89a91"
     },
     {
       "path": "mcp_connect_source.md",
       "bytes": 5891,
-      "sha256": "sha256:5821e9471895f9906303f6126dc53fab274ebbbb4bb866a0688f947b509a9cca"
+      "sha256": "sha256:213f3608af8967650774f67cd29fd82f98a162032e9368474289357c545e7a6c"
     },
     {
       "path": "mcp_disconnect_source.md",
       "bytes": 5815,
-      "sha256": "sha256:ebd06d9814a001401f4932583d824e10cf14c64afb398d2a57b02096ebb0b197"
+      "sha256": "sha256:08e5d637b1fc82aa73ee67b92f9d9244dea9d40669c27bbc7d0e801b5ddfdb85"
     },
     {
       "path": "mcp_explore.md",
       "bytes": 8049,
-      "sha256": "sha256:5d931165d0b7afe7fbd9aedb58bb91f95e56a6723c5c0830379f28d265e36cdd"
+      "sha256": "sha256:26d1b9b672a3491fd935765f275cfc0d052fe0bccdf01ee187424010a1601b8f"
     },
     {
       "path": "mcp_get_normalizer_context.md",
       "bytes": 6194,
-      "sha256": "sha256:c22356bc052851cc80828ab519ee4ff0e1936803cc00fef8688c8e7fd72b8238"
+      "sha256": "sha256:017f029f9776e7ca2dd3cd67d16c02e26b942adda825b94711827fa96639b44c"
     },
     {
       "path": "mcp_list_global_sources.md",
       "bytes": 4933,
-      "sha256": "sha256:b5d85477eb3e04396b05f7aaebac4c27ea2cb6e012898f703f0e30ad26dab81d"
+      "sha256": "sha256:5efa090cf7354555d3f190057ea9883055b71a9e6e7495c694089677ca83015e"
     },
     {
       "path": "mcp_materialization_status.md",
       "bytes": 5804,
-      "sha256": "sha256:5ebc74c7bdd1bbe908f85ba8dc4e296a383ce3eeeae0cc63e3f1bd71a936bf9f"
+      "sha256": "sha256:2f8cfd31dca2269b8f35b717fcff7f921f2ebcd4a30734d421f888ba13820eb1"
     },
     {
       "path": "mcp_materialize_download.md",
       "bytes": 6968,
-      "sha256": "sha256:2aeeb1db688557d99270929b9485b051759357433ee624391e3e9469c4df80bb"
+      "sha256": "sha256:8c51fbe6b096a5e6b8f9d87a5c96fab3ced229ac1c083e4e46bf1bd4828b7616"
     },
     {
       "path": "mcp_promote_source_to_global.md",
       "bytes": 5403,
-      "sha256": "sha256:e33a4c88b7e8ba3f3f4ed9eb87019d13cfb2cf7e3a5a8f154ae2f7ff1e52c7bc"
+      "sha256": "sha256:e626af98e856799b394f5a7e7e7537bb5131298e6b27f68c853173807563df4b"
     },
     {
       "path": "mcp_pull_table.md",
       "bytes": 8737,
-      "sha256": "sha256:bab17f9c02eb5b8a31754eb7455867a9ce4452aee9be3ae7a65e15a5624c6df4"
+      "sha256": "sha256:f8c3362ebbf1bc4e84671eb6c46775a96d9d4f86d6551f9b3f50d197949f4061"
     },
     {
       "path": "mcp_remove_source.md",
       "bytes": 4953,
-      "sha256": "sha256:11b4cee7a70ad992a58f3368353a4b1ddb059ac309cfc11474b1e9b1b919a6f5"
+      "sha256": "sha256:9ac5e8d5385f220d0b4ba28e6135c2107626e9b49bd2b56b35490e14a4e5f401"
     },
     {
       "path": "mcp_table_info.md",
       "bytes": 7117,
-      "sha256": "sha256:d6be7ec36b4146e6a47e4dc886e9ca0d5c6901d944640fd0a277497e22e7b812"
+      "sha256": "sha256:cbdabad9753fcdbf5e96d1cb3916217343a1c74fbaf4db002d7bdaa106de9112"
     },
     {
       "path": "mcp_test_source.md",
       "bytes": 5871,
-      "sha256": "sha256:5467daede9956e54dc6b60944f8e4392e06377d62722cc231f60149398b23de2"
+      "sha256": "sha256:ed8b4414bcc1bd1276a9a2c34eca3af136ceca41ebd43464d35a3bb2d010451a"
     },
     {
       "path": "mcp_test_source_draft.md",
       "bytes": 6499,
-      "sha256": "sha256:84c41fad02b3a2348f55b449f0c4dcee3657d0ca228f8a1504c2b36b022c2868"
+      "sha256": "sha256:91594aea4b8f4d26345603115f05aacf6257f847d05789f1a25a23d6ce5986f4"
     },
     {
       "path": "mcp_upsert_source.md",
       "bytes": 6534,
-      "sha256": "sha256:7a7318dd937266be2236aa7708dc587ec6fda9ff81c7ded44f530efa84c06576"
+      "sha256": "sha256:e18342def9efb108c56fdd94a8d6a6d6811db303b504a834e3eeaa83ac6016db"
     },
     {
       "path": "mcp_validate_download_normalizer.md",
       "bytes": 7243,
-      "sha256": "sha256:bf72e06ab9b9e370c710d50fc43da90f5092ed688896edb0eb6358b0b0e97592"
+      "sha256": "sha256:c5ebb2945e7f84c5897136dc42137085ca26ecd3e6c6615f1cc29543b47fc1e2"
     },
     {
       "path": "open_artifact.md",
       "bytes": 6416,
-      "sha256": "sha256:424936bc621fa1449441c9629731cbf4d507691d02fac23c8db54ff3f0d4b673"
+      "sha256": "sha256:5d7fe4aae53a4cb3a901cd4e302d086ce527a86633f4edb508a07a9e4115f439"
     },
     {
       "path": "open_plan.md",
       "bytes": 5765,
-      "sha256": "sha256:6ae9319c6cc45b752be7850005be6d8535596fca306be7112b1dc45ad50c9f12"
+      "sha256": "sha256:47ddb02705d838aec82e9feda1e7e55fd2853d5e9a2f8449bb8503ee5d613c6e"
     },
     {
       "path": "open_report.md",
       "bytes": 5781,
-      "sha256": "sha256:8dfa72f24c56babfa3cf8028bff7689588e50161e4a3c1dc9dc7bc61fae13a9a"
+      "sha256": "sha256:68bcebfc728c8c5c179416de3db36d3c23088a6b90aeb6e87e2008f93dbebe46"
     },
     {
       "path": "open_sql_tab.md",
       "bytes": 6427,
-      "sha256": "sha256:aecf6b6f5ff94444463a95a9b406d8ab36e962aa1c2e5178383db153d49a6efa"
+      "sha256": "sha256:7fc2c2898e0aa56466d1d02799ddf6d017d360218552f92a1eaf5d1cd040f547"
     },
     {
       "path": "patch_html_chunk_by_id.md",
       "bytes": 9603,
-      "sha256": "sha256:09bc35f4b9bd517d01eec3e2921a1217a4cba27236de26bb02671beb252a692d"
+      "sha256": "sha256:8a08126958a0594e745f1d6d57f2f5ebec70bd1a18403a3814e4eaf9a1310511"
     },
     {
       "path": "patch_html_scripts.md",
       "bytes": 8660,
-      "sha256": "sha256:daa1ff3ea8616e7fba295e40600f1353aaed2e13167c5a9cb84da63317b4dd64"
+      "sha256": "sha256:3f17050ae7962db4c54757e4474d9a10b1f97fa7ca535e63884ba05bcf490e6a"
     },
     {
       "path": "patch_html_styles.md",
       "bytes": 7738,
-      "sha256": "sha256:8597bf30938c9a9afbcb4a66e7f60eeeb61a3bcfe06b27911d4d979999691249"
+      "sha256": "sha256:acdd5315a4ea8956449e6fabbf9af51f4b4f297f061911450b0e2961bc0ba441"
     },
     {
       "path": "patch_plan.md",
       "bytes": 9166,
-      "sha256": "sha256:e574123513c03e6eca2970e16b9e8dbfc4d7b92ae90aa81ea7cb6281d821263d"
+      "sha256": "sha256:b4558b1e395ccbe56ea9789c532cee57d3fd0dc02a40585f0ccc765a3349c86f"
     },
     {
       "path": "patch_reference.md",
       "bytes": 7824,
-      "sha256": "sha256:c7be9e25e9d1285a0f6ccb412be43cacc40949a8234b3d9e20dfdea32eb152b4"
+      "sha256": "sha256:cb30ebff351f08ccc461293d2c71926b5231615def3e24017f476fd0173021d7"
     },
     {
       "path": "patch_report.md",
       "bytes": 8950,
-      "sha256": "sha256:50195fac23d47a9a505799c6a9c6ff48e4fcbbcd8015de0f0145d616732518e8"
+      "sha256": "sha256:dc11c851f6e8d8b74c75f984b94f3c3b8dd1a53186096d528f9bdf2111040ed8"
     },
     {
       "path": "plan_workspace_import.md",
       "bytes": 6816,
-      "sha256": "sha256:ac9aff8ee74469ee106e9a58892b4f0b98988bed5a6d93604a239f5d289c67ef"
+      "sha256": "sha256:f66c031e73dfb5a52f45f76a66e6e3e858722749255a69e068ef389007d452d2"
     },
     {
       "path": "prepare_external_ref.md",
       "bytes": 6833,
-      "sha256": "sha256:c7447945b1e4c8a1737d8613ddd61a750932fa0a6c065aa2423a8f6eeacf29b4"
+      "sha256": "sha256:7f469334a6779ecacf5ae550b758f38cc4cc312c9f56a505d87e43ef1d323690"
     },
     {
       "path": "prepare_workspace_export.md",
       "bytes": 8451,
-      "sha256": "sha256:c16f4e81b8f3d6ea4c894a431d4bfdc97213154bbadd41c2aa78c55a7d95b471"
+      "sha256": "sha256:f66b8b8eb0b4782f8ded8db15e8a341c22adcf04c136a5701bf8de8700ef315f"
     },
     {
       "path": "prepare_workspace_import.md",
       "bytes": 6839,
-      "sha256": "sha256:2a1ae062efcc7195c1c316d699507b8f04269a9c60958663790bde44b91292a5"
+      "sha256": "sha256:6e3fc56d251aead5fb1ff7982c8f7af773672f5909be8cd2dc1c7c87f486f5c1"
     },
     {
       "path": "query_result.md",
       "bytes": 6553,
-      "sha256": "sha256:151f2b99d94c0e02b8eb7a394e9afa00d165892f06f8a6f154ca10680e074f35"
+      "sha256": "sha256:e87e4b63168babe5586736574870f88d965066699c96cce1ddf031fd05ca12d9"
     },
     {
       "path": "read_analysis_note.md",
       "bytes": 5792,
-      "sha256": "sha256:728eb6eacee83101127cf1508f6d56fe9650a7ebec389375a2e34c9f96502184"
+      "sha256": "sha256:84972b3aea032541ccca6423b322c771008a88aa83c0048db15311eed74e234a"
     },
     {
       "path": "read_applicable_knowledge.md",
       "bytes": 6370,
-      "sha256": "sha256:46f8d3abb82f27f26e7ad66ed3a3f2192c8b1accbba24fda8661fa6962152db2"
+      "sha256": "sha256:6a83e8a19bfdf84a75ab0abef0efa1232c94137d86826af3767b74fe4c9e77c2"
     },
     {
       "path": "read_artifact.md",
       "bytes": 8585,
-      "sha256": "sha256:4e659ef540a8aa15cd0762ead0b3325c12a25be236d04e4e684a6ccda818a78e"
+      "sha256": "sha256:16873af2815dc8dc737ee25e657570627df9f7fcfac59dfa48ad58ecb9917ea3"
     },
     {
       "path": "read_artifact_evidence_chain.md",
       "bytes": 7653,
-      "sha256": "sha256:f06d17b8a20b6bb7e29f4f3c327f2b6ba8d85af198614396ab619b17c7c46054"
+      "sha256": "sha256:5786fc867544d9cb9da7cf60126e3641ffda49fb6394855a56d29a291b86ee20"
     },
     {
       "path": "read_html_text.md",
       "bytes": 6900,
-      "sha256": "sha256:125dd33c263d3a191d22fb72521ec08ca5202920e4a1436fe53f2b54172cb256"
+      "sha256": "sha256:59bee85ff552e6c82a39d1cceefe96b17175a6a68f884017716539ba7b82e44e"
     },
     {
       "path": "read_human_edit_diffs.md",
       "bytes": 7482,
-      "sha256": "sha256:e031082e0a1df724211cc69ee6871352bff0cffbcdd31a68cf37604413a264c3"
+      "sha256": "sha256:fa11478d1b4bfa96b3251403b98d4d6f2977e6064fb3e9183d0ee0846ad72375"
     },
     {
       "path": "read_plan.md",
       "bytes": 7782,
-      "sha256": "sha256:a57f56a06c4152c0b747b09bf077356300ba3134b119c278074137a68674b769"
+      "sha256": "sha256:7dad66a33156136360b73f4a0bb4a7831467c11ee4cd5610d68828c63277ef54"
     },
     {
       "path": "read_reference.md",
       "bytes": 6700,
-      "sha256": "sha256:4496a60ba11fa40882e6df67c81a805a913b0f55f66356e3de4077936cb8a5d9"
+      "sha256": "sha256:bbdcfc31e64bcd2239c27c32412150139a1f2261edcd31b0befcea0aed71203b"
     },
     {
       "path": "read_reference_source.md",
       "bytes": 6828,
-      "sha256": "sha256:26b364e906bb088d585e9b51533e9684b85af97e202df612027c873bf653ac35"
+      "sha256": "sha256:3bdc4c58cce505d932dd5f19a4d99c413c532d624a227aa771724076a662d561"
     },
     {
       "path": "read_report.md",
       "bytes": 7038,
-      "sha256": "sha256:8fbec28c999ed32ca75f9b9de5301c5cde4737291b073315142d9dc1d1870880"
+      "sha256": "sha256:071309807862aa3fccf8d14394510dc9054e7cca8af01c2106fdabb75b476f03"
     },
     {
       "path": "read_schema.md",
       "bytes": 5880,
-      "sha256": "sha256:2910737510e4bd96c4c9276da80d002d41dc71fb07a42609c40f8ff92dccc04e"
+      "sha256": "sha256:d0eeb0eb19561cee7979ae0f652698eedba6bc740e58f3095416e08cb50d4576"
     },
     {
       "path": "read_skill_resource.md",
-      "bytes": 6014,
-      "sha256": "sha256:1fe398f07b98557627cdf727d36572180adc5004b6834aaafcf8bd93a079d582"
+      "bytes": 6081,
+      "sha256": "sha256:fdae3c2b9beca4df72ca2cb6d043c2cd7527ff940c71f999ba1e044e5e57fa63"
     },
     {
       "path": "read_workspace_change.md",
       "bytes": 6053,
-      "sha256": "sha256:17bd06445581db60549fad15ead5c0cc7aaafe8f4b6cb6a534e6bbfd343a8917"
+      "sha256": "sha256:d88a7664afc8e0d5969bb72c9143441f54de175af93c519246d0c47c78456d9d"
     },
     {
       "path": "read_workspace_changes.md",
       "bytes": 6440,
-      "sha256": "sha256:cf45007e6f323445dafd12c4313fa3afd4358f2ba48e8112deef710bd4edce97"
+      "sha256": "sha256:e7870ded0406230a82212e0c3bcc8a004fb5165ae1816254c1121ea08a2f426c"
     },
     {
       "path": "read_workspace_manifest.md",
       "bytes": 7236,
-      "sha256": "sha256:3d97fd2896eb1e61b4c86b5961c6dc7367275abfabdb21ac51d5ccde4f05e9d6"
+      "sha256": "sha256:b8f78f7fc81c2f99a60b7a0d48437410b3de8dee59f53766d0d9699ccc3cc67a"
     },
     {
       "path": "record_analysis_note.md",
       "bytes": 8904,
-      "sha256": "sha256:791d628a58fb22221f0fc6fe0c504e7fc1a825acaa5a54adb63320e21036eb5c"
+      "sha256": "sha256:4f6bcee0055051db0d538443f7aa7a0d8b22de5420130d53c7871f311d2109ab"
     },
     {
       "path": "rename_md_alias.md",
       "bytes": 7622,
-      "sha256": "sha256:21cb2b56e437ad19fb7074c363f27a1025f6f8888ca693f72d3254b74780d2a9"
+      "sha256": "sha256:a7115824185077566d792185c8dca83e3d4529906c66879e12d03c663ed79bd4"
     },
     {
       "path": "request_gui_review.md",
       "bytes": 6950,
-      "sha256": "sha256:a5ee6aec7ff4f8c61c906f823482b478a0bd3751f78846de5833a8de273ff548"
+      "sha256": "sha256:5aa89d9fb0d3d8d1b7bcfb532d409c3c5642a39c1cb191b38944d783a42df665"
     },
     {
       "path": "request_html_report_export.md",
       "bytes": 6704,
-      "sha256": "sha256:09d05ab59d7b00c8b062f3c969561730a690dab83eb19abf1041ca92a6aa4692"
+      "sha256": "sha256:6d590cef0336ad09a5bd9095df6bb8f212f1c8092838e48b3f4769390866cccd"
     },
     {
       "path": "resolve_annotations.md",
       "bytes": 8620,
-      "sha256": "sha256:0422f737cd95c33d3d5889d6c4488244e7cf6be3bac6084cc02481dd65ec29f4"
+      "sha256": "sha256:d0ca5918b3debb5727588d73fbb94acc1aa7453c543700815cf241525f488c97"
     },
     {
       "path": "run_anomaly_detection.md",
       "bytes": 7539,
-      "sha256": "sha256:569ea9f9a720ca09fd49919b6f6de4d71c34722a2fafbb2937ee5045c41e3dbf"
+      "sha256": "sha256:fedb42d9a53dd980b02f59dcd424b8ffc5dcd9d5270a7f5f6fcb958646cb6442"
     },
     {
       "path": "run_chi_square.md",
       "bytes": 6865,
-      "sha256": "sha256:6a290d0ed043165153da35bc9dc4076ef79386f828d1dd365ee40feb8e224614"
+      "sha256": "sha256:81f52467e0cc21ef08dcf190caacf08bfd9917d2fc7d6eef25b72daf9f43c855"
     },
     {
       "path": "run_clustering.md",
       "bytes": 7463,
-      "sha256": "sha256:4477fb0a28263806b0bc9cbe91e87fb2faf4deb7396b101e0d4de5fcce11b9df"
+      "sha256": "sha256:f7b5aeb573f3c8a3968ff6e6d4f15fef9d0ae4904983bbf018f53e6ac97ea53e"
     },
     {
       "path": "run_correlation.md",
       "bytes": 7154,
-      "sha256": "sha256:63686d57bb7ccaa24e6f3fab7981c551cb0b73ea47824cb2373147ea4c07f86a"
+      "sha256": "sha256:9fc4e185cba32d42739848c98ba1245df29740d594c4ef7e5eddde33dfb30308"
     },
     {
       "path": "run_descriptive_stats.md",
       "bytes": 7070,
-      "sha256": "sha256:3ee85f66c0dc5e7ba5f7b31d31ae2d1af1c97d8912bf72036c6ec54e282b311c"
+      "sha256": "sha256:0b07b2759d66ed28f120816aee7782028167c43819f9fcdd5e9699d99cb6d004"
     },
     {
       "path": "run_forecast.md",
       "bytes": 7624,
-      "sha256": "sha256:ea5c485150f8e4a3d6223667a646cbae31635bb24f35fefeb557299e026ad7bd"
+      "sha256": "sha256:5eac1b3b40209555e5926fc56d624a72aac59bf6590aea89314655bf5a508ff8"
     },
     {
       "path": "run_proportion_test.md",
       "bytes": 7474,
-      "sha256": "sha256:1298969275eead179bc15d677cf8b831d9c2cb83cb2475431d2d0691503e8d5b"
+      "sha256": "sha256:dfd025b2f737129db590fec0fbe9c77907ded2b6f7f0a5536938a4965b02ff4b"
     },
     {
       "path": "run_query.md",
       "bytes": 8851,
-      "sha256": "sha256:9b4ceb1552e90ffb2e3003b902cb2a120165fbd032ee5604ac96fc04c809a6cd"
+      "sha256": "sha256:cfe39cd36b3dc0507d7a728ee07a977230f19f561663529218241578ac538cb4"
     },
     {
       "path": "run_regression.md",
       "bytes": 7221,
-      "sha256": "sha256:05c84acbd3aa168eef2d2f7054fced94d17699e0ad35faebece48b4c33b8c681"
+      "sha256": "sha256:85247699dbf2d4f76ffb744cc2ed1fa108682533883bf96d672fdc8720cddd1b"
     },
     {
       "path": "run_sql_tab.md",
       "bytes": 7194,
-      "sha256": "sha256:ebd50917329a52981687828f61d4ed0120ad6d46e87f1f7fac1eb92011f20566"
+      "sha256": "sha256:a703dde5c29db0dac7858bcbb7a690373134e317bcc3043bcfe5cc0c68a3fd4a"
     },
     {
       "path": "run_trend_test.md",
       "bytes": 7097,
-      "sha256": "sha256:cd169f73c0a08ff09997289ab23eb54430994dd80678413e0e62359ea814acdf"
+      "sha256": "sha256:528a2a3e8c673c5e11e239fe476c9d3b2667e1a6e2759e35a21c62a7d897c2ed"
     },
     {
       "path": "run_ts_decompose.md",
       "bytes": 7323,
-      "sha256": "sha256:94a7f2f991ea6dd9e07d0761b6ac753e60dd435a3f738915ddddab77878184ab"
+      "sha256": "sha256:67995e33faf02af55aad08d9da1903ac2473648eda2f1cae621972c8f1b972df"
     },
     {
       "path": "run_ttest.md",
       "bytes": 7404,
-      "sha256": "sha256:24667fff814f5c89264a80eb0bbea8a43872bd5eddb5d5e7f99615e90a7b2241"
+      "sha256": "sha256:c4620fef876177a7c7f01fe693c7ec188fe3850da3bc0058feabe19bb298bf7c"
     },
     {
       "path": "save_external_ref.md",
       "bytes": 8782,
-      "sha256": "sha256:5c7e7876b7df478421c32331920380c5465a12e847586c321728ac230ad41a06"
+      "sha256": "sha256:6aaadc956bace21058bab14d5e0252ced3a0cb10a8bda403d198bdede8cf2eb4"
     },
     {
       "path": "save_staged_html_export.md",
       "bytes": 5132,
-      "sha256": "sha256:e7f8cdf7c9474c2cf540ae54255b2614115cc06fbf0ef0b3cc9f58fdb838f696"
+      "sha256": "sha256:b6f669cc150a024bab615baf1e08724ae694222efacc144db41e414501231700"
     },
     {
       "path": "save_staged_result_export.md",
       "bytes": 6116,
-      "sha256": "sha256:b2ec6ce1d47f8c1bcc130f0c31c7c4fa4b33bc19c2f4c5c0b72e2c2db56cab8c"
+      "sha256": "sha256:96200905e5c0fd9ea4dfaa569b58fac18d04fe6103cd6009edafbc269093b0e3"
     },
     {
       "path": "save_workspace_export.md",
       "bytes": 6209,
-      "sha256": "sha256:20eb7f244b8de0fc3f65732a43af6ce30b4224397f999a7d5e20e8dd26020282"
+      "sha256": "sha256:7ab8c1b5c14e298d589dc20f620631fe3fe5d0534c27258fc0c29f7e6d730066"
     },
     {
       "path": "search_capabilities.md",
-      "bytes": 7493,
-      "sha256": "sha256:6d074eb765d1af2d3c0e680d454138d0c187755a57d2c7597cd46cbace76ed5b"
+      "bytes": 7656,
+      "sha256": "sha256:4cf79e03ee923e8c2cb12f16aa13b398c224268e1365f1d0bbae4b7579f4b7df"
     },
     {
       "path": "select_workspace.md",
       "bytes": 5638,
-      "sha256": "sha256:586a7835f803e0a0931a114afe74a2734d77167fa82c321ce38da507a57249b2"
+      "sha256": "sha256:a378669db4cc9bbb0aa3f2e15d579a04664ff9e5b320b8d399ccc57b47077693"
     },
     {
       "path": "set_execution_report_contract.md",
       "bytes": 9037,
-      "sha256": "sha256:02560d77412594372bde84e396aae9b3823753ac86c34c0e8f598f3779fa92f1"
+      "sha256": "sha256:04df254e578be9411d630971c0204c7fabf30797ba56c68e3a98ab2d3c82d807"
     },
     {
       "path": "show_tables.md",
       "bytes": 7816,
-      "sha256": "sha256:eafcc1deaa5d5fa7f4db1bf1465b408c2d9b5dfcb5e86d134c8014dd977419a2"
+      "sha256": "sha256:2cc7b7cb8ddd8447240efd71f1ae490927a8bff702c690ffe49aca03dfe1bec7"
     },
     {
       "path": "source_run_sql_tab.md",
       "bytes": 7078,
-      "sha256": "sha256:50d44905e012e88caa3ba5d880daa04edd8d028f5096c0efa749e48188095b8b"
+      "sha256": "sha256:83bf14686ee12c8789b1f26b028a384259734328241c13c64f44e8379a73be12"
     },
     {
       "path": "sql_tab_result.md",
       "bytes": 5796,
-      "sha256": "sha256:aec64fd171610b5e370d6439b8d3e183836efd301f445aa27f74a52265b4cb61"
+      "sha256": "sha256:6ce42c42baacf8a76bb0c44488b038a167da416548e00660cd838c3cf7e714fa"
     },
     {
       "path": "stage_html_report_export.md",
       "bytes": 6284,
-      "sha256": "sha256:783db1b7c9a0b0c93e75666ca802d1a636790beb55873c3f9e62e76255118be2"
+      "sha256": "sha256:d72752fe88c9dd22b8be6e836f0b47c4a9d25e6b330a0b46d0b4d85f3021434d"
     },
     {
       "path": "stage_result_export.md",
       "bytes": 7590,
-      "sha256": "sha256:d4a1f4989f3ed4b87bc0b06aa7269f803b4236f1b9395a2654aaff5d19cc92ff"
+      "sha256": "sha256:67aceeec07756f12cc6bc7ee997e172e710339f9536831c08025867892807520"
     },
     {
       "path": "start_workspace_export.md",
       "bytes": 6980,
-      "sha256": "sha256:3a51c52f146727ea2ec961b0a379286d02535833c58f6e3d147416179b50abb3"
+      "sha256": "sha256:76a0fef05ad86aba9552795363bc74fb22e13fbac43a8dbfa2bcebe445ec87f9"
     },
     {
       "path": "unlink_external_delivery.md",
       "bytes": 5939,
-      "sha256": "sha256:69407b27ebd2abe11e54faa511487db999f04fb52e27868c348746efaa8b26b8"
+      "sha256": "sha256:ae6795b8d851ababb7eceb85e0549213c1f7d6c1509418b1b25da8f242c4965a"
     },
     {
       "path": "update_external_delivery.md",
       "bytes": 6259,
-      "sha256": "sha256:967fd12298f5b64a07a2d6ca94ed6f06c6792b7e4e5278312b4f2d72c5750f13"
+      "sha256": "sha256:4022a25756b9db248e63df4c8375b88c783139a4ec92393025bc96e98e703689"
     },
     {
       "path": "update_plan.md",
       "bytes": 8481,
-      "sha256": "sha256:9ac8397e582b92c4b387acb12d0ab7e3c0b3dcffe63c2d125674c7fffdb07f9d"
+      "sha256": "sha256:58b69905179c11ae37826eb7e71585442e4d9ea5d95f7ddd20baebc75965cdff"
     },
     {
       "path": "update_report.md",
       "bytes": 7693,
-      "sha256": "sha256:b0df782fdef2b64380f2fa6fdf5b7c0b55a6254bbe83c49a4feea9caa8103864"
+      "sha256": "sha256:807133c1112eca9dbcc1ae6e6c56eea1b4c5ae76784389dfa9255b3b7dab915a"
     },
     {
       "path": "validate_html_report.md",
       "bytes": 6156,
-      "sha256": "sha256:15b8131267d7ced1971203ab32eb788677f36431da5115d17c9509ae9f9e27ec"
+      "sha256": "sha256:fc5a5100242a6db2bbea9ae622580ff74108c4b39d66540562123c6128f8c679"
     },
     {
       "path": "validate_query.md",
       "bytes": 6697,
-      "sha256": "sha256:a9e2fa0a2b51c5371ef13337910b833c0ad7cd5e7a219ddc6b82ac8569044c53"
+      "sha256": "sha256:5e7da23df01fa54c230450e2693a55c71cf19e5ded60317b2f70ad9430324de9"
     },
     {
       "path": "verify_plan.md",
       "bytes": 8508,
-      "sha256": "sha256:c5ecb3791543611e252b896f0f44ed563ddacfcfdfdb6c9515d20d66544bc14a"
+      "sha256": "sha256:1d0761313bf8249c0a30d220b73ffe0a9ca918deb97221be3d3953351e91c5e3"
     },
     {
       "path": "verify_report.md",
       "bytes": 8797,
-      "sha256": "sha256:6ac47c50430a8893e3c3faf6b4654acdabad9c50371bdfc4d7921a25d4a1be25"
+      "sha256": "sha256:1fc9f0b64b8169e0d55742d5006ad78c8d07b542bab8fe4c961182806efdcc62"
     },
     {
       "path": "write_plan_todo.md",
       "bytes": 6730,
-      "sha256": "sha256:06044d4e64ccf769f3da5c1275b8c1cc6cbc4b6158537d6462b1b2b1a76aa4c2"
+      "sha256": "sha256:0fe17ea9e890050cc5ab2d84774abedd539b88eb195ee48267e6de21ec568261"
     }
   ],
   "tools": [
     {
       "name": "add_plan",
       "file": "add_plan.md",
-      "sha256": "sha256:be194e7a4867f0aa6050d3c271cb662573204f70f69fa5b9df60897f2f169e31",
+      "sha256": "sha256:e927368860f26de40df86e0d147793feb87421be08ccfe52bdc235703c3a446e",
       "category": "core",
+      "app_capability": false,
       "domain": "plan",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -1131,8 +1141,9 @@
     {
       "name": "add_reference",
       "file": "add_reference.md",
-      "sha256": "sha256:d4763c3646621b829ed135f6fddca33a25a59aa8c45be49055eecc0d5913de7c",
+      "sha256": "sha256:ef385fae4b609449e018818b2e56b52d4cdd2c2ce4d6180ad998da810a42f6fc",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "reference",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -1207,8 +1218,9 @@
     {
       "name": "add_report",
       "file": "add_report.md",
-      "sha256": "sha256:f85352a7e059b3a37fe53ee113a56b8c02832006dcd4d58081893df3f29e38d2",
+      "sha256": "sha256:459bae133f0b5dd83ca1eedf3d0fd8fa30547f89c3ea1ae7d96fc641ceac43bd",
       "category": "core",
+      "app_capability": false,
       "domain": "plan",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -1285,8 +1297,9 @@
     {
       "name": "admin_add_additional_folder",
       "file": "admin_add_additional_folder.md",
-      "sha256": "sha256:9c3d2137926600d277f7152a60a0eb5033e82e7616979e3fd5b700bdd89d684f",
+      "sha256": "sha256:2e0e5063c368fa8f6766007ff093cbe0af283672bf49cef76009816aba311109",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "high",
@@ -1360,8 +1373,9 @@
     {
       "name": "admin_add_cloud_folder",
       "file": "admin_add_cloud_folder.md",
-      "sha256": "sha256:1a9b96f1644112c8fb7cd6c50a2e49fb6f07b38911beb2dc75368ed4ef3d59e0",
+      "sha256": "sha256:17e69805de6e9fd9ce911857ec0f5e70d3968b45c70840b6c54370cdc83d7245",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "high",
@@ -1435,8 +1449,9 @@
     {
       "name": "admin_attach_connection",
       "file": "admin_attach_connection.md",
-      "sha256": "sha256:a3f76b798e1c23705788f988fe9357532c985215517677a556f0b90a6562dd79",
+      "sha256": "sha256:9b0f17fab22851a2671ada9f3bc3035a055d67ac205b878e97a9f664c2116a01",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "high",
@@ -1509,8 +1524,9 @@
     {
       "name": "admin_bind_workspace_directory",
       "file": "admin_bind_workspace_directory.md",
-      "sha256": "sha256:4dd2eafa27505a6a771869fc9e0e051f108c16127463b5b4a73343b7c2c21505",
+      "sha256": "sha256:db30442173546950d10cd6cb616ca299cc99da5a2ecfa2388dc310dd8bcaf9db",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "high",
@@ -1584,8 +1600,9 @@
     {
       "name": "admin_create_sqlserver_connection",
       "file": "admin_create_sqlserver_connection.md",
-      "sha256": "sha256:bf64232ca7f5c96e1d560d44d727517ebd1bb33f9d09c0a84b9c70d77f36b685",
+      "sha256": "sha256:d323753a017f3fa89c7bfa9f8515753758374939472c0c83375579638c9cf3e5",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "high",
@@ -1659,8 +1676,9 @@
     {
       "name": "admin_create_workspace",
       "file": "admin_create_workspace.md",
-      "sha256": "sha256:93e5c80b1db4118698db9147a1ba25131fedebbe1be195c32a2172dca14a24f3",
+      "sha256": "sha256:d0058cb5f3e0de53c04ec1a06167bac9a09ba9b1da9299ffe80209f8eab87794",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "medium",
@@ -1734,8 +1752,9 @@
     {
       "name": "admin_detach_connection",
       "file": "admin_detach_connection.md",
-      "sha256": "sha256:352dab63eaee21f2c3f11c2b32de9d5df0dd9bc55e72b640b21b806d8e8c8336",
+      "sha256": "sha256:8da1f0c37599109abbc82205235cbf247caa7561e6977175304ebab7debc3e18",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "high",
@@ -1809,8 +1828,9 @@
     {
       "name": "admin_list_additional_folders",
       "file": "admin_list_additional_folders.md",
-      "sha256": "sha256:a3e7f5b4f16e2683d06a0084b73f289a6f175cd68a78faf3abfd0830d106a0cd",
+      "sha256": "sha256:4e220c9ce024dae719c085c8977f45ddc3af830bbd99c23121e7ba3ff3eaff56",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "none",
       "risk": "low",
@@ -1884,8 +1904,9 @@
     {
       "name": "admin_list_cloud_folders",
       "file": "admin_list_cloud_folders.md",
-      "sha256": "sha256:df5feba1fc437712320bf7cef964013ac3ad9dbc1b76e9449d9901c33c71562d",
+      "sha256": "sha256:ead41b29ebb1565f9d3f8c7b3c8abbbed562724848fbc26bd91b37e26811d823",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "none",
       "risk": "low",
@@ -1959,8 +1980,9 @@
     {
       "name": "admin_list_connections",
       "file": "admin_list_connections.md",
-      "sha256": "sha256:b4f9250191012607095ae5cba2b7afff0fc96d9ceaa368899a23296ee77289b7",
+      "sha256": "sha256:953095f8f3cfc2f2763c50143d9c0c10687f266ffb3d9462ae1bf78c83ea3138",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "none",
       "risk": "low",
@@ -2034,8 +2056,9 @@
     {
       "name": "admin_list_workspaces",
       "file": "admin_list_workspaces.md",
-      "sha256": "sha256:1b25851b0c1a3038a622b5fd41364c757f18502e4a7e8d2afa5a6d2103a18a44",
+      "sha256": "sha256:400f4b675c7a3d846045d6da56984b986a1765bcc02dbea413d026d15bc97375",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "none",
       "risk": "low",
@@ -2109,8 +2132,9 @@
     {
       "name": "admin_patch_knowledge",
       "file": "admin_patch_knowledge.md",
-      "sha256": "sha256:cfa955a0b017a644c1fcfef1f21ca7242e2766a549bde7a717e0133bb592ee5b",
+      "sha256": "sha256:e6075a2edeb7a82b70eed8191dd4f7d5f4381273ea799c7e49db4a164a5d5718",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "high",
@@ -2184,8 +2208,9 @@
     {
       "name": "admin_preview_additional_folder",
       "file": "admin_preview_additional_folder.md",
-      "sha256": "sha256:6e59bb5cba730ba7a3117c8709aef4b754344911fe6bacb0bf81e777039b9411",
+      "sha256": "sha256:6e83e7a49bbb6d76afaa3afe4e821f88781fb3800d1fcab7a55df344e4a07a89",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "none",
       "risk": "high",
@@ -2259,8 +2284,9 @@
     {
       "name": "admin_preview_bind_workspace_directory",
       "file": "admin_preview_bind_workspace_directory.md",
-      "sha256": "sha256:0df90f67170ca4d560d2980867c5d539dc6143949353528e8948c38395f056a1",
+      "sha256": "sha256:3eaf351cdeb1298e09708b6ef8904e08543adac4cd59b14bce75db4bbdbe327d",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "none",
       "risk": "high",
@@ -2334,8 +2360,9 @@
     {
       "name": "admin_preview_cloud_folder",
       "file": "admin_preview_cloud_folder.md",
-      "sha256": "sha256:669fc55cf5490c817a542f84acab81bb6f2b787be640ad54574cf2e5de33b6ee",
+      "sha256": "sha256:de3fff4c3faa69857b0d0e9da83678f67d0e92d330396f968acbea34d4247e90",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "none",
       "risk": "high",
@@ -2409,8 +2436,9 @@
     {
       "name": "admin_preview_sqlserver_connection",
       "file": "admin_preview_sqlserver_connection.md",
-      "sha256": "sha256:afed63900a2617cb9ae6a1f4df64c6c19409ffa11c3e53446f6bb5c646434e46",
+      "sha256": "sha256:efbf13d356b6ec3f2d6086fb2b2f1a707cb35b3d890ba5b1d6f1f1b56f0c52f4",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "none",
       "risk": "high",
@@ -2484,8 +2512,9 @@
     {
       "name": "admin_read_connection_schema",
       "file": "admin_read_connection_schema.md",
-      "sha256": "sha256:889f847d327e14f933384f5f96b431c16890ceb8048bb0140d0fc6e7cf2b4ea5",
+      "sha256": "sha256:2bf0c2c6feac07d5b7f080d5a9f8e7223f3076564bc2f9476d4ef8657a8d549a",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "none",
       "risk": "low",
@@ -2559,8 +2588,9 @@
     {
       "name": "admin_read_knowledge",
       "file": "admin_read_knowledge.md",
-      "sha256": "sha256:64ded0bdcc29a1474a0380ced7197d6b86ea4156ebc82fb0a99eb03e3bd486c1",
+      "sha256": "sha256:6d537121719bb16321221547ebe283f8610dcddcd174475a23db31f89feeb2b7",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "none",
       "risk": "low",
@@ -2634,8 +2664,9 @@
     {
       "name": "admin_read_mcp_server_config",
       "file": "admin_read_mcp_server_config.md",
-      "sha256": "sha256:b3f7be783d1e0ed8a6450d20bdbc74d94038de0c68c05b2ada12d05e4a411a8b",
+      "sha256": "sha256:6875fe25f73649475c8079e6c19e2c58b096ce56ac455221d23c3c242e4eaa15",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "none",
       "risk": "low",
@@ -2709,8 +2740,9 @@
     {
       "name": "admin_rebind_additional_folder",
       "file": "admin_rebind_additional_folder.md",
-      "sha256": "sha256:4014bb1d89064c4e6a781e6014c0ae5dfc91a4907e152a75414386f4edf5a310",
+      "sha256": "sha256:df738aca8905cfa6c2283ab3ef7809cdb8615f519097545a2d4136bd7b53b8b0",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "high",
@@ -2784,8 +2816,9 @@
     {
       "name": "admin_rebind_cloud_folder",
       "file": "admin_rebind_cloud_folder.md",
-      "sha256": "sha256:f3c8d7c6a7624ad4717d7f841cbc9a031a553794450aeb3591404ff9a73663c0",
+      "sha256": "sha256:8266b446148dcabf57dfd2b99b6ab9a6a68dedec09b7d21bcb72d27cfb7497f6",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "high",
@@ -2859,8 +2892,9 @@
     {
       "name": "admin_rebind_sqlserver_credential",
       "file": "admin_rebind_sqlserver_credential.md",
-      "sha256": "sha256:fcff8abad0b3ac990cf59f1149da6b9bc11a73638d1a364952f520909b69d3dd",
+      "sha256": "sha256:14edd9c7c37c5b61081c594637ad53f95f5a99b9364d6b97831d5aa33654aa38",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "high",
@@ -2934,8 +2968,9 @@
     {
       "name": "admin_reconnect_connection",
       "file": "admin_reconnect_connection.md",
-      "sha256": "sha256:91b475a8bdf1767b61d3574869bca8171270a1a46bbf36310d3d304a2c826474",
+      "sha256": "sha256:35bd20692bb059a82c3e4f5f31cdd47587918a707d80f91e3d38e9e7148d3bd6",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "medium",
@@ -3009,8 +3044,9 @@
     {
       "name": "admin_refresh_connection_schema",
       "file": "admin_refresh_connection_schema.md",
-      "sha256": "sha256:446bba1f22e56923055563081ee78227b392b6f0a4ef0c8368ae9bcd7de61621",
+      "sha256": "sha256:16b6a639eac4bb5ba9c0f69d4092eef70ffa09d79134839abe80a2e7a3e6b122",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "none",
       "risk": "low",
@@ -3084,8 +3120,9 @@
     {
       "name": "admin_remove_connection",
       "file": "admin_remove_connection.md",
-      "sha256": "sha256:d8c0a3d0d3c87919e7b16a1882ec8ce9f83157d6bbf9b84e3d5573253434e96e",
+      "sha256": "sha256:99a4162e9c5cb6b3140af83b159716bb20525ac853558ac4067efc31ed23e506",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "high",
@@ -3158,8 +3195,9 @@
     {
       "name": "admin_rename_project",
       "file": "admin_rename_project.md",
-      "sha256": "sha256:f263f68ee753f6a43348c46891da7fe457a65be4c76d7db9687f92700220db89",
+      "sha256": "sha256:8f041a6ae6f21c0d1883f6350fabfb9f365887b7e3ad9f892592aa7b69ae192e",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "high",
@@ -3233,8 +3271,9 @@
     {
       "name": "admin_rename_workspace",
       "file": "admin_rename_workspace.md",
-      "sha256": "sha256:eb6f152b05e7971f6f90296c30651ada6c5cc2d9f12246281aba7e1a63079c79",
+      "sha256": "sha256:9f5e84553b34b8512a876a558af8cac59acdfcff82a522c992959d528273175b",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "high",
@@ -3308,8 +3347,9 @@
     {
       "name": "admin_test_connection",
       "file": "admin_test_connection.md",
-      "sha256": "sha256:7277878d7f2f87c0b7262581067289cb1c00e3a3637477603819fa985c37b156",
+      "sha256": "sha256:00f77710a0b8d802ac6936739e94ca44470708de2a08852ad11522a8fa6a3c3b",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "admin",
       "side_effect": "admin",
       "risk": "medium",
@@ -3382,8 +3422,9 @@
     {
       "name": "announce_html_report_ready",
       "file": "announce_html_report_ready.md",
-      "sha256": "sha256:33a6797bfb40ce50760af59d453c83704afb16d67da2d82dc70f9343a6dc3062",
+      "sha256": "sha256:db713d3027f93988655bfb2802bfaf2e752b244da257583aa6ceb6b6fb04e997",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "external_write",
       "risk": "low",
@@ -3458,8 +3499,9 @@
     {
       "name": "append_html_report_draft",
       "file": "append_html_report_draft.md",
-      "sha256": "sha256:c5b4e676c3536a0ad2c8bd3750123964c632f5b57570bfe67a5235c404560dc5",
+      "sha256": "sha256:20badfd9b5d8fe1527d20a3a262b812f1edda6ba9febffb936babac0e7bd2d7f",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -3534,8 +3576,9 @@
     {
       "name": "apply_workspace_import",
       "file": "apply_workspace_import.md",
-      "sha256": "sha256:bed8ac0c35708122c874170035c3253da47974cc4a83981f522bcbd9806cb626",
+      "sha256": "sha256:de0533bdde86d96d5b4f8266546393d775dd499a3bb02c304866370320c3ee90",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "plan",
       "side_effect": "admin",
       "risk": "high",
@@ -3609,8 +3652,9 @@
     {
       "name": "archive_workspace_export",
       "file": "archive_workspace_export.md",
-      "sha256": "sha256:d713cc672e575b20cc1bb0b98beb3e0fef9e2779c4e175ee4f29cc7ce92208e1",
+      "sha256": "sha256:9a9863d6198f2b5464e4ffe99b50c0bbfa38656d0ab6bd1fe779d6b8beb9ddb3",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "export",
       "side_effect": "workspace_write",
       "risk": "low",
@@ -3684,8 +3728,9 @@
     {
       "name": "begin_html_report_draft",
       "file": "begin_html_report_draft.md",
-      "sha256": "sha256:3d613f30a5c8acccb8e6d4c7ff4800252a4d985d71a7d065b6e7b8c494032e74",
+      "sha256": "sha256:bdea2c048c899d886d2864c1b2c8af6333b10355ad62f633b4ce1d954ac7c62f",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -3760,8 +3805,9 @@
     {
       "name": "cancel_workspace_export",
       "file": "cancel_workspace_export.md",
-      "sha256": "sha256:9534365a118128832715211635af82dbac51200be5136f1d0f74c195aac4255b",
+      "sha256": "sha256:68bc7d0a5bbf0c6e41341d119c2748dc9f9f325cfc1470fd6d0f235c255d99e4",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "export",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -3835,8 +3881,9 @@
     {
       "name": "cancel_workspace_import",
       "file": "cancel_workspace_import.md",
-      "sha256": "sha256:f4bb7d942031b42647db0d5b5cdb439a993685c1dcf5abab1b46ba7eaba26a3b",
+      "sha256": "sha256:ef09dfd369c24e2f81ab4a279a6838131e827a84b59fc45c603e3cab7aeb1fb1",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -3910,8 +3957,9 @@
     {
       "name": "claim_plan_approved",
       "file": "claim_plan_approved.md",
-      "sha256": "sha256:4e100ead7d5fe327653973aaf7529fba3d6b500d056c703c227cc76c97daab9a",
+      "sha256": "sha256:a3dfd6b44564f2a9a9e138357e4d88133dc9eb64de221c73a3b6c82810741b8a",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "plan",
       "side_effect": "workspace_write",
       "risk": "high",
@@ -3984,8 +4032,9 @@
     {
       "name": "commit_html_report_draft",
       "file": "commit_html_report_draft.md",
-      "sha256": "sha256:01764b7509ab881e2b32ef87bdc84611060f642544f6cc7286146fc639f59a7e",
+      "sha256": "sha256:cdd207d2c15df21b433a7f6556f29f91e1909c05daa18181a70f59087951dab6",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -4060,8 +4109,9 @@
     {
       "name": "create_html_report",
       "file": "create_html_report.md",
-      "sha256": "sha256:f58617ada5eddf060bea36be8a67863bc3d6f6a7b54660ca967336978d58b5c8",
+      "sha256": "sha256:274a32f98e3bbdcddf0b7d8e95c14ade7fcf359691c55a8f8d870ac8f3ddafc9",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -4136,8 +4186,9 @@
     {
       "name": "create_project",
       "file": "create_project.md",
-      "sha256": "sha256:a815b4540b3d4d6e8e3dd30a5176e08c06743bfd955427502426239cb46c4655",
+      "sha256": "sha256:5bdaca095790d228be4164502a6c104e8e354dadce0d3eabf6cb64b0c9a8215c",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "project",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -4212,8 +4263,9 @@
     {
       "name": "create_sql_tab",
       "file": "create_sql_tab.md",
-      "sha256": "sha256:460dcbc4c12a7ea7c217e1848f374e318bc9f2081f31311c10c7f07cbf373925",
+      "sha256": "sha256:7aa21f3accceca9e2e4e6dd39abc044f9145c74343059aa310cb31409c08ba6c",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -4288,8 +4340,9 @@
     {
       "name": "create_workspace_and_select",
       "file": "create_workspace_and_select.md",
-      "sha256": "sha256:d9bfcc531dbd84503fc5e085985b2ce6c61309487ac12d23e4108fc91608066d",
+      "sha256": "sha256:0cdf0959d3d9899b0980b3cbe9487aa75f535a23b8640449b8b98fbd5cbb9bfe",
       "category": "bootstrap",
+      "app_capability": false,
       "domain": "workspace",
       "side_effect": "admin",
       "risk": "high",
@@ -4364,8 +4417,9 @@
     {
       "name": "delete_html_chunk",
       "file": "delete_html_chunk.md",
-      "sha256": "sha256:4bc6b1286e524ba85ec91474e8a6c6436142567185eb6d149d19e497fb17b831",
+      "sha256": "sha256:a91914a88c32640b795bf4cd16fa34bd229a835a9ea18f448c1c471686109ebd",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -4440,8 +4494,9 @@
     {
       "name": "deprecate_plan",
       "file": "deprecate_plan.md",
-      "sha256": "sha256:fe93007cc68d0fa32d6acee1cddd649fb0beadfdb2a383053f8961271752af52",
+      "sha256": "sha256:8ef2881d21276698d2b25437da0a809a6b076aa692ea265a1de566582aa0c65c",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "plan",
       "side_effect": "workspace_write",
       "risk": "high",
@@ -4515,8 +4570,9 @@
     {
       "name": "edit_sql_tab",
       "file": "edit_sql_tab.md",
-      "sha256": "sha256:472bcc80e712906b9e48910be1614fa9ff14ee8399ff634d5c1a476e7c0dc7b4",
+      "sha256": "sha256:c7ef6a2e5a1355f6ba792f977d9ca60b54b5fc6870624a0838b0e32ff9ce352e",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -4589,10 +4645,86 @@
       ]
     },
     {
+      "name": "export_issue_diagnostics",
+      "file": "export_issue_diagnostics.md",
+      "sha256": "sha256:741b10bfa635ce47875f74206c70dbc7ca4d17d9be1b4bc31cd45d9054247eae",
+      "category": "long-tail",
+      "app_capability": true,
+      "domain": "report",
+      "side_effect": "external_write",
+      "risk": "medium",
+      "direct_only": false,
+      "descriptor_digests": [
+        "sha256:b4cd78409cb8c56ad6282c137d2131dae3c6a305fa6a0862b9e8e52b4bb27a68"
+      ],
+      "context_gated": "n/a",
+      "result_contract": true,
+      "cross_workspace_snapshot": false,
+      "direct_modes": [],
+      "search_modes": [
+        "admin"
+      ],
+      "combos": {
+        "admin/multi_workspace": {
+          "route": "invoke_write_capability",
+          "direct": false,
+          "capability": true,
+          "binding_before_selection": "available_before_selection",
+          "context_gated": null
+        },
+        "observe/single_workspace": {
+          "route": "unavailable",
+          "direct": false,
+          "capability": false,
+          "binding_before_selection": null,
+          "context_gated": null
+        },
+        "observe/multi_workspace": {
+          "route": "unavailable",
+          "direct": false,
+          "capability": false,
+          "binding_before_selection": null,
+          "context_gated": null
+        },
+        "draft/single_workspace": {
+          "route": "unavailable",
+          "direct": false,
+          "capability": false,
+          "binding_before_selection": null,
+          "context_gated": null
+        },
+        "execute/single_workspace": {
+          "route": "unavailable",
+          "direct": false,
+          "capability": false,
+          "binding_before_selection": null,
+          "context_gated": null
+        },
+        "execute/multi_workspace": {
+          "route": "unavailable",
+          "direct": false,
+          "capability": false,
+          "binding_before_selection": null,
+          "context_gated": null
+        },
+        "admin/single_workspace": {
+          "route": "unavailable",
+          "direct": false,
+          "capability": false,
+          "binding_before_selection": null,
+          "context_gated": null
+        }
+      },
+      "request_schema_digests": [
+        "sha256:cf08c01a51589b7081d3d4a7f061bb7ee889e30862811c2e9948814c2801e1c2"
+      ]
+    },
+    {
       "name": "focus_project",
       "file": "focus_project.md",
-      "sha256": "sha256:71cd66d679dd0d02c6308ae2df34c6c9b605d72a418eae2aca0547af5587c16b",
+      "sha256": "sha256:d0bf5ede39784f298138ff43d5afa6081e6ec57b46ad61d24afb460e5d5a7d3f",
       "category": "core",
+      "app_capability": false,
       "domain": "project",
       "side_effect": "external_write",
       "risk": "low",
@@ -4673,8 +4805,9 @@
     {
       "name": "get_analysis_context",
       "file": "get_analysis_context.md",
-      "sha256": "sha256:33731f21df7788621048f0a46d29a77d1b83336826e1330001abf87b29e09fa5",
+      "sha256": "sha256:bcd01566d78810c3da6ca10d8106070accb879130bd2e4e747e44c252321f230",
       "category": "core",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "none",
       "risk": "low",
@@ -4755,8 +4888,9 @@
     {
       "name": "get_cache_source",
       "file": "get_cache_source.md",
-      "sha256": "sha256:36951ed67dcecb5e01cf70d0cb6e19343824ee0ed06dfe5fc59fe1795af4d1a7",
+      "sha256": "sha256:2e8b4387bf0acd4846333c974e9996d4186bc2db321fe5a82e526ef22a1b7be6",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "none",
       "risk": "low",
@@ -4832,8 +4966,9 @@
     {
       "name": "get_external_ref_import",
       "file": "get_external_ref_import.md",
-      "sha256": "sha256:f4effca894086c81307175bae9b5db03583e5bddc36d3ea630665fc36931c077",
+      "sha256": "sha256:4ad6b536e97f1086ca8e76a5c70158b01a9e67f4cba4bcc5e6e82be372e0caaa",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "reference",
       "side_effect": "none",
       "risk": "low",
@@ -4908,8 +5043,9 @@
     {
       "name": "get_gui_review",
       "file": "get_gui_review.md",
-      "sha256": "sha256:65262deb019b0f23aabba23e5b0423572ed2336d0c36eb4c5cd9162512a77537",
+      "sha256": "sha256:9b13ae724ed8c88e3a22c833812b1f7d8248415f4f38b1259e19ab1c2b6d288f",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "governance",
       "side_effect": "none",
       "risk": "low",
@@ -4985,8 +5121,9 @@
     {
       "name": "get_html_chunk_by_id",
       "file": "get_html_chunk_by_id.md",
-      "sha256": "sha256:969860a56a975166ec5b57c476a59ae0090824e77a3649d0f8892879581d9443",
+      "sha256": "sha256:05cb094ba5ac04eaab43cd3e396998468a6749603d64fe9045024a58a67e03ed",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "none",
       "risk": "low",
@@ -5062,8 +5199,9 @@
     {
       "name": "get_html_live_preview",
       "file": "get_html_live_preview.md",
-      "sha256": "sha256:06296f1e713de5ecbd50f4699c227fd37552e4410d792ec7bac74024e0d16beb",
+      "sha256": "sha256:12c82f1bca70bc403120bd1baba16d57790b079f1164324fb9d9ad0a855f5ac5",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "none",
       "risk": "low",
@@ -5139,8 +5277,9 @@
     {
       "name": "get_html_profile_contract",
       "file": "get_html_profile_contract.md",
-      "sha256": "sha256:c08d940b47a204be82cc1269b3f0adbcd8338d932c0d27f4f4328836df088cf9",
+      "sha256": "sha256:66fc47a9df9d4622af7e76cd07f6d05ae5d2f6061540744331deaa75b43984cd",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "none",
       "risk": "low",
@@ -5216,8 +5355,9 @@
     {
       "name": "get_html_report_draft",
       "file": "get_html_report_draft.md",
-      "sha256": "sha256:18eba0a72040f90178bcc3d2e7e27b87f9be092a8876a4f4b0077a3430d3cac1",
+      "sha256": "sha256:694dc23d8c5072bb296b46a0eb301e28ea4e3942a0b6abd7deb6716b36c02798",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "none",
       "risk": "low",
@@ -5293,8 +5433,9 @@
     {
       "name": "get_html_report_metadata",
       "file": "get_html_report_metadata.md",
-      "sha256": "sha256:80c2383c6aa3403426155be862f39663cbdf6d56ca75b10a29143ccd5dcd09f1",
+      "sha256": "sha256:8eebeaadfe475e597a4ffcaa4853cdcc6c21aae7c52d8ab62dffdee4de9f8a18",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "none",
       "risk": "low",
@@ -5370,8 +5511,9 @@
     {
       "name": "get_html_scripts",
       "file": "get_html_scripts.md",
-      "sha256": "sha256:e4906c3bc26a64b89a6088fe4f25a520de1a57f4603e74e123b7b83832f2aa66",
+      "sha256": "sha256:25e8eb9d687559b86d60c831029746ecbd059945e6410a93b2120eaa4be15c90",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "none",
       "risk": "low",
@@ -5447,8 +5589,9 @@
     {
       "name": "get_html_styles",
       "file": "get_html_styles.md",
-      "sha256": "sha256:d3dac64a8d47045e8f5041a421548e6f2c8aa4c5d39de1b4f1670e3e3390d202",
+      "sha256": "sha256:04492e20d97e9014092b43d97cccae0dfe4e726ef0e08185d00371275c52c8ca",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "none",
       "risk": "low",
@@ -5524,8 +5667,9 @@
     {
       "name": "get_staged_html_export",
       "file": "get_staged_html_export.md",
-      "sha256": "sha256:98cd993e7f76f1829b62ade6278e69e3a7c7492adc6eae85ba20777d7ba11620",
+      "sha256": "sha256:7a2989bfba82944a721e4136961409040a3d4d14033ed5bf166d3488d8a8e0d9",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "none",
       "risk": "low",
@@ -5599,8 +5743,9 @@
     {
       "name": "get_staged_result_export",
       "file": "get_staged_result_export.md",
-      "sha256": "sha256:0020bd418cb3ea97f2e91e248e5ca1f72915e8c65244e8349380d4caba755047",
+      "sha256": "sha256:dafaa3487ad16f49c190910da31b20c2b77a44177ed7dcb9eabceb2cfc3857d7",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "export",
       "side_effect": "none",
       "risk": "low",
@@ -5674,8 +5819,9 @@
     {
       "name": "get_workspace_export",
       "file": "get_workspace_export.md",
-      "sha256": "sha256:cd820273f09bd4e3e19c68a3ffb4c3dbdceb53c8484dea3debf9324f2dcc1077",
+      "sha256": "sha256:3e29c90b7f7472c7004d321053e11dd15c6fbd64b8391aaf5da6e101c536bc8c",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "export",
       "side_effect": "none",
       "risk": "low",
@@ -5749,8 +5895,9 @@
     {
       "name": "get_workspace_import",
       "file": "get_workspace_import.md",
-      "sha256": "sha256:74006d48cef448d25caee6b30d72455ed55d7676591397824a1683dd41aef9a9",
+      "sha256": "sha256:2781d796d98084366ee81b8be7b35bb01610a5d0333ee4035c7afe989e39a6e7",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "none",
       "risk": "low",
@@ -5824,8 +5971,9 @@
     {
       "name": "get_workspace_overview",
       "file": "get_workspace_overview.md",
-      "sha256": "sha256:ba7fa68505f00bb8d46e0b29258b05e7932f10182c4760c79d03cbf8d26e2690",
+      "sha256": "sha256:5094f5d7975de49524b229679de5370318e37e32243a50cd76167322568ac019",
       "category": "bootstrap",
+      "app_capability": false,
       "domain": "workspace",
       "side_effect": "none",
       "risk": "low",
@@ -5905,8 +6053,9 @@
     {
       "name": "insert_html_chunk",
       "file": "insert_html_chunk.md",
-      "sha256": "sha256:8242a94fa6a662ec5d51f1168e0f9b2e62a6fa8f32b5ff1403a76aca3326b7cc",
+      "sha256": "sha256:b4d8334fff2c3153652b3c6268756d61354aad5c9a53c5de66765d9d9966acc0",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -5981,8 +6130,9 @@
     {
       "name": "invoke_read_capability",
       "file": "invoke_read_capability.md",
-      "sha256": "sha256:130f3e8447e56fd006ed833bd40be394e6907df32791d65202ff8ad3dfcc70f5",
+      "sha256": "sha256:15d75036d86e313a35e04d7a6d1c6eba2069ca5c77d54e6817933d5dc97f8b7f",
       "category": "meta",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "none",
       "risk": "low",
@@ -6058,8 +6208,9 @@
     {
       "name": "invoke_write_capability",
       "file": "invoke_write_capability.md",
-      "sha256": "sha256:f930471762e2e724aae7c9cfb441aeceb1ff4a00ea4538fb561795c6e5fd7daf",
+      "sha256": "sha256:d3643293af2f6303bb419e15223485d9e20c3934ee78222f8ba0b206b5e4311d",
       "category": "meta",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "workspace_write",
       "risk": "high",
@@ -6135,8 +6286,9 @@
     {
       "name": "link_external_delivery",
       "file": "link_external_delivery.md",
-      "sha256": "sha256:3642b6f668214b09b738cc15a040e9c52c022f1a922c62fd87d9cd0d3d6cd186",
+      "sha256": "sha256:92e693efd1ebf48aecadd1cf15aa4c9de2ed85f2840617ecea866cf7a4be4114",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "report",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -6211,8 +6363,9 @@
     {
       "name": "list_analysis_notes",
       "file": "list_analysis_notes.md",
-      "sha256": "sha256:07ad91cc3b53036e3d391887484ab8e9aaef29730bd69b4ac848ab0caecb365b",
+      "sha256": "sha256:fc63ad95a34e9f7da75950843aed6bdf8ba5973cd7467df4d30e1eaa717dd508",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "none",
       "risk": "low",
@@ -6288,8 +6441,9 @@
     {
       "name": "list_available_workspaces",
       "file": "list_available_workspaces.md",
-      "sha256": "sha256:b1b4fb67ddfef9305b02575e616e3b995ed97947189e0464bda6f44d8e53c42b",
+      "sha256": "sha256:380db20bf309d58536651bccf3091c8facd4a6437e2e0ccb1745d046257d9c70",
       "category": "bootstrap",
+      "app_capability": false,
       "domain": "workspace",
       "side_effect": "none",
       "risk": "low",
@@ -6369,8 +6523,9 @@
     {
       "name": "list_external_deliveries",
       "file": "list_external_deliveries.md",
-      "sha256": "sha256:30f1ce022b42f6fc852cc47c385344c13ef173a60db2a554bec973f003166054",
+      "sha256": "sha256:59ec6a3448dd6ffaf1c6b8e6ce5788e793b60cda76ea665c4873a30b1804cec8",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "report",
       "side_effect": "none",
       "risk": "low",
@@ -6446,8 +6601,9 @@
     {
       "name": "list_gui_reviews",
       "file": "list_gui_reviews.md",
-      "sha256": "sha256:ce0962a1384273f1513601df4fc7b54ccebfb7895bc7f39c84e6e13318ad2689",
+      "sha256": "sha256:ded68902884019547dc4a4a69ee2cc044603b67a2f8cb37c0534dd7e69350019",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "governance",
       "side_effect": "none",
       "risk": "low",
@@ -6523,8 +6679,9 @@
     {
       "name": "list_project_files",
       "file": "list_project_files.md",
-      "sha256": "sha256:d4cae600a074c793a8d29829f933c6d4b5dbce76865d08bd76fd05f8b33e6f83",
+      "sha256": "sha256:abf69ef71e825e19dfb04bea6f2cd26dceee01e76671fa80a6c1b519199d2d78",
       "category": "core",
+      "app_capability": false,
       "domain": "project",
       "side_effect": "none",
       "risk": "low",
@@ -6605,8 +6762,9 @@
     {
       "name": "list_projects",
       "file": "list_projects.md",
-      "sha256": "sha256:358d885992107aca5f6f9e456c1d1e72b85ea5b735ce12b40ee360890d90bf27",
+      "sha256": "sha256:0e2674d3ad2ecaa6f400876781c9c80d605dfd66a06e17f822d658334456279d",
       "category": "core",
+      "app_capability": false,
       "domain": "project",
       "side_effect": "none",
       "risk": "low",
@@ -6687,8 +6845,9 @@
     {
       "name": "list_query_steps",
       "file": "list_query_steps.md",
-      "sha256": "sha256:4a92a3415559edddb6d116d0a635c4ee29a09857fa8e39e713048c557816854a",
+      "sha256": "sha256:57ab61de8b094d2b4df07dbac0d77be3d6f0f642df58626d37cb43aa6cab7d20",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "none",
       "risk": "medium",
@@ -6764,8 +6923,9 @@
     {
       "name": "list_skills",
       "file": "list_skills.md",
-      "sha256": "sha256:2b2d03f23a23babc2d21408900da01654934ab8c48441826ce60b92dfa1c82d9",
+      "sha256": "sha256:437b3701b48293cf701bc44942c5197f91baf0dda486f5f422bc2e6bda3f6ab8",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "skill",
       "side_effect": "none",
       "risk": "low",
@@ -6841,8 +7001,9 @@
     {
       "name": "list_sql_tab",
       "file": "list_sql_tab.md",
-      "sha256": "sha256:c73a39aed7b5ae95257da69f705710576f1032d488c11f774613aeb86a40f202",
+      "sha256": "sha256:eb0f9cd0632fefc5ace558d0e9d59630dc3d059764126ff40e7bcd295e6e5bc4",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "none",
       "risk": "low",
@@ -6918,8 +7079,9 @@
     {
       "name": "list_workspace_projects",
       "file": "list_workspace_projects.md",
-      "sha256": "sha256:04e1a35e3831ab97b38886fdb7cb95891a6a051b4a144d2f163f3b9b062c9abf",
+      "sha256": "sha256:25ef7b56ce7f3e8dbd9bdbdaaddc1fc910912168f8baf713fe086d13cac2c796",
       "category": "bootstrap",
+      "app_capability": false,
       "domain": "workspace",
       "side_effect": "none",
       "risk": "low",
@@ -6999,8 +7161,9 @@
     {
       "name": "load_skill",
       "file": "load_skill.md",
-      "sha256": "sha256:a87dbad66739210009b68333f6cafc15110b1f810db55da6536482a2dbc61e0b",
+      "sha256": "sha256:c9e80cb2ff8356d7b1abe85c76179692ceaf2b9ea0f2195e7eb9d2b409a15300",
       "category": "core",
+      "app_capability": false,
       "domain": "skill",
       "side_effect": "none",
       "risk": "low",
@@ -7081,8 +7244,9 @@
     {
       "name": "mcp_cancel_operation",
       "file": "mcp_cancel_operation.md",
-      "sha256": "sha256:6e7d5573c00bb649079ef09acec2feabd96a21ea1691b8e88c4a091bcdcd7542",
+      "sha256": "sha256:c4214cd92da16d394a1cc194d2aa7f4d01eb624b004083113f5dcab926b89a91",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "admin",
       "risk": "medium",
@@ -7156,8 +7320,9 @@
     {
       "name": "mcp_connect_source",
       "file": "mcp_connect_source.md",
-      "sha256": "sha256:5821e9471895f9906303f6126dc53fab274ebbbb4bb866a0688f947b509a9cca",
+      "sha256": "sha256:213f3608af8967650774f67cd29fd82f98a162032e9368474289357c545e7a6c",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "admin",
       "risk": "medium",
@@ -7231,8 +7396,9 @@
     {
       "name": "mcp_disconnect_source",
       "file": "mcp_disconnect_source.md",
-      "sha256": "sha256:ebd06d9814a001401f4932583d824e10cf14c64afb398d2a57b02096ebb0b197",
+      "sha256": "sha256:08e5d637b1fc82aa73ee67b92f9d9244dea9d40669c27bbc7d0e801b5ddfdb85",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "admin",
       "risk": "low",
@@ -7306,8 +7472,9 @@
     {
       "name": "mcp_explore",
       "file": "mcp_explore.md",
-      "sha256": "sha256:5d931165d0b7afe7fbd9aedb58bb91f95e56a6723c5c0830379f28d265e36cdd",
+      "sha256": "sha256:26d1b9b672a3491fd935765f275cfc0d052fe0bccdf01ee187424010a1601b8f",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "none",
       "risk": "medium",
@@ -7381,8 +7548,9 @@
     {
       "name": "mcp_get_normalizer_context",
       "file": "mcp_get_normalizer_context.md",
-      "sha256": "sha256:c22356bc052851cc80828ab519ee4ff0e1936803cc00fef8688c8e7fd72b8238",
+      "sha256": "sha256:017f029f9776e7ca2dd3cd67d16c02e26b942adda825b94711827fa96639b44c",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "none",
       "risk": "medium",
@@ -7456,8 +7624,9 @@
     {
       "name": "mcp_list_global_sources",
       "file": "mcp_list_global_sources.md",
-      "sha256": "sha256:b5d85477eb3e04396b05f7aaebac4c27ea2cb6e012898f703f0e30ad26dab81d",
+      "sha256": "sha256:5efa090cf7354555d3f190057ea9883055b71a9e6e7495c694089677ca83015e",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "none",
       "risk": "low",
@@ -7530,8 +7699,9 @@
     {
       "name": "mcp_materialization_status",
       "file": "mcp_materialization_status.md",
-      "sha256": "sha256:5ebc74c7bdd1bbe908f85ba8dc4e296a383ce3eeeae0cc63e3f1bd71a936bf9f",
+      "sha256": "sha256:2f8cfd31dca2269b8f35b717fcff7f921f2ebcd4a30734d421f888ba13820eb1",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "none",
       "risk": "low",
@@ -7605,8 +7775,9 @@
     {
       "name": "mcp_materialize_download",
       "file": "mcp_materialize_download.md",
-      "sha256": "sha256:2aeeb1db688557d99270929b9485b051759357433ee624391e3e9469c4df80bb",
+      "sha256": "sha256:8c51fbe6b096a5e6b8f9d87a5c96fab3ced229ac1c083e4e46bf1bd4828b7616",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "admin",
       "risk": "high",
@@ -7680,8 +7851,9 @@
     {
       "name": "mcp_promote_source_to_global",
       "file": "mcp_promote_source_to_global.md",
-      "sha256": "sha256:e33a4c88b7e8ba3f3f4ed9eb87019d13cfb2cf7e3a5a8f154ae2f7ff1e52c7bc",
+      "sha256": "sha256:e626af98e856799b394f5a7e7e7537bb5131298e6b27f68c853173807563df4b",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "admin",
       "risk": "high",
@@ -7754,8 +7926,9 @@
     {
       "name": "mcp_pull_table",
       "file": "mcp_pull_table.md",
-      "sha256": "sha256:bab17f9c02eb5b8a31754eb7455867a9ce4452aee9be3ae7a65e15a5624c6df4",
+      "sha256": "sha256:f8c3362ebbf1bc4e84671eb6c46775a96d9d4f86d6551f9b3f50d197949f4061",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "admin",
       "risk": "high",
@@ -7829,8 +8002,9 @@
     {
       "name": "mcp_remove_source",
       "file": "mcp_remove_source.md",
-      "sha256": "sha256:11b4cee7a70ad992a58f3368353a4b1ddb059ac309cfc11474b1e9b1b919a6f5",
+      "sha256": "sha256:9ac5e8d5385f220d0b4ba28e6135c2107626e9b49bd2b56b35490e14a4e5f401",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "admin",
       "risk": "high",
@@ -7903,8 +8077,9 @@
     {
       "name": "mcp_table_info",
       "file": "mcp_table_info.md",
-      "sha256": "sha256:d6be7ec36b4146e6a47e4dc886e9ca0d5c6901d944640fd0a277497e22e7b812",
+      "sha256": "sha256:cbdabad9753fcdbf5e96d1cb3916217343a1c74fbaf4db002d7bdaa106de9112",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "none",
       "risk": "low",
@@ -7978,8 +8153,9 @@
     {
       "name": "mcp_test_source",
       "file": "mcp_test_source.md",
-      "sha256": "sha256:5467daede9956e54dc6b60944f8e4392e06377d62722cc231f60149398b23de2",
+      "sha256": "sha256:ed8b4414bcc1bd1276a9a2c34eca3af136ceca41ebd43464d35a3bb2d010451a",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "none",
       "risk": "low",
@@ -8053,8 +8229,9 @@
     {
       "name": "mcp_test_source_draft",
       "file": "mcp_test_source_draft.md",
-      "sha256": "sha256:84c41fad02b3a2348f55b449f0c4dcee3657d0ca228f8a1504c2b36b022c2868",
+      "sha256": "sha256:91594aea4b8f4d26345603115f05aacf6257f847d05789f1a25a23d6ce5986f4",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "none",
       "risk": "medium",
@@ -8127,8 +8304,9 @@
     {
       "name": "mcp_upsert_source",
       "file": "mcp_upsert_source.md",
-      "sha256": "sha256:7a7318dd937266be2236aa7708dc587ec6fda9ff81c7ded44f530efa84c06576",
+      "sha256": "sha256:e18342def9efb108c56fdd94a8d6a6d6811db303b504a834e3eeaa83ac6016db",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "admin",
       "risk": "high",
@@ -8201,8 +8379,9 @@
     {
       "name": "mcp_validate_download_normalizer",
       "file": "mcp_validate_download_normalizer.md",
-      "sha256": "sha256:bf72e06ab9b9e370c710d50fc43da90f5092ed688896edb0eb6358b0b0e97592",
+      "sha256": "sha256:c5ebb2945e7f84c5897136dc42137085ca26ecd3e6c6615f1cc29543b47fc1e2",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "mcp_source",
       "side_effect": "none",
       "risk": "medium",
@@ -8276,8 +8455,9 @@
     {
       "name": "open_artifact",
       "file": "open_artifact.md",
-      "sha256": "sha256:424936bc621fa1449441c9629731cbf4d507691d02fac23c8db54ff3f0d4b673",
+      "sha256": "sha256:5d7fe4aae53a4cb3a901cd4e302d086ce527a86633f4edb508a07a9e4115f439",
       "category": "core",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "external_write",
       "risk": "low",
@@ -8358,8 +8538,9 @@
     {
       "name": "open_plan",
       "file": "open_plan.md",
-      "sha256": "sha256:6ae9319c6cc45b752be7850005be6d8535596fca306be7112b1dc45ad50c9f12",
+      "sha256": "sha256:47ddb02705d838aec82e9feda1e7e55fd2853d5e9a2f8449bb8503ee5d613c6e",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "plan",
       "side_effect": "external_write",
       "risk": "low",
@@ -8435,8 +8616,9 @@
     {
       "name": "open_report",
       "file": "open_report.md",
-      "sha256": "sha256:8dfa72f24c56babfa3cf8028bff7689588e50161e4a3c1dc9dc7bc61fae13a9a",
+      "sha256": "sha256:68bcebfc728c8c5c179416de3db36d3c23088a6b90aeb6e87e2008f93dbebe46",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "report",
       "side_effect": "external_write",
       "risk": "low",
@@ -8512,8 +8694,9 @@
     {
       "name": "open_sql_tab",
       "file": "open_sql_tab.md",
-      "sha256": "sha256:aecf6b6f5ff94444463a95a9b406d8ab36e962aa1c2e5178383db153d49a6efa",
+      "sha256": "sha256:7fc2c2898e0aa56466d1d02799ddf6d017d360218552f92a1eaf5d1cd040f547",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "none",
       "risk": "low",
@@ -8589,8 +8772,9 @@
     {
       "name": "patch_html_chunk_by_id",
       "file": "patch_html_chunk_by_id.md",
-      "sha256": "sha256:09bc35f4b9bd517d01eec3e2921a1217a4cba27236de26bb02671beb252a692d",
+      "sha256": "sha256:8a08126958a0594e745f1d6d57f2f5ebec70bd1a18403a3814e4eaf9a1310511",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -8665,8 +8849,9 @@
     {
       "name": "patch_html_scripts",
       "file": "patch_html_scripts.md",
-      "sha256": "sha256:daa1ff3ea8616e7fba295e40600f1353aaed2e13167c5a9cb84da63317b4dd64",
+      "sha256": "sha256:3f17050ae7962db4c54757e4474d9a10b1f97fa7ca535e63884ba05bcf490e6a",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -8741,8 +8926,9 @@
     {
       "name": "patch_html_styles",
       "file": "patch_html_styles.md",
-      "sha256": "sha256:8597bf30938c9a9afbcb4a66e7f60eeeb61a3bcfe06b27911d4d979999691249",
+      "sha256": "sha256:acdd5315a4ea8956449e6fabbf9af51f4b4f297f061911450b0e2961bc0ba441",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -8817,8 +9003,9 @@
     {
       "name": "patch_plan",
       "file": "patch_plan.md",
-      "sha256": "sha256:e574123513c03e6eca2970e16b9e8dbfc4d7b92ae90aa81ea7cb6281d821263d",
+      "sha256": "sha256:b4558b1e395ccbe56ea9789c532cee57d3fd0dc02a40585f0ccc765a3349c86f",
       "category": "core",
+      "app_capability": false,
       "domain": "plan",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -8897,8 +9084,9 @@
     {
       "name": "patch_reference",
       "file": "patch_reference.md",
-      "sha256": "sha256:c7be9e25e9d1285a0f6ccb412be43cacc40949a8234b3d9e20dfdea32eb152b4",
+      "sha256": "sha256:cb30ebff351f08ccc461293d2c71926b5231615def3e24017f476fd0173021d7",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "reference",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -8973,8 +9161,9 @@
     {
       "name": "patch_report",
       "file": "patch_report.md",
-      "sha256": "sha256:50195fac23d47a9a505799c6a9c6ff48e4fcbbcd8015de0f0145d616732518e8",
+      "sha256": "sha256:dc11c851f6e8d8b74c75f984b94f3c3b8dd1a53186096d528f9bdf2111040ed8",
       "category": "core",
+      "app_capability": false,
       "domain": "report",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -9053,8 +9242,9 @@
     {
       "name": "plan_workspace_import",
       "file": "plan_workspace_import.md",
-      "sha256": "sha256:ac9aff8ee74469ee106e9a58892b4f0b98988bed5a6d93604a239f5d289c67ef",
+      "sha256": "sha256:f66c031e73dfb5a52f45f76a66e6e3e858722749255a69e068ef389007d452d2",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "plan",
       "side_effect": "workspace_write",
       "risk": "high",
@@ -9128,8 +9318,9 @@
     {
       "name": "prepare_external_ref",
       "file": "prepare_external_ref.md",
-      "sha256": "sha256:c7447945b1e4c8a1737d8613ddd61a750932fa0a6c065aa2423a8f6eeacf29b4",
+      "sha256": "sha256:7f469334a6779ecacf5ae550b758f38cc4cc312c9f56a505d87e43ef1d323690",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "reference",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -9204,8 +9395,9 @@
     {
       "name": "prepare_workspace_export",
       "file": "prepare_workspace_export.md",
-      "sha256": "sha256:c16f4e81b8f3d6ea4c894a431d4bfdc97213154bbadd41c2aa78c55a7d95b471",
+      "sha256": "sha256:f66b8b8eb0b4782f8ded8db15e8a341c22adcf04c136a5701bf8de8700ef315f",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "export",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -9279,8 +9471,9 @@
     {
       "name": "prepare_workspace_import",
       "file": "prepare_workspace_import.md",
-      "sha256": "sha256:2a1ae062efcc7195c1c316d699507b8f04269a9c60958663790bde44b91292a5",
+      "sha256": "sha256:6e3fc56d251aead5fb1ff7982c8f7af773672f5909be8cd2dc1c7c87f486f5c1",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -9354,8 +9547,9 @@
     {
       "name": "query_result",
       "file": "query_result.md",
-      "sha256": "sha256:151f2b99d94c0e02b8eb7a394e9afa00d165892f06f8a6f154ca10680e074f35",
+      "sha256": "sha256:e87e4b63168babe5586736574870f88d965066699c96cce1ddf031fd05ca12d9",
       "category": "core",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "none",
       "risk": "medium",
@@ -9436,8 +9630,9 @@
     {
       "name": "read_analysis_note",
       "file": "read_analysis_note.md",
-      "sha256": "sha256:728eb6eacee83101127cf1508f6d56fe9650a7ebec389375a2e34c9f96502184",
+      "sha256": "sha256:84972b3aea032541ccca6423b322c771008a88aa83c0048db15311eed74e234a",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "none",
       "risk": "low",
@@ -9513,8 +9708,9 @@
     {
       "name": "read_applicable_knowledge",
       "file": "read_applicable_knowledge.md",
-      "sha256": "sha256:46f8d3abb82f27f26e7ad66ed3a3f2192c8b1accbba24fda8661fa6962152db2",
+      "sha256": "sha256:6a83e8a19bfdf84a75ab0abef0efa1232c94137d86826af3767b74fe4c9e77c2",
       "category": "core",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "none",
       "risk": "low",
@@ -9595,8 +9791,9 @@
     {
       "name": "read_artifact",
       "file": "read_artifact.md",
-      "sha256": "sha256:4e659ef540a8aa15cd0762ead0b3325c12a25be236d04e4e684a6ccda818a78e",
+      "sha256": "sha256:16873af2815dc8dc737ee25e657570627df9f7fcfac59dfa48ad58ecb9917ea3",
       "category": "core",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "none",
       "risk": "low",
@@ -9677,8 +9874,9 @@
     {
       "name": "read_artifact_evidence_chain",
       "file": "read_artifact_evidence_chain.md",
-      "sha256": "sha256:f06d17b8a20b6bb7e29f4f3c327f2b6ba8d85af198614396ab619b17c7c46054",
+      "sha256": "sha256:5786fc867544d9cb9da7cf60126e3641ffda49fb6394855a56d29a291b86ee20",
       "category": "core",
+      "app_capability": false,
       "domain": "governance",
       "side_effect": "none",
       "risk": "low",
@@ -9759,8 +9957,9 @@
     {
       "name": "read_html_text",
       "file": "read_html_text.md",
-      "sha256": "sha256:125dd33c263d3a191d22fb72521ec08ca5202920e4a1436fe53f2b54172cb256",
+      "sha256": "sha256:59bee85ff552e6c82a39d1cceefe96b17175a6a68f884017716539ba7b82e44e",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "none",
       "risk": "low",
@@ -9836,8 +10035,9 @@
     {
       "name": "read_human_edit_diffs",
       "file": "read_human_edit_diffs.md",
-      "sha256": "sha256:e031082e0a1df724211cc69ee6871352bff0cffbcdd31a68cf37604413a264c3",
+      "sha256": "sha256:fa11478d1b4bfa96b3251403b98d4d6f2977e6064fb3e9183d0ee0846ad72375",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "none",
       "risk": "low",
@@ -9913,8 +10113,9 @@
     {
       "name": "read_plan",
       "file": "read_plan.md",
-      "sha256": "sha256:a57f56a06c4152c0b747b09bf077356300ba3134b119c278074137a68674b769",
+      "sha256": "sha256:7dad66a33156136360b73f4a0bb4a7831467c11ee4cd5610d68828c63277ef54",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "plan",
       "side_effect": "none",
       "risk": "low",
@@ -9990,8 +10191,9 @@
     {
       "name": "read_reference",
       "file": "read_reference.md",
-      "sha256": "sha256:4496a60ba11fa40882e6df67c81a805a913b0f55f66356e3de4077936cb8a5d9",
+      "sha256": "sha256:bbdcfc31e64bcd2239c27c32412150139a1f2261edcd31b0befcea0aed71203b",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "reference",
       "side_effect": "none",
       "risk": "low",
@@ -10067,8 +10269,9 @@
     {
       "name": "read_reference_source",
       "file": "read_reference_source.md",
-      "sha256": "sha256:26b364e906bb088d585e9b51533e9684b85af97e202df612027c873bf653ac35",
+      "sha256": "sha256:3bdc4c58cce505d932dd5f19a4d99c413c532d624a227aa771724076a662d561",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "reference",
       "side_effect": "none",
       "risk": "medium",
@@ -10144,8 +10347,9 @@
     {
       "name": "read_report",
       "file": "read_report.md",
-      "sha256": "sha256:8fbec28c999ed32ca75f9b9de5301c5cde4737291b073315142d9dc1d1870880",
+      "sha256": "sha256:071309807862aa3fccf8d14394510dc9054e7cca8af01c2106fdabb75b476f03",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "report",
       "side_effect": "none",
       "risk": "low",
@@ -10221,8 +10425,9 @@
     {
       "name": "read_schema",
       "file": "read_schema.md",
-      "sha256": "sha256:2910737510e4bd96c4c9276da80d002d41dc71fb07a42609c40f8ff92dccc04e",
+      "sha256": "sha256:d0eeb0eb19561cee7979ae0f652698eedba6bc740e58f3095416e08cb50d4576",
       "category": "core",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "none",
       "risk": "low",
@@ -10303,8 +10508,9 @@
     {
       "name": "read_skill_resource",
       "file": "read_skill_resource.md",
-      "sha256": "sha256:1fe398f07b98557627cdf727d36572180adc5004b6834aaafcf8bd93a079d582",
+      "sha256": "sha256:fdae3c2b9beca4df72ca2cb6d043c2cd7527ff940c71f999ba1e044e5e57fa63",
       "category": "core",
+      "app_capability": false,
       "domain": "skill",
       "side_effect": "none",
       "risk": "low",
@@ -10385,8 +10591,9 @@
     {
       "name": "read_workspace_change",
       "file": "read_workspace_change.md",
-      "sha256": "sha256:17bd06445581db60549fad15ead5c0cc7aaafe8f4b6cb6a534e6bbfd343a8917",
+      "sha256": "sha256:d88a7664afc8e0d5969bb72c9143441f54de175af93c519246d0c47c78456d9d",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "none",
       "risk": "low",
@@ -10462,8 +10669,9 @@
     {
       "name": "read_workspace_changes",
       "file": "read_workspace_changes.md",
-      "sha256": "sha256:cf45007e6f323445dafd12c4313fa3afd4358f2ba48e8112deef710bd4edce97",
+      "sha256": "sha256:e7870ded0406230a82212e0c3bcc8a004fb5165ae1816254c1121ea08a2f426c",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "none",
       "risk": "low",
@@ -10539,8 +10747,9 @@
     {
       "name": "read_workspace_manifest",
       "file": "read_workspace_manifest.md",
-      "sha256": "sha256:3d97fd2896eb1e61b4c86b5961c6dc7367275abfabdb21ac51d5ccde4f05e9d6",
+      "sha256": "sha256:b8f78f7fc81c2f99a60b7a0d48437410b3de8dee59f53766d0d9699ccc3cc67a",
       "category": "core",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "none",
       "risk": "low",
@@ -10621,8 +10830,9 @@
     {
       "name": "record_analysis_note",
       "file": "record_analysis_note.md",
-      "sha256": "sha256:791d628a58fb22221f0fc6fe0c504e7fc1a825acaa5a54adb63320e21036eb5c",
+      "sha256": "sha256:4f6bcee0055051db0d538443f7aa7a0d8b22de5420130d53c7871f311d2109ab",
       "category": "core",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "workspace_write",
       "risk": "low",
@@ -10699,8 +10909,9 @@
     {
       "name": "rename_md_alias",
       "file": "rename_md_alias.md",
-      "sha256": "sha256:21cb2b56e437ad19fb7074c363f27a1025f6f8888ca693f72d3254b74780d2a9",
+      "sha256": "sha256:a7115824185077566d792185c8dca83e3d4529906c66879e12d03c663ed79bd4",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "workspace_write",
       "risk": "low",
@@ -10775,8 +10986,9 @@
     {
       "name": "request_gui_review",
       "file": "request_gui_review.md",
-      "sha256": "sha256:a5ee6aec7ff4f8c61c906f823482b478a0bd3751f78846de5833a8de273ff548",
+      "sha256": "sha256:5aa89d9fb0d3d8d1b7bcfb532d409c3c5642a39c1cb191b38944d783a42df665",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "governance",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -10851,8 +11063,9 @@
     {
       "name": "request_html_report_export",
       "file": "request_html_report_export.md",
-      "sha256": "sha256:09d05ab59d7b00c8b062f3c969561730a690dab83eb19abf1041ca92a6aa4692",
+      "sha256": "sha256:6d590cef0336ad09a5bd9095df6bb8f212f1c8092838e48b3f4769390866cccd",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "external_write",
       "risk": "medium",
@@ -10926,8 +11139,9 @@
     {
       "name": "resolve_annotations",
       "file": "resolve_annotations.md",
-      "sha256": "sha256:0422f737cd95c33d3d5889d6c4488244e7cf6be3bac6084cc02481dd65ec29f4",
+      "sha256": "sha256:d0ca5918b3debb5727588d73fbb94acc1aa7453c543700815cf241525f488c97",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -11002,8 +11216,9 @@
     {
       "name": "run_anomaly_detection",
       "file": "run_anomaly_detection.md",
-      "sha256": "sha256:569ea9f9a720ca09fd49919b6f6de4d71c34722a2fafbb2937ee5045c41e3dbf",
+      "sha256": "sha256:fedb42d9a53dd980b02f59dcd424b8ffc5dcd9d5270a7f5f6fcb958646cb6442",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "statistics",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -11077,8 +11292,9 @@
     {
       "name": "run_chi_square",
       "file": "run_chi_square.md",
-      "sha256": "sha256:6a290d0ed043165153da35bc9dc4076ef79386f828d1dd365ee40feb8e224614",
+      "sha256": "sha256:81f52467e0cc21ef08dcf190caacf08bfd9917d2fc7d6eef25b72daf9f43c855",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "statistics",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -11152,8 +11368,9 @@
     {
       "name": "run_clustering",
       "file": "run_clustering.md",
-      "sha256": "sha256:4477fb0a28263806b0bc9cbe91e87fb2faf4deb7396b101e0d4de5fcce11b9df",
+      "sha256": "sha256:f7b5aeb573f3c8a3968ff6e6d4f15fef9d0ae4904983bbf018f53e6ac97ea53e",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "statistics",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -11227,8 +11444,9 @@
     {
       "name": "run_correlation",
       "file": "run_correlation.md",
-      "sha256": "sha256:63686d57bb7ccaa24e6f3fab7981c551cb0b73ea47824cb2373147ea4c07f86a",
+      "sha256": "sha256:9fc4e185cba32d42739848c98ba1245df29740d594c4ef7e5eddde33dfb30308",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "statistics",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -11302,8 +11520,9 @@
     {
       "name": "run_descriptive_stats",
       "file": "run_descriptive_stats.md",
-      "sha256": "sha256:3ee85f66c0dc5e7ba5f7b31d31ae2d1af1c97d8912bf72036c6ec54e282b311c",
+      "sha256": "sha256:0b07b2759d66ed28f120816aee7782028167c43819f9fcdd5e9699d99cb6d004",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "statistics",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -11377,8 +11596,9 @@
     {
       "name": "run_forecast",
       "file": "run_forecast.md",
-      "sha256": "sha256:ea5c485150f8e4a3d6223667a646cbae31635bb24f35fefeb557299e026ad7bd",
+      "sha256": "sha256:5eac1b3b40209555e5926fc56d624a72aac59bf6590aea89314655bf5a508ff8",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "statistics",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -11452,8 +11672,9 @@
     {
       "name": "run_proportion_test",
       "file": "run_proportion_test.md",
-      "sha256": "sha256:1298969275eead179bc15d677cf8b831d9c2cb83cb2475431d2d0691503e8d5b",
+      "sha256": "sha256:dfd025b2f737129db590fec0fbe9c77907ded2b6f7f0a5536938a4965b02ff4b",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "statistics",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -11527,8 +11748,9 @@
     {
       "name": "run_query",
       "file": "run_query.md",
-      "sha256": "sha256:9b4ceb1552e90ffb2e3003b902cb2a120165fbd032ee5604ac96fc04c809a6cd",
+      "sha256": "sha256:cfe39cd36b3dc0507d7a728ee07a977230f19f561663529218241578ac538cb4",
       "category": "core",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "workspace_write",
       "risk": "high",
@@ -11605,8 +11827,9 @@
     {
       "name": "run_regression",
       "file": "run_regression.md",
-      "sha256": "sha256:05c84acbd3aa168eef2d2f7054fced94d17699e0ad35faebece48b4c33b8c681",
+      "sha256": "sha256:85247699dbf2d4f76ffb744cc2ed1fa108682533883bf96d672fdc8720cddd1b",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "statistics",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -11680,8 +11903,9 @@
     {
       "name": "run_sql_tab",
       "file": "run_sql_tab.md",
-      "sha256": "sha256:ebd50917329a52981687828f61d4ed0120ad6d46e87f1f7fac1eb92011f20566",
+      "sha256": "sha256:a703dde5c29db0dac7858bcbb7a690373134e317bcc3043bcfe5cc0c68a3fd4a",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "workspace_write",
       "risk": "high",
@@ -11755,8 +11979,9 @@
     {
       "name": "run_trend_test",
       "file": "run_trend_test.md",
-      "sha256": "sha256:cd169f73c0a08ff09997289ab23eb54430994dd80678413e0e62359ea814acdf",
+      "sha256": "sha256:528a2a3e8c673c5e11e239fe476c9d3b2667e1a6e2759e35a21c62a7d897c2ed",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "statistics",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -11830,8 +12055,9 @@
     {
       "name": "run_ts_decompose",
       "file": "run_ts_decompose.md",
-      "sha256": "sha256:94a7f2f991ea6dd9e07d0761b6ac753e60dd435a3f738915ddddab77878184ab",
+      "sha256": "sha256:67995e33faf02af55aad08d9da1903ac2473648eda2f1cae621972c8f1b972df",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "statistics",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -11905,8 +12131,9 @@
     {
       "name": "run_ttest",
       "file": "run_ttest.md",
-      "sha256": "sha256:24667fff814f5c89264a80eb0bbea8a43872bd5eddb5d5e7f99615e90a7b2241",
+      "sha256": "sha256:c4620fef876177a7c7f01fe693c7ec188fe3850da3bc0058feabe19bb298bf7c",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "statistics",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -11980,8 +12207,9 @@
     {
       "name": "save_external_ref",
       "file": "save_external_ref.md",
-      "sha256": "sha256:5c7e7876b7df478421c32331920380c5465a12e847586c321728ac230ad41a06",
+      "sha256": "sha256:6aaadc956bace21058bab14d5e0252ced3a0cb10a8bda403d198bdede8cf2eb4",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "reference",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -12056,8 +12284,9 @@
     {
       "name": "save_staged_html_export",
       "file": "save_staged_html_export.md",
-      "sha256": "sha256:e7f8cdf7c9474c2cf540ae54255b2614115cc06fbf0ef0b3cc9f58fdb838f696",
+      "sha256": "sha256:b6f669cc150a024bab615baf1e08724ae694222efacc144db41e414501231700",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "workspace_write",
       "risk": "high",
@@ -12131,8 +12360,9 @@
     {
       "name": "save_staged_result_export",
       "file": "save_staged_result_export.md",
-      "sha256": "sha256:b2ec6ce1d47f8c1bcc130f0c31c7c4fa4b33bc19c2f4c5c0b72e2c2db56cab8c",
+      "sha256": "sha256:96200905e5c0fd9ea4dfaa569b58fac18d04fe6103cd6009edafbc269093b0e3",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "export",
       "side_effect": "admin",
       "risk": "high",
@@ -12206,8 +12436,9 @@
     {
       "name": "save_workspace_export",
       "file": "save_workspace_export.md",
-      "sha256": "sha256:20eb7f244b8de0fc3f65732a43af6ce30b4224397f999a7d5e20e8dd26020282",
+      "sha256": "sha256:7ab8c1b5c14e298d589dc20f620631fe3fe5d0534c27258fc0c29f7e6d730066",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "export",
       "side_effect": "admin",
       "risk": "high",
@@ -12281,8 +12512,9 @@
     {
       "name": "search_capabilities",
       "file": "search_capabilities.md",
-      "sha256": "sha256:6d074eb765d1af2d3c0e680d454138d0c187755a57d2c7597cd46cbace76ed5b",
+      "sha256": "sha256:4cf79e03ee923e8c2cb12f16aa13b398c224268e1365f1d0bbae4b7579f4b7df",
       "category": "meta",
+      "app_capability": false,
       "domain": "artifact",
       "side_effect": "none",
       "risk": "low",
@@ -12358,8 +12590,9 @@
     {
       "name": "select_workspace",
       "file": "select_workspace.md",
-      "sha256": "sha256:586a7835f803e0a0931a114afe74a2734d77167fa82c321ce38da507a57249b2",
+      "sha256": "sha256:a378669db4cc9bbb0aa3f2e15d579a04664ff9e5b320b8d399ccc57b47077693",
       "category": "bootstrap",
+      "app_capability": false,
       "domain": "workspace",
       "side_effect": "external_write",
       "risk": "low",
@@ -12439,8 +12672,9 @@
     {
       "name": "set_execution_report_contract",
       "file": "set_execution_report_contract.md",
-      "sha256": "sha256:02560d77412594372bde84e396aae9b3823753ac86c34c0e8f598f3779fa92f1",
+      "sha256": "sha256:04df254e578be9411d630971c0204c7fabf30797ba56c68e3a98ab2d3c82d807",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "report",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -12514,8 +12748,9 @@
     {
       "name": "show_tables",
       "file": "show_tables.md",
-      "sha256": "sha256:eafcc1deaa5d5fa7f4db1bf1465b408c2d9b5dfcb5e86d134c8014dd977419a2",
+      "sha256": "sha256:2cc7b7cb8ddd8447240efd71f1ae490927a8bff702c690ffe49aca03dfe1bec7",
       "category": "core",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "none",
       "risk": "low",
@@ -12596,8 +12831,9 @@
     {
       "name": "source_run_sql_tab",
       "file": "source_run_sql_tab.md",
-      "sha256": "sha256:50d44905e012e88caa3ba5d880daa04edd8d028f5096c0efa749e48188095b8b",
+      "sha256": "sha256:83bf14686ee12c8789b1f26b028a384259734328241c13c64f44e8379a73be12",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "workspace_write",
       "risk": "high",
@@ -12671,8 +12907,9 @@
     {
       "name": "sql_tab_result",
       "file": "sql_tab_result.md",
-      "sha256": "sha256:aec64fd171610b5e370d6439b8d3e183836efd301f445aa27f74a52265b4cb61",
+      "sha256": "sha256:6ce42c42baacf8a76bb0c44488b038a167da416548e00660cd838c3cf7e714fa",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "none",
       "risk": "medium",
@@ -12748,8 +12985,9 @@
     {
       "name": "stage_html_report_export",
       "file": "stage_html_report_export.md",
-      "sha256": "sha256:783db1b7c9a0b0c93e75666ca802d1a636790beb55873c3f9e62e76255118be2",
+      "sha256": "sha256:d72752fe88c9dd22b8be6e836f0b47c4a9d25e6b330a0b46d0b4d85f3021434d",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "external_write",
       "risk": "medium",
@@ -12823,8 +13061,9 @@
     {
       "name": "stage_result_export",
       "file": "stage_result_export.md",
-      "sha256": "sha256:d4a1f4989f3ed4b87bc0b06aa7269f803b4236f1b9395a2654aaff5d19cc92ff",
+      "sha256": "sha256:67aceeec07756f12cc6bc7ee997e172e710339f9536831c08025867892807520",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "export",
       "side_effect": "external_write",
       "risk": "medium",
@@ -12898,8 +13137,9 @@
     {
       "name": "start_workspace_export",
       "file": "start_workspace_export.md",
-      "sha256": "sha256:3a51c52f146727ea2ec961b0a379286d02535833c58f6e3d147416179b50abb3",
+      "sha256": "sha256:76a0fef05ad86aba9552795363bc74fb22e13fbac43a8dbfa2bcebe445ec87f9",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "export",
       "side_effect": "external_write",
       "risk": "high",
@@ -12973,8 +13213,9 @@
     {
       "name": "unlink_external_delivery",
       "file": "unlink_external_delivery.md",
-      "sha256": "sha256:69407b27ebd2abe11e54faa511487db999f04fb52e27868c348746efaa8b26b8",
+      "sha256": "sha256:ae6795b8d851ababb7eceb85e0549213c1f7d6c1509418b1b25da8f242c4965a",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "report",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -13049,8 +13290,9 @@
     {
       "name": "update_external_delivery",
       "file": "update_external_delivery.md",
-      "sha256": "sha256:967fd12298f5b64a07a2d6ca94ed6f06c6792b7e4e5278312b4f2d72c5750f13",
+      "sha256": "sha256:4022a25756b9db248e63df4c8375b88c783139a4ec92393025bc96e98e703689",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "report",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -13125,8 +13367,9 @@
     {
       "name": "update_plan",
       "file": "update_plan.md",
-      "sha256": "sha256:9ac8397e582b92c4b387acb12d0ab7e3c0b3dcffe63c2d125674c7fffdb07f9d",
+      "sha256": "sha256:58b69905179c11ae37826eb7e71585442e4d9ea5d95f7ddd20baebc75965cdff",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "plan",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -13201,8 +13444,9 @@
     {
       "name": "update_report",
       "file": "update_report.md",
-      "sha256": "sha256:b0df782fdef2b64380f2fa6fdf5b7c0b55a6254bbe83c49a4feea9caa8103864",
+      "sha256": "sha256:807133c1112eca9dbcc1ae6e6c56eea1b4c5ae76784389dfa9255b3b7dab915a",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "report",
       "side_effect": "workspace_write",
       "risk": "medium",
@@ -13277,8 +13521,9 @@
     {
       "name": "validate_html_report",
       "file": "validate_html_report.md",
-      "sha256": "sha256:15b8131267d7ced1971203ab32eb788677f36431da5115d17c9509ae9f9e27ec",
+      "sha256": "sha256:fc5a5100242a6db2bbea9ae622580ff74108c4b39d66540562123c6128f8c679",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "html",
       "side_effect": "none",
       "risk": "low",
@@ -13354,8 +13599,9 @@
     {
       "name": "validate_query",
       "file": "validate_query.md",
-      "sha256": "sha256:a9e2fa0a2b51c5371ef13337910b833c0ad7cd5e7a219ddc6b82ac8569044c53",
+      "sha256": "sha256:5e7da23df01fa54c230450e2693a55c71cf19e5ded60317b2f70ad9430324de9",
       "category": "core",
+      "app_capability": false,
       "domain": "query",
       "side_effect": "none",
       "risk": "medium",
@@ -13434,8 +13680,9 @@
     {
       "name": "verify_plan",
       "file": "verify_plan.md",
-      "sha256": "sha256:c5ecb3791543611e252b896f0f44ed563ddacfcfdfdb6c9515d20d66544bc14a",
+      "sha256": "sha256:1d0761313bf8249c0a30d220b73ffe0a9ca918deb97221be3d3953351e91c5e3",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "plan",
       "side_effect": "none",
       "risk": "low",
@@ -13511,8 +13758,9 @@
     {
       "name": "verify_report",
       "file": "verify_report.md",
-      "sha256": "sha256:6ac47c50430a8893e3c3faf6b4654acdabad9c50371bdfc4d7921a25d4a1be25",
+      "sha256": "sha256:1fc9f0b64b8169e0d55742d5006ad78c8d07b542bab8fe4c961182806efdcc62",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "report",
       "side_effect": "none",
       "risk": "low",
@@ -13588,8 +13836,9 @@
     {
       "name": "write_plan_todo",
       "file": "write_plan_todo.md",
-      "sha256": "sha256:06044d4e64ccf769f3da5c1275b8c1cc6cbc4b6158537d6462b1b2b1a76aa4c2",
+      "sha256": "sha256:0fe17ea9e890050cc5ab2d84774abedd539b88eb195ee48267e6de21ec568261",
       "category": "long-tail",
+      "app_capability": false,
       "domain": "plan",
       "side_effect": "workspace_write",
       "risk": "medium",

@@ -37,7 +37,7 @@ export function privateDirectory(create) {
       foreach($r in $acl.GetAccessRules($true,$false,[System.Security.Principal.SecurityIdentifier])) { $acl.RemoveAccessRuleAll($r) }
       $acl.AddAccessRule([System.Security.AccessControl.FileSystemAccessRule]::new($id,'FullControl',$flags,'None','Allow'))
       Set-Acl -LiteralPath $p -AclObject $acl
-    `],{stdio:'ignore',env:{...process.env,LANTIDE_PRIVATE_DIRECTORY:home,LANTIDE_PRIVATE_NEW:fresh?'1':'0'}});
+    `],{stdio:'ignore',windowsHide:true,env:{...process.env,LANTIDE_PRIVATE_DIRECTORY:home,LANTIDE_PRIVATE_NEW:fresh?'1':'0'}});
   } catch (e) { if (e instanceof CliError) throw e; fail('CLI_PRIVATE_STATE_REQUIRED','The state directory must belong to the current user and deny access to other users.'); }
 }
 export function readState(name) {

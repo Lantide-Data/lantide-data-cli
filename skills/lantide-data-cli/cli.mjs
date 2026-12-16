@@ -8,6 +8,8 @@ const DISCOVERY=new Set(['list_available_workspaces','get_workspace_overview','l
 const IMPORT=new Set(['prepare_workspace_import','plan_workspace_import','get_workspace_import','apply_workspace_import','cancel_workspace_import']);
 const SKILLS=new Set(['list_skills','load_skill','read_skill_resource']);
 const INVOKERS=new Set(['invoke_read_capability','invoke_write_capability']);
+const APP_CAPABILITIES=new Set(['export_issue_diagnostics']);
+const WORKSPACE_OPTIONS=['work','expect-workspace','in','snapshot','source-workspace-id'];
 const FIELDS=['owner_key','expected_workspace_id','target_workspace_id','expected_source'];
 const BOOTSTRAP=new Set(['select_workspace','create_workspace_and_select']);
 const HASH=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
@@ -169,24 +171,43 @@ function adoption(reply,workName,profile,dest,prior) {
 
 async function main(argv) {
   if(Number(process.versions.node.split('.')[0])<24) fail('CLI_NODE_REQUIRED','Install Node.js 24 or newer.');
-  if(argv.length===0||['-h','--help','help'].includes(argv[0])) return {status:'ok',usage:['status','bind WORKSPACE [--keep-gui]','resume [--expect-workspace WORKSPACE]','switch WORKSPACE [--keep-gui]','guide [read] URI','tools','describe TOOL','call TOOL [JSON|@FILE|-] [--in TARGET] [--snapshot ID]'],shared_options:['--work NAME','--expect-workspace ID','--timeout MILLISECONDS'],documentation:'SKILL.md'};
+  if(argv.length===0||['-h','--help','help'].includes(argv[0])) return {status:'ok',usage:['status','bind WORKSPACE [--keep-gui]','resume [--expect-workspace WORKSPACE]','switch WORKSPACE [--keep-gui]','guide [read] URI','tools','describe TOOL','call TOOL [JSON|@FILE|-] [--in TARGET] [--snapshot ID]','call export_issue_diagnostics [JSON]  (application capability: no work, no workspace flags)'],shared_options:['--work NAME','--expect-workspace ID','--timeout MILLISECONDS'],documentation:'SKILL.md'};
   const {opts,rest}=argumentsOf(argv);
   let [cmd,...params]=rest;
   if(!cmd) fail('CLI_USAGE','Use --help.');
   if(cmd==='setup') fail('CLI_USAGE','Local CLI connects automatically. Start Lantide 0.4.2+ and run status.');
   if(opts['keep-gui']&&!['bind','switch'].includes(cmd)) fail('CLI_USAGE','--keep-gui is only for bind or switch.');
   if(opts['args-file']&&['status','resume','describe','tools','guide','bind','switch'].includes(cmd)) fail('CLI_USAGE','--args-file is only for tool calls.');
+  const requested=cmd==='call'||cmd==='describe'?params[0]:cmd;
+  const appTool=APP_CAPABILITIES.has(requested)?requested:null;
+  if(appTool) for(const key of WORKSPACE_OPTIONS) if(opts[key]!==undefined) fail('CLI_USAGE',`--${key} is not supported by ${appTool}; it is an application capability that needs no work or workspace.`);
   const workName=label(opts.work??'default');
   const config=localConnection(), profile=config.profileId;
   const workFile=`work.${profile}.${workName}.json`;
   const transitionFile=`pending.${profile}.${workName}.json`;
   const timeout=opts.timeout===undefined?120000:Number(opts.timeout);
   if(!Number.isSafeInteger(timeout)||timeout<100||timeout>3600000) fail('CLI_USAGE','--timeout requires milliseconds between 100 and 3600000.');
+  // Application capability arguments are validated before the transport opens, so a usage error sends nothing.
+  let appArgs=null;
+  if(appTool) {
+    if(cmd==='describe') {
+      if(params.length!==1) fail('CLI_USAGE','describe TOOL');
+    } else {
+      if(cmd!=='call') params=[cmd,...params];
+      if(params.length<1||params.length>2||(opts['args-file']&&params.length>1)) fail('CLI_USAGE','call TOOL [JSON|@FILE|-|--args-file FILE]');
+    }
+    appArgs=cmd==='describe'?{}:argsOf(opts['args-file']?`@${opts['args-file']}`:params[1]);
+    rejectReserved(appArgs);
+  }
   privateDirectory(true);
   remember(config.connection.headers);
-  let work=readState(workFile);
-  if(work?.key) secretValues.add(work.key);
-  const pending=readState(transitionFile);
+  // Application capabilities are dispatched before any saved work or unfinished binding is read.
+  let work=null, pending=null;
+  if(!appTool) {
+    work=readState(workFile);
+    if(work?.key) secretValues.add(work.key);
+    pending=readState(transitionFile);
+  }
   if(cmd==='guide') {
     guardNoOptions(opts,['work','in','expect-workspace','snapshot','source-workspace-id']);
     if(params[0]==='read') params=params.slice(1);
@@ -203,36 +224,90 @@ async function main(argv) {
     catalog=catalogState.map;
     return true;
   };
+  if(appTool) {
+    // A null work attaches no saved identity: this route must work before any workspace selection.
+    let cap=await descriptor(appTool,null,catalog);
+    if(!cap&&await refreshCatalog()) cap=await descriptor(appTool,null,catalog);
+    if(!cap) fail('CLI_TOOL_UNAVAILABLE',`${appTool} is not available on this Lantide Data desktop app. Update Lantide Data to a version that offers the Agent diagnostics export, then retry.`,versionInfo(config.appVersion));
+    if(cmd==='describe') return {status:'ok',tool_name:appTool,...(catalog.get(appTool)?{direct:catalog.get(appTool)}:{}),capability:cap};
+    if(cap.capability_id!==`lantide.tool.${appTool}`||cap.invocation!=='write'||cap.binding_state!=='available_before_selection') fail('CLI_TOOL_UNAVAILABLE',`The connection does not offer ${appTool} as a write capability available before workspace selection. The CLI will not select a workspace or send work identity to obtain it.`);
+    if(!catalog.has('invoke_write_capability')) await refreshCatalog();
+    if(!catalog.has('invoke_write_capability')) fail('CLI_TOOL_UNAVAILABLE','The selected tool or invocation route is not exposed.');
+    return finish(await raw('invoke_write_capability',{capability_id:cap.capability_id,arguments:appArgs},true));
+  }
   if(cmd==='tools') {
     if(params.length) fail('CLI_USAGE','tools accepts no positional arguments.');
     guardNoOptions(opts,['in','snapshot','source-workspace-id']); expected(work?.workspace,opts['expect-workspace']);
     return {status:'ok',tools:[...catalog.values()]};
   }
-  if(cmd==='resume'||cmd==='status') {
+  const contextView=(data,saved,transition)=>({...data,profile,work:saved?.key||transition?workName:null,
+    workspace_id:data?.context_identity?.bound_workspace??null,...versionInfo(config.appVersion),
+    ...(transition?{local_transition:{kind:transition.kind,target:transition.target,
+      recovery:transition.kind==='resume'?'Repeat resume with the same work and expected workspace.':'Check resume or repeat the exact original bind if no owner was returned.'}}:{})});
+  const staleOwner=err=>err instanceof CliError&&err.payload?.code==='OWNER_KEY_INVALID';
+  const recoverable=(saved,transition)=>Boolean(saved?.key&&typeof saved.workspace==='string'&&saved.workspace.trim()&&(!transition||transition.kind==='resume'));
+  if(cmd==='status'||cmd==='resume') {
     if(params.length) fail('CLI_USAGE',`${cmd} accepts no positional arguments.`);
     guardNoOptions(opts,['in','snapshot','source-workspace-id']);
-    if(cmd==='resume'&&!work?.key) fail('CLI_WORK_MISSING',pending?'Initial binding result is unknown; only the exact original command can recover it.':'No saved owner for this work. Do not bind to resume an old work.');
-    if(cmd==='resume'&&pending?.kind==='switch') {
-      return locked(`mutation.${profile}.${workName}`,async()=>{
-        work=readState(workFile);
-        const current=readState(transitionFile);
-        const data=await checkBound(work,catalog);
-        const actual=data?.context_identity?.bound_workspace;
-        if(current?.kind==='switch'&&actual===current.target) {
-          expected(actual,opts['expect-workspace']);
-          writeState(workFile,{...work,workspace:actual}); removeState(transitionFile);
-        } else {
-          expected(actual,work.workspace); expected(actual,opts['expect-workspace']);
-          if(current) fail('CLI_WORK_SWITCH_UNCERTAIN','The old workspace is still selected. Wait for any in-flight switch, then explicitly retry the same switch.');
-        }
-        return {...data,profile,work:workName,workspace_id:actual,...versionInfo(config.appVersion)};
-      });
+    if(cmd==='status') {
+      let data;
+      try { data=await checkBound(work,catalog); }
+      catch(err) {
+        if(!staleOwner(err)||!recoverable(work,pending)) throw err;
+        expected(work.workspace,opts['expect-workspace']);
+        return finish({exit:err.exit,data:{...err.payload,work:workName,workspace_id:work.workspace,
+          message:'Saved work credential is invalid. Run resume to rebind the same workspace.',
+          next_action:{command:'resume',work:workName,expected_workspace_id:work.workspace}}});
+      }
+      const actual=data?.context_identity?.bound_workspace;
+      if(work?.key&&!pending) expected(actual,work.workspace);
+      expected(actual,opts['expect-workspace']);
+      return contextView(data,work,pending);
     }
-    const data=await checkBound(work,catalog);
-    const actual=data?.context_identity?.bound_workspace;
-    if(work?.key&&!pending) expected(actual,work.workspace);
-    expected(actual,opts['expect-workspace']);
-    return {...data,profile,work:work?.key||pending?workName:null,workspace_id:actual??null,...versionInfo(config.appVersion),...(pending?{local_transition:{kind:pending.kind,target:pending.target,recovery:'Check resume or repeat the exact original bind if no owner was returned.'}}:{})};
+    return locked(`mutation.${profile}.${workName}`,async()=>{
+      const saved=readState(workFile), current=readState(transitionFile);
+      if(!saved?.key) fail('CLI_WORK_MISSING',current?'Initial binding result is unknown; only the exact original command can recover it.':'No saved owner for this work. Do not bind to resume an old work.');
+      secretValues.add(saved.key);
+      const fingerprint=HASH(['resume',saved.workspace,saved.key]);
+      let data;
+      try { data=await checkBound(saved,catalog); }
+      catch(err) {
+        if(!staleOwner(err)||!recoverable(saved,current)) throw err;
+        expected(saved.workspace,opts['expect-workspace']);
+        if(current&&(current.target!==saved.workspace||current.fingerprint!==fingerprint)) {
+          fail('CLI_WORK_BINDING_UNCERTAIN','The saved work changed during recovery. Inspect status before continuing.');
+        }
+        if(!catalog.has('select_workspace')) await refreshCatalog();
+        if(!catalog.has('select_workspace')) fail('CLI_TOOL_UNAVAILABLE','The current profile does not expose select_workspace.');
+        const intent=current??{kind:'resume',target:saved.workspace,fingerprint,idempotency:randomUUID()};
+        if(!current) writeState(transitionFile,intent);
+        const reply=await raw('select_workspace',{workspace_id:saved.workspace,activate_gui:false,idempotency_key:intent.idempotency},true);
+        if(reply.exit) {
+          if(reply.exit!==2&&reply.data?.status==='error'&&!reply.data?.operation_id) removeState(transitionFile);
+          return finish(reply);
+        }
+        const accepted=adoption(reply,workName,profile,saved.workspace,null);
+        writeState(workFile,accepted.state); removeState(transitionFile);
+        const context=accepted.view.analysis_context;
+        return {...(isObject(context)&&context.status!=='error'?context:{}),...accepted.view,
+          binding:'recreated',...versionInfo(config.appVersion)};
+      }
+      const actual=data?.context_identity?.bound_workspace;
+      if(current?.kind==='switch'&&actual===current.target) {
+        expected(actual,opts['expect-workspace']);
+        writeState(workFile,{...saved,workspace:actual}); removeState(transitionFile);
+      } else {
+        expected(actual,saved.workspace); expected(actual,opts['expect-workspace']);
+        if(current?.kind==='switch') fail('CLI_WORK_SWITCH_UNCERTAIN','The old workspace is still selected. Wait for any in-flight switch, then explicitly retry the same switch.');
+        if(current?.kind==='resume') {
+          // A previous resume may have persisted the new key before removing its intent.
+          if(current.target!==actual||current.fingerprint===fingerprint) fail('CLI_WORK_BINDING_UNCERTAIN','An earlier resume is still awaiting recovery.');
+          removeState(transitionFile);
+          return {...contextView(data,saved),binding:'recreated'};
+        }
+      }
+      return contextView(data,saved,current?.kind==='switch'?undefined:current);
+    });
   }
   if(cmd==='describe') {
     guardNoOptions(opts,['in','snapshot','source-workspace-id']); expected(work?.workspace,opts['expect-workspace']);

@@ -39,11 +39,11 @@ CLI 每次工作呼叫都自動帶 `owner_key` 與 `expected_workspace_id`，所
 | `status` | 不需要已保存的 work | 不會 | 看目前 context；也會回報未完成的本機轉移 |
 | `bind WS` | 這個 work **還沒有** key | 會：建立新綁定 | 只給新工作 |
 | `switch WS` | 這個 work 已有 key | 會：同一份工作換工作區 | 保留 key、Plan 核准與待審紀錄 |
-| `resume` | 這個 work 已有 key | 不會（除非有未完成的切區要收尾） | 接續；核對已綁定工作區 |
+| `resume` | 這個 work 已有 key | key 失效時重綁原工作區；或收尾未完成的切區 | 核對工作區，不重放舊操作 |
 
 `--expect-workspace` 核對的是**目前**工作身分，不是目標；和後端回報不同就以 `WORKSPACE_BINDING_MISMATCH` 失敗。
 
-已保存的 work 不能再 `bind`（`CLI_WORK_EXISTS`）；沒有 key 的 work 不能 `switch` 或 `resume`（`CLI_WORK_MISSING`）。key 遺失、被撤銷或後端重啟後，**要求明確交接**，不要用新的 `bind` 假裝接續。
+已保存的 work 不能再 `bind`（`CLI_WORK_EXISTS`）；沒有 key 的 work 不能 `switch` 或 `resume`（`CLI_WORK_MISSING`）。key 遺失時**要求明確交接**。已保存的 key 失效時，由 `resume` 嘗試重綁原工作區，保留 work 名稱但回 `binding: "recreated"` 標明是新的後端工作身分。
 
 ## 多工作與並行會話（怎麼決定 `--work`）
 

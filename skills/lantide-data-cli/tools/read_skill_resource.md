@@ -1,6 +1,6 @@
 # read_skill_resource
 
-由 `lantide_cli_skill/scripts/generate_tool_reference.py` 依 Lantide Data 0.4.2 的外部 MCP 投影生成（伺服器 `lantide-data` 0.4.2）。請勿手改。[工具索引](index.md)
+由 `lantide_cli_skill/scripts/generate_tool_reference.py` 依 Lantide Data 0.4.3 的外部 MCP 投影生成（伺服器 `lantide-data` 0.4.3）。請勿手改。[工具索引](index.md)
 
 | 欄位 | 值 |
 | --- | --- |
@@ -52,7 +52,7 @@ bash ./lantide.sh call read_skill_resource @request.json
 - 政策可用性：`bound` — Availability: selected workspace required. Data access: artifact content.
 - 搜尋回報的未選區狀態 `restricted_before_selection`：observe/single_workspace、observe/multi_workspace、draft/single_workspace、execute/single_workspace、execute/multi_workspace、admin/single_workspace、admin/multi_workspace
 - 選區後搜尋一律回報 `selected_workspace`；`binding_is_not_approval` 為 `true`，搜尋不會解鎖工具。
-- 未選區限制：Only workspace-portability Skill reads and import_new invocations are supported.
+- 未選區限制：Only workspace-portability Skill reads and import_new invocations are supported, plus issue diagnostics export on All workspaces Admin connections.
 - 沒有已保存的工作也能呼叫：是（CLI `SKILLS`）。
 - 跨工作區快照讀取：不行（`bound_only`）。
 
@@ -99,5 +99,5 @@ Read an indexed resource from a skill already loaded in this MCP session. Before
 ## 即時契約與版本
 
 - `bash ./lantide.sh describe read_skill_resource`：回傳目前連線的目錄項與 capability descriptor（即時 schema、說明、`invocation`、`binding_state`、結果契約）。即時結果優先於本頁。
-- 版本：本頁由 Lantide Data `0.4.2` 的外部 MCP 投影生成（MCP 伺服器 `lantide-data` `0.4.2`）。
+- 版本：本頁由 Lantide Data `0.4.3` 的外部 MCP 投影生成（MCP 伺服器 `lantide-data` `0.4.3`）。
 - 這個 CLI 版本沒有 `version` 命令；App 更新後請重新生成本目錄。

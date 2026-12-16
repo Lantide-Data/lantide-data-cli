@@ -1,6 +1,6 @@
 ---
 name: lantide-data-cli
-description: 用 Bash CLI（lantide.sh）操作本機 Lantide Data 工作區——連線狀態、工作區綁定與接續、資料來源與 schema、探索查詢、SQL 分頁與快取、統計、正式 Plan／核准／證據／Report、HTML、交付、知識與可攜性。當使用者要「在 Lantide 查資料／跑 SQL／建 Plan／出報告／匯出／交接工作」，或需要判斷 Lantide 場景的完成條件時使用。Bash CLI 需要 Lantide Data 0.4.2 以上與本機 Bash。
+description: 用 Bash CLI（lantide.sh）操作本機 Lantide Data 工作區——連線狀態、工作區綁定與接續、資料來源與 schema、探索查詢、SQL 分頁與快取、統計、正式 Plan／核准／證據／Report、HTML、交付、知識與可攜性，以及不需工作區的診斷包匯出。當使用者要「在 Lantide 查資料／跑 SQL／建 Plan／出報告／匯出／交接工作／匯出診斷包」，或需要判斷 Lantide 場景的完成條件時使用。Bash CLI 需要 Lantide Data 0.4.2 以上與本機 Bash。
 ---
 
 # Lantide Data CLI
@@ -26,11 +26,12 @@ description: 用 Bash CLI（lantide.sh）操作本機 Lantide Data 工作區—�
 | `status` | 以已保存身分讀取目前 context；不綁定、不切區 | `--work` `--expect-workspace` |
 | `bind WORKSPACE` | **只給新工作**：綁定並保存 owner key | `--work` `--expect-workspace` |
 | `switch WORKSPACE` | 同一份工作切到另一工作區（沿用 owner key） | `--work` `--expect-workspace` |
-| `resume` | 用已保存的 owner key 接續；處理未完成的切區 | `--work` `--expect-workspace` |
+| `resume` | 接續已保存的工作；舊 key 失效時以同名 work 重綁原工作區 | `--work` `--expect-workspace` |
 | `guide [read] lantide://URI` | 讀 MCP resource（playbook、agent-guide） | 無 |
 | `describe NAME` | 工具的即時契約：目錄項與 capability descriptor | `--work` `--expect-workspace` |
 | `call NAME [JSON\|@FILE\|-]` | 呼叫工具；可省略 `call` 直接寫 `NAME` | 全部旗標 |
 | `NAME` | `call NAME` 的簡寫，參數為 `{}` | 全部旗標 |
+| `call export_issue_diagnostics [JSON]` | 匯出本機診斷 ZIP（等同 Help → Report issue 的套件）；不需工作區，見 §7 | 只接受 `--timeout`、`--args-file` |
 
 旗標：
 
@@ -40,12 +41,15 @@ description: 用 Bash CLI（lantide.sh）操作本機 Lantide Data 工作區—�
 - `--snapshot ID`、`--source-workspace-id ID`：搭配 `--in`，核對來源身分；沒有 `--in` 不能單獨使用。
 - `--timeout MS`：100 到 3600000，預設 120000；適用於工具清單和工具呼叫。
 - `--keep-gui`：使用者要求維持畫面或多個 session 並行時，在 `bind` 或 `switch` 上使用；不影響工作區綁定本身。
+- **`export_issue_diagnostics` 不接受任何工作區旗標**：`--work`、`--expect-workspace`、`--in`、`--snapshot`、`--source-workspace-id` 一律 `CLI_USAGE`。它不讀寫工作狀態、不送 `owner_key`，也不需要 `bind`／`resume`。
 
 參數可以是行內 JSON、`--args-file FILE`、`@檔案` 或 `-`（stdin），且必須是 JSON 物件。**撰寫 Plan、Report 或包含換行、破折號（`-`）與特殊字元的請求時（尤其在 Windows 終端機），優先使用 `--args-file FILE`、`@檔案` 或 `-`（stdin）**，避免行內字串遭終端編碼損毀。`owner_key`、`expected_workspace_id`、`target_workspace_id`、`expected_source` 由 CLI 帶入，不能寫在參數裡；`invoke_read_capability`／`invoke_write_capability` 也不能直接呼叫。
 
 ## 3. 輸出、退出碼與狀態
 
 stdout 只有一行 JSON。成功時直接輸出工具的結構化回執（已遮蔽憑證與 owner key）；錯誤是 `{"status":"error","code":…,"message":…}`。
+
+`status` 回 `OWNER_KEY_INVALID` 並附 `next_action.command: "resume"` 時，直接用回執的 `work` 和 `expected_workspace_id` 執行 `resume --work WORK --expect-workspace WS`。重綁成功回 `binding: "recreated"`：沿用本機名稱與工作區，但後端工作身分是新的。只要求「連上」時，核對工作區後直接回覆；不用再翻 manifest。
 
 | 退出碼 | 意義 | 下一步 |
 | --- | --- | --- |
@@ -63,7 +67,7 @@ stdout 只有一行 JSON。成功時直接輸出工具的結構化回執（已�
 
 | 需求 | 場景 |
 | --- | --- |
-| 設定連線、找能力、定位或切換工作區、接續、跨區快照讀取、排查 | A01–A07 |
+| 設定連線、找能力、定位或切換工作區、接續、跨區快照讀取、排查、診斷包匯出 | A01–A07 |
 | schema、資料夾、資料庫、MCP 來源、遠端刷新、探索、SQL 分頁、快取重算、統計、匯出、埋點資料校驗 | B01–B11 |
 | Plan、核准、正式 SQL、停止與改寫、結案、證據鏈、Report 修訂、批註、HTML、交付 | C01–C10 |
 | 知識、Reference、工作筆記與 Skill、整理、可攜性、審閱與活動 | D01–D06 |
@@ -81,7 +85,7 @@ stdout 只有一行 JSON。成功時直接輸出工具的結構化回執（已�
 
 ## 6. 硬規則
 
-- **不要重新綁定來假裝接續，也不要搶覆蓋別人的 `--work`。** 已保存的工作用原 `--work` 配 `resume`；owner key 遺失或失效就要求明確交接；若是新任務卻撞到已綁定的 `--work`（`CLI_WORK_EXISTS` 或不同工作區），換一個新的 `--work` 名稱再開新工作（不同工作區可並行，同工作區同時僅能有一個 writer）。
+- **不要重新綁定來假裝接續，也不要搶覆蓋別人的 `--work`。** 已保存的工作用原 `--work` 配 `resume`；owner key 遺失時要求明確交接；已保存的 key 失效時由 `resume` 在原區重建，不切區、不改 GUI、不踢人、不重放操作；若是新任務卻撞到已綁定的 `--work`（`CLI_WORK_EXISTS` 或不同工作區），換一個新的 `--work` 名稱再開新工作（不同工作區可並行，同工作區同時僅能有一個 writer）。
 - **不要把 owner key 或 kit 寫進 artifact、筆記、聊天或日誌。**
 - **探索不是 Report 證據。** 沒有 `execution_plan_ref` 的查詢可稽核，但不能當成正式數字。
 - **核准跟著 Plan 版本，不跟著 session。** Plan 內容改變後，舊核准不能沿用。
@@ -89,3 +93,19 @@ stdout 只有一行 JSON。成功時直接輸出工具的結構化回執（已�
 - **Admin 直接執行前先在對話確認意圖**；Execute 連線的 Admin 操作與核准一律回到 GUI。
 - **完成以 Lantide 內的 artifact、Steps、Save History、External MCP Activity 為準**，不是聊天摘要。
 - **即時契約以 `describe` 與伺服器回執為準**；本 Skill 的說明與工具頁是導航，不是授權。
+- **診斷包不是工作區匯出，也不是修復手段。** 匯出診斷包不綁定、不切區、不修復既有工作身分；不開表單、不上傳、不自動分享，截圖只在使用者明確要求時開啟。
+
+## 7. 診斷包匯出（應用層能力）
+
+使用者要「給我診斷包」「像 Help → Report issue 那樣打包」「桌面壞了，幫我導出 log」時，直接呼叫，不要先 `bind`／`resume`，也不要切換工作區或修復既有綁定：
+
+```bash
+bash ./lantide.sh call export_issue_diagnostics '{"include_frontend_errors":true,"include_backend_log":false,"include_screenshot":false}'
+```
+
+- 三個開關都是選填布林值，維持單行 JSON；不傳就用預設值（前端錯誤開、後端 log 關、截圖關）。**截圖只在使用者明確要求時才設 `true`**；後端 log 依使用者的要求再開。
+- 這不是工作區 ZIP 匯出（那是 [D05](scenarios/D05-portability.md)）。它不開對話框、不開表單、不上傳、不自動分享；ZIP 由桌面寫到應用程式目前使用者的私有診斷目錄。
+- 成功（完整或部分）退出碼 `0`，回執是 `{status:"ok", zip_path, completeness:"complete"|"partial", items:{frontend_errors, backend_log, screenshot}}`；每項是 `included`、`skipped`（沒要求）或 `unavailable`（要求了但採不到，附 `reason`）。只回報 `zip_path` 與缺項原因，不貼內容。
+- 截圖只拍 Lantide 內容視窗，且**不受文字遮蔽保護**；分享前請使用者自行檢查。
+- 失敗：`ISSUE_DIAGNOSTICS_BRIDGE_UNAVAILABLE`（桌面沒在跑或沒接手）請使用者啟動 Lantide Data；`ISSUE_DIAGNOSTICS_BUSY` 等另一個匯出結束；`ISSUE_DIAGNOSTICS_WRITE_FAILED` 是寫檔失敗；`ISSUE_DIAGNOSTICS_RESULT_UNKNOWN` 與 `CLI_RESULT_UNKNOWN` 一樣不自動重送，先看本機診斷目錄。`CLI_TOOL_UNAVAILABLE` 代表這個桌面版本沒有這項能力，請使用者更新桌面端。細節見 [A07](scenarios/A07-troubleshooting.md)。
+- 桌面在跑、但 Local CLI 被關閉時，可改用**已經授權**的 All workspaces · Admin 本地 MCP：先 `search_capabilities` 查到 `export_issue_diagnostics`，再以 `invoke_write_capability` 呼叫 `lantide.tool.export_issue_diagnostics`，不帶 `owner_key`、不選工作區。不要代使用者開啟連線或提升權限。

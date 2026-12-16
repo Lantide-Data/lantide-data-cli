@@ -1,6 +1,6 @@
 # search_capabilities
 
-由 `lantide_cli_skill/scripts/generate_tool_reference.py` 依 Lantide Data 0.4.2 的外部 MCP 投影生成（伺服器 `lantide-data` 0.4.2）。請勿手改。[工具索引](index.md)
+由 `lantide_cli_skill/scripts/generate_tool_reference.py` 依 Lantide Data 0.4.3 的外部 MCP 投影生成（伺服器 `lantide-data` 0.4.3）。請勿手改。[工具索引](index.md)
 
 | 欄位 | 值 |
 | --- | --- |
@@ -141,12 +141,12 @@ Search the complete Lantide capability catalog for this connection. Use one conc
 | `binding.available_before_selection` | true | 政策 `availability=unbound`、CLI `DISCOVERY` |
 | `binding.states` | `available_before_selection`、`restricted_before_selection`、`selected_workspace`、`workspace_selection_required` | 搜尋投影 `binding_state` |
 | `binding.is_not_approval` | true | 搜尋投影 `binding_is_not_approval` |
-| `binding.unbound_limit` | Only workspace-portability Skill reads and import_new invocations are supported. | 搜尋投影 `unbound_limit` |
-| `binding.note` | Search is available before workspace selection and never executes a capability. Most results still require select_workspace. A new Workspace import (import_new) can finish while unbound; do not create an empty Workspace first. Only the built-in lantide:workspace-portability skill can be listed or loaded while unbound; other skills require a selected workspace. | `unbound_capability_surface.UNBOUND_SEARCH_BINDING_NOTE` |
+| `binding.unbound_limit` | Only workspace-portability Skill reads and import_new invocations are supported, plus issue diagnostics export on All workspaces Admin connections. | 搜尋投影 `unbound_limit` |
+| `binding.note` | Search is available before workspace selection and never executes a capability. Most results still require select_workspace. Desktop issue diagnostics are available unbound to authorized All workspaces Admin connections. A new Workspace import (import_new) can finish while unbound; do not create an empty Workspace first. Only the built-in lantide:workspace-portability skill can be listed or loaded while unbound; other skills require a selected workspace. | `unbound_capability_surface.UNBOUND_SEARCH_BINDING_NOTE` |
 | `binding.never_executes` | true | 搜尋只回 descriptor，不執行能力 |
 
 ## 即時契約與版本
 
 - `bash ./lantide.sh describe search_capabilities`：回傳目前連線的目錄項與 capability descriptor（即時 schema、說明、`invocation`、`binding_state`、結果契約）。即時結果優先於本頁。
-- 版本：本頁由 Lantide Data `0.4.2` 的外部 MCP 投影生成（MCP 伺服器 `lantide-data` `0.4.2`）。
+- 版本：本頁由 Lantide Data `0.4.3` 的外部 MCP 投影生成（MCP 伺服器 `lantide-data` `0.4.3`）。
 - 這個 CLI 版本沒有 `version` 命令；App 更新後請重新生成本目錄。

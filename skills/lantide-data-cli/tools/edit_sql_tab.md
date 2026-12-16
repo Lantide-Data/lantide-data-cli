@@ -1,6 +1,6 @@
 # edit_sql_tab
 
-由 `lantide_cli_skill/scripts/generate_tool_reference.py` 依 Lantide Data 0.4.2 的外部 MCP 投影生成（伺服器 `lantide-data` 0.4.2）。請勿手改。[工具索引](index.md)
+由 `lantide_cli_skill/scripts/generate_tool_reference.py` 依 Lantide Data 0.4.3 的外部 MCP 投影生成（伺服器 `lantide-data` 0.4.3）。請勿手改。[工具索引](index.md)
 
 | 欄位 | 值 |
 | --- | --- |
@@ -116,5 +116,5 @@ Update a SQL tab's content and/or label. Provide at least one of content or labe
 ## 即時契約與版本
 
 - `bash ./lantide.sh describe edit_sql_tab`：回傳目前連線的目錄項與 capability descriptor（即時 schema、說明、`invocation`、`binding_state`、結果契約）。即時結果優先於本頁。
-- 版本：本頁由 Lantide Data `0.4.2` 的外部 MCP 投影生成（MCP 伺服器 `lantide-data` `0.4.2`）。
+- 版本：本頁由 Lantide Data `0.4.3` 的外部 MCP 投影生成（MCP 伺服器 `lantide-data` `0.4.3`）。
 - 這個 CLI 版本沒有 `version` 命令；App 更新後請重新生成本目錄。

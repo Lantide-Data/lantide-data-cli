@@ -55,7 +55,11 @@ Observe 連線少了寫入與執行類（`add_plan`、`add_report`、`patch_plan
 
 ## 未綁定時
 
-`search_capabilities` 在未綁定時可用，但只會回報 `binding_state`，不會讓工作區工具變成可呼叫。`load_skill` 在未綁定時只允許 `lantide:workspace-portability`；其他 Skill 要先選工作區。唯一能在未綁定時完成的寫入類流程是**新工作區匯入**（`import_new`）。
+`search_capabilities` 在未綁定時可用，但只會回報 `binding_state`，不會讓工作區工具變成可呼叫。`load_skill` 在未綁定時只允許 `lantide:workspace-portability`；其他 Skill 要先選工作區。未綁定時能完成的寫入類流程有兩個：**新工作區匯入**（`import_new`），以及不屬於任何工作區的應用層能力（見下方）。
+
+## 應用層能力
+
+`export_issue_diagnostics` 不屬於任何工作區：它不在精簡目錄裡，只在 **All workspaces · Admin** 連線的 `search_capabilities` 投影中出現（未選區時 `binding_state=available_before_selection`、`invocation=write`），而且只能透過 `invoke_write_capability` 執行。它不需要 `bind`／`resume`，不帶 `owner_key`；CLI 把它列在 `APP_CAPABILITIES`，在讀取工作狀態之前就分流，並拒絕所有工作區旗標。可用性只看連線授權，與用 CLI 或 MCP 呼叫無關。用途與限制見 [A07 診斷包匯出](../scenarios/A07-troubleshooting.md)。
 
 ## 指引資源
 
