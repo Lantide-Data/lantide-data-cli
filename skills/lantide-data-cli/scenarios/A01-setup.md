@@ -19,8 +19,8 @@ CLI 自動讀桌面配好的連線。`status` 不開新工作；定位目標後�
 
 ## 完成
 
-`status` 回成功、`multi_workspace`／`admin`，且 `version_status` 為 `"match"`；新狀態可仍未綁定工作區。
+`status` 回成功且為 `multi_workspace`／`admin` 即已連線；新狀態可仍未綁定工作區。`version_status: "app_outdated"` 不阻擋已支援的命令，只在目前工作所需能力缺失時提示升級。
 
 ## 未完成
 
-`CLI_LOCAL_CONNECTION_MISSING`：開啟同機的 Lantide 0.4.2+。`CLI_LOCAL_CONNECTION_DISABLED`：在桌面開啟 Local CLI。`CLI_LOCAL_CONNECTION_NOT_READY`：等桌面就緒再試。`CLI_LOCAL_CONNECTION_VERSION` 或 `version_status: "app_outdated"`：提示使用者更新本機 Lantide Data 桌面版至與 Skill 一致的版本。`version_status: "skill_outdated"`：從 `https://github.com/Lantide-Data/lantide-data-cli`（`skills/lantide-data-cli/`）拉取最新版覆蓋目前 Skill 目錄（或請使用者透過團隊分發管道同步），完成後重跑 `status` 確認為 `match`。
+`CLI_LOCAL_CONNECTION_MISSING`：開啟同機的 Lantide 0.4.2+。`CLI_LOCAL_CONNECTION_DISABLED`：在桌面開啟 Local CLI。`CLI_LOCAL_CONNECTION_NOT_READY`：等桌面就緒再試。`CLI_LOCAL_CONNECTION_VERSION`：本機連線版本或格式不受支援，請使用支援的桌面版本（至少 0.4.2）。`version_status: "skill_outdated"`：從 `https://github.com/Lantide-Data/lantide-data-cli`（`skills/lantide-data-cli/`）拉取最新版覆蓋目前 Skill 目錄（或請使用者透過團隊分發管道同步），完成後重跑 `status` 確認為 `match`。

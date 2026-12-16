@@ -16,7 +16,8 @@ description: 用 Bash CLI（lantide.sh）操作本機 Lantide Data 工作區—�
 3. **兩端版本一致性檢查**：`status` 會回傳 `app_version`（目前執行的桌面端）、`skill_version`（本 Skill `tools/manifest.json` 的目標版本）與 `version_status`：
    - `match`：兩端版本一致，可直接工作。
    - `skill_outdated`（Skill 比桌面端舊）：直接從公開 Repo `https://github.com/Lantide-Data/lantide-data-cli` 的 `skills/lantide-data-cli/` 子目錄（依 `commits/main` 解析完整 `COMMIT_SHA` 後拉取一般檔案）覆蓋更新目前 Skill 目錄（保留既有快取、勿打包 `node_modules/`；若所在環境由團隊分發且無法連 GitHub，請改由團隊分發管道同步），更新後重讀 `SKILL.md` 並重跑 `bash ./lantide.sh status` 確認為 `match`。
-   - `app_outdated`（桌面端比 Skill 舊，或 `CLI_LOCAL_CONNECTION_VERSION`）：提示使用者將本機 Lantide Data 桌面端更新至 `skill_version`（至少 `0.4.2`）以上；不要降版或修改 Skill 來遷就舊桌面端。
+   - `app_outdated`（桌面端比 Skill 舊）：若 `status` 成功，這只是版本提醒。可繼續使用桌面端已提供的命令；以 `describe` 和即時能力目錄為準。只有目前工作需要的能力不可用時，才提示升級。例如桌面端 `0.4.2` 搭配 Skill `0.4.3` 仍可用既有命令，但不支援 `export_issue_diagnostics`。
+   - `CLI_LOCAL_CONNECTION_VERSION`：本機連線版本或格式不受支援，CLI 無法連線。請使用支援的桌面版本（至少 `0.4.2`）。
 4. `status` 不綁定工作區；用 `bind` 開新工作，用 `resume` 接續。桌面必須與 Shell 在同一台機器。
 
 ## 2. 命令介面
