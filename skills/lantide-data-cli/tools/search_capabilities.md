@@ -1,6 +1,6 @@
 # search_capabilities
 
-由 `lantide_cli_skill/scripts/generate_tool_reference.py` 依 Lantide Data 0.4.3 的外部 MCP 投影生成（伺服器 `lantide-data` 0.4.3）。請勿手改。[工具索引](index.md)
+本頁自動生成，請勿手改。[工具索引](index.md)
 
 | 欄位 | 值 |
 | --- | --- |
@@ -145,8 +145,6 @@ Search the complete Lantide capability catalog for this connection. Use one conc
 | `binding.note` | Search is available before workspace selection and never executes a capability. Most results still require select_workspace. Desktop issue diagnostics are available unbound to authorized All workspaces Admin connections. A new Workspace import (import_new) can finish while unbound; do not create an empty Workspace first. Only the built-in lantide:workspace-portability skill can be listed or loaded while unbound; other skills require a selected workspace. | `unbound_capability_surface.UNBOUND_SEARCH_BINDING_NOTE` |
 | `binding.never_executes` | true | 搜尋只回 descriptor，不執行能力 |
 
-## 即時契約與版本
+## 即時契約
 
-- `bash ./lantide.sh describe search_capabilities`：回傳目前連線的目錄項與 capability descriptor（即時 schema、說明、`invocation`、`binding_state`、結果契約）。即時結果優先於本頁。
-- 版本：本頁由 Lantide Data `0.4.3` 的外部 MCP 投影生成（MCP 伺服器 `lantide-data` `0.4.3`）。
-- 這個 CLI 版本沒有 `version` 命令；App 更新後請重新生成本目錄。
+`bash ./lantide.sh describe search_capabilities`：回傳目前連線的目錄項與 capability descriptor（即時 schema、說明、`invocation`、`binding_state`、結果契約）。即時結果優先於本頁。

@@ -1,6 +1,6 @@
 # invoke_write_capability
 
-由 `lantide_cli_skill/scripts/generate_tool_reference.py` 依 Lantide Data 0.4.3 的外部 MCP 投影生成（伺服器 `lantide-data` 0.4.3）。請勿手改。[工具索引](index.md)
+本頁自動生成，請勿手改。[工具索引](index.md)
 
 | 欄位 | 值 |
 | --- | --- |
@@ -113,8 +113,6 @@ Invoke one searched non-read Lantide capability. This wrapper is conservatively 
 | `binding.cross_workspace` | 拒絕（`CROSS_WORKSPACE_READ_FORBIDDEN`） | `build_capability_invoker_tool` |
 | `cli.direct_call` | 拒絕（`CLI_USAGE`） | CLI `INVOKERS` |
 
-## 即時契約與版本
+## 即時契約
 
-- `bash ./lantide.sh describe invoke_write_capability`：回傳目前連線的目錄項與 capability descriptor（即時 schema、說明、`invocation`、`binding_state`、結果契約）。即時結果優先於本頁。
-- 版本：本頁由 Lantide Data `0.4.3` 的外部 MCP 投影生成（MCP 伺服器 `lantide-data` `0.4.3`）。
-- 這個 CLI 版本沒有 `version` 命令；App 更新後請重新生成本目錄。
+`bash ./lantide.sh describe invoke_write_capability`：回傳目前連線的目錄項與 capability descriptor（即時 schema、說明、`invocation`、`binding_state`、結果契約）。即時結果優先於本頁。
