@@ -3,10 +3,10 @@
   "generator": "lantide_cli_skill/scripts/generate_tool_reference.py",
   "checker": "lantide_cli_skill/scripts/check_tool_reference.py",
   "source": {
-    "app_version": "0.4.4",
+    "app_version": "0.4.5",
     "server": {
       "name": "lantide-data",
-      "version": "0.4.4"
+      "version": "0.4.5"
     },
     "inventory_version": 1,
     "inventory_unknown_policy_tools": []
@@ -548,7 +548,7 @@
     {
       "path": "index.md",
       "bytes": 35202,
-      "sha256": "sha256:2dd9aedb4cf14b2c72d5881f7d9a2351aef116f31bc904882e45e9131a6aada9"
+      "sha256": "sha256:13079e818e0e97f433ea78d706294410e1cb8261d046648766ad199c644c6ed3"
     },
     {
       "path": "insert_html_chunk.md",
