@@ -19,7 +19,7 @@ Access mode 由使用者在 GUI 建立連線時選擇，是這條連線**能做�
 | `executed` | 已由 `add_report` 結案 | 只能修訂它產出的 Report，或另開新一輪 |
 | `deprecated` | 被停止；不是 executed | 不能執行、不能結案；只能當歷史脈絡 |
 
-**核准跟著 Plan 的保存版本，不跟著 session。** 切區、重連、換 client 都不撤銷核准；Plan 內容一改、明確停止或撤回，舊核准就不能沿用（`PLAN_APPROVAL_STALE`、`EXECUTION_PLAN_REF_STALE`、`PLAN_DEPRECATED`）。系統不再核發 session 或 runtime 的 execution grant。
+**核准跟著 Plan 的保存版本，不跟著 session。** 切區、重連、換 client 都不撤銷核准；Plan 內容一改、明確停止或撤回，舊核准就不能沿用（`PLAN_APPROVAL_STALE`、`EXECUTION_PLAN_REF_STALE`、`PLAN_DEPRECATED`）。核准與 GUI 執行只納入符合目前 Plan 摘要的待審 `plan_execute` 請求；核准目前版本或重送新版審查時，同專案同 Plan 的舊版待審請求會標記為 `expired`。系統不再核發 session 或 runtime 的 execution grant。
 
 ## 三種核准路徑
 

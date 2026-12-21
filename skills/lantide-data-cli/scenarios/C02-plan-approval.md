@@ -78,6 +78,7 @@ bash ./lantide.sh call list_gui_reviews --work review
 | Admin，使用者只說「好，繼續」但沒委託 | 先問是否要代為確認，不要自行 claim |
 | Plan 已是 `executing` 或 `executed` | 不需要再核准；`plan_execute` 的 review 會被拒 |
 | `PLAN_APPROVAL_STALE` 或 `PLAN_REVISION_STALE` | Plan 內容變過：重讀 Plan 取新 digest，再重新走核准 |
+| Plan 內容變過，舊版待審 `plan_execute` 請求 | 核准目前版本或重送新版審查會把舊版待審請求標記為 `expired`；不要沿用舊請求，重讀 Plan 取新 digest 後用新的 `idempotency_key` 重送 |
 | `CLAIM_CONFIRMATION_REQUIRED` | 補上 `user_confirmation_summary`；沒有使用者明確委託就不要補 |
 | `CLAIM_PLAN_TARGET_REQUIRED` | 補 `project_id` 與 `plan_file`（或 `file_name`） |
 | `REVIEW_PLAN_TARGET_REQUIRED` 或 `REVIEW_PLAN_TARGET_INVALID` | 檢查 `target` 形狀與 Plan 狀態 |

@@ -1,6 +1,6 @@
 # Lantide Data CLI 工具參考
 
-由 `lantide_cli_skill/scripts/generate_tool_reference.py` 依 Lantide Data 0.4.5 的外部 MCP 投影生成（MCP 伺服器 `lantide-data` 0.4.5）。請勿手改。
+由 `lantide_cli_skill/scripts/generate_tool_reference.py` 依 Lantide Data 0.4.6 的外部 MCP 投影生成（MCP 伺服器 `lantide-data` 0.4.6）。請勿手改。
 
 - 工具頁 166 頁：核心 21、長尾 137、綁定／探索 5、meta 3。
 - Context-gated（只有帶 session context 才投影）77 頁；附結果契約 18 頁；可跨工作區快照讀取 13 頁。

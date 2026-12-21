@@ -29,7 +29,7 @@
    bash ./lantide.sh call list_workspace_projects '{"workspace_id":"finance"}'
    ```
 
-   - `list_available_workspaces` 回 `workspaces[]`，每筆有 `workspace_id`、`workspace_name`、`status`、`project_count`、`data_source_count`、`sql_tab_count`。
+   - `list_available_workspaces` 回 `workspaces[]`，每筆有 `workspace_id`、`workspace_name`、`status`（`ready` 或 `archived`；已封存另附 `archived: true`）、`project_count`、`data_source_count`、`sql_tab_count`。
    - `get_workspace_overview` 回 `workspace`（同一組欄位）、`caller_binding`、`workspace_selection_required`；找不到回 `WORKSPACE_NOT_FOUND`。
    - `list_workspace_projects` 回 `projects[]`（`project_id`、`name`、`status`、`updated_at`）。
 
@@ -64,6 +64,7 @@
 | --- | --- |
 | `WORKSPACE_OCCUPIED`，回 `evictable_sessions` | 向使用者說明是哪個 session（`display_name`、`owner_kind`）佔用；取得同意後，請使用者到 **Agent Integration** 處理（**Disconnect session**／**Resolve conflict**，或 Header 的 link-off）。CLI 不接受 `evict_session_ids`，系統不會靜默搶占 |
 | `WORKSPACE_SWITCH_IN_FLIGHT` | 有切換或查詢進行中；等它完成再試同一個命令 |
+| `WORKSPACE_ARCHIVED` | 目標工作區已封存：先請使用者在 Lantide 取消封存（工作區標題右鍵 → **Manage Archived Workspaces…**）再選取；不要重複 `select_workspace` 或建新工作區替代 |
 | `CLI_WORK_EXISTS` | 這個 work 已綁定：確認是否就是本次要接續的工作——是就用 `resume`（同一工作換區才用 `switch`）；若屬於別的並行任務，換一個新的 `--work` 名稱再開新工作 |
 | `CLI_WORK_MISSING` | 沒有已保存的 key：新工作用 `bind`；要接續舊工作則要求明確交接（[A05](A05-resume-work.md)） |
 | `WORKSPACE_BINDING_MISMATCH`（退出碼 3） | `status` 看後端實際綁定；不要用 `bind` 繞過 |

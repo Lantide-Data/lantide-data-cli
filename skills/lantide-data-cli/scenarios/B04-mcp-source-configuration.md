@@ -70,7 +70,7 @@ bash ./lantide.sh call mcp_promote_source_to_global '{"alias":"warehouse"}' --wo
 | 新來源 vs 既有來源 | `mcp_upsert_source` 的 `mode`；草稿測試時新來源不帶 `alias` |
 | 只想換密文 | `authorization`／`headers` 用 `replace`；其他欄位 `preserve` |
 | 要清掉密文 | `clear` |
-| 下載型回應 | 來源設定另有 `download_hosts`、`download_private_cidrs`；拉表流程見 [B05](B05-remote-refresh.md) |
+| 下載型回應 | 來源設定另有 `download_hosts`；HTTPS 與來源 host 白名單通過後，常規私網單播位址預設放行（回環／link-local／多播／保留位址仍阻擋）。`MCP_DOWNLOAD_ALLOWED_PRIVATE_CIDRS` 已不再讀取，舊 `download_private_cidrs` 設定可保留但不再是放行條件；拉表流程見 [B05](B05-remote-refresh.md) |
 | 使用者拖入來源 token | 拖入本身不是探索或重連的請求；不要只因為拖入就 `mcp_connect_source`（[A04](A04-dropped-object.md)） |
 | 需要 `configuration_confirmation` | 工具回要求時，帶 `{"confirmed":true,"config_digest":"<digest>"}`；digest 以回執為準 |
 | 退出碼 `4` | 這條連線沒有這個能力；確認 access mode |
