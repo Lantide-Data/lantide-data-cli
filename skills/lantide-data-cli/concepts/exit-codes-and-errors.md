@@ -24,7 +24,7 @@ CLI 把每一個結果印成一行 JSON。錯誤的形狀是 `{"status":"error",
 | `CLI_LOCAL_CONNECTION_*` | 本機桌面未就緒、停用或版本不符 | 確認 Lantide 0.4.2+ 與 Local CLI 開關 |
 | `CLI_PRIVATE_STATE_REQUIRED` | 狀態目錄或檔案不是私有的 | 修正權限或換 `LANTIDE_CLI_HOME` |
 | `CLI_WORK_MISSING`／`CLI_WORK_EXISTS` | 沒有已保存的 work；這個 work 已綁定 | `resume`／`switch`；新工作才 `bind`，或換 `--work` |
-| `CLI_WORK_BUSY` | 鎖被持有 | 確認鎖目錄 `pid` 的程序已停止再處理 |
+| `CLI_WORK_BUSY` | 另一個程序正持有工作鎖 | 等該操作完成，用同一 `--work` 和 `--expect-workspace` 執行 `status`；不要重新 `bind` 或清除仍在使用的鎖 |
 | `CLI_WORK_BINDING_UNCERTAIN` | 有未完成的綁定或切區 | 先 `status`；首次綁定用**完全相同**的命令重試才會沿用原 idempotency key |
 | `CLI_WORK_SWITCH_UNCERTAIN` | 切區未完成，舊工作區仍是選中狀態 | 等進行中的切換結束，再明確重試同一個 `switch` |
 | `WORKSPACE_BINDING_MISMATCH` | 已保存或 `--expect-workspace` 的工作區與後端不符 | `status` 看實際綁定；不要直接 `bind` |

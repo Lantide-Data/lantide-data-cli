@@ -2,7 +2,7 @@
 
 An official Agent Skill that lets external coding agents (Claude Code, Codex, Cursor, etc.) operate your local **Lantide Data** workspace directly through `bash ./lantide.sh …`.
 
-Current synced release: `v0.4.6` (requires Lantide Data **0.4.2+**).
+Current synced release: `v0.4.7` (requires Lantide Data **0.4.2+**).
 
 ---
 

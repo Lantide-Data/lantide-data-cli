@@ -47,10 +47,12 @@ CLI 每次工作呼叫都自動帶 `owner_key` 與 `expected_workspace_id`，所
 
 ## 多工作與並行會話（怎麼決定 `--work`）
 
-- **新工作或多個外部 session 並行**：為每個獨立任務指定專屬 `--work <任務或工作區短名>`（例如 `--work sales-q4`），不要共用 `default` 或照抄範例裡的 `review`；需要不干擾桌面當前畫面時，在 `bind`／`switch` 加 `--keep-gui`。
-- **接續或交接既有工作**：必須沿用原本的 `--work` 並先執行 `resume`，不要另起新名稱假裝接續。
-- **遇到 `--work` 已被佔用（`CLI_WORK_EXISTS` 或 `status` 顯示已綁到其他工作區）**：先確認是否為同一份工作；如果不是同一份工作，**絕對不要用 `switch` 搶蓋別人的 work**，直接換一個新的 `--work` 名稱去 `status`／`bind`。
-- **並行寫入限制**：不同 `--work` 綁到**不同工作區**時可安全並行，各自持有獨立 `owner_key`；但**同一個工作區同一時間只允許一個 writer**（第二個會回 `WORKSPACE_OCCUPIED`），若只需查另一個工作區的資料請用 `--in`（[A06](../scenarios/A06-cross-workspace-snapshot-read.md)）。
+- **獨立工作**：指定專屬 `--work <任務或工作區短名>`（例如 `--work sales-q4`），不要共用 `default` 或照抄範例裡的 `review`；需要不干擾桌面當前畫面時，在 `bind`／`switch` 加 `--keep-gui`。
+- **接續或交接既有工作**：沿用原本的 `--work` 並先執行 `resume`，不要另起新名稱假裝接續。
+- **窄例外：同一工作區分跑不同 Plan**。只有明確分工後，才在同一台機器、同一 Local CLI profile 和私有狀態目錄下共用已綁定的 `--work`。各 session 先用 `status --work WORK --expect-workspace WS` 確認綁定；並行期間不 `bind`、不 `switch`。正常的 `resume` 只讀核對，不拿鎖；只有在需要處理失效 key 或未完成的綁定操作時，才會與其他綁定操作互斥。若收到 `CLI_WORK_BUSY`，等操作結束再用 `status` 核對；需要恢復時只由一個 session 處理。
+  - 共用的是同一個 writer owner，**不是多個獨立 writer**，綁定鎖不會替一般操作排隊。每份 Plan 指派一個寫入 session；各自使用明確的 `execution_plan_ref`、`result_id`、快取名稱和操作鍵。不並行修改同一份檔案或工作區設定。
+- **遇到 `CLI_WORK_EXISTS` 或 `status` 顯示已綁到其他工作區**：確認是否為同一份工作；若不是，不要用 `switch` 搶蓋別人的 work，另取名稱再檢查目標工作區是否可綁。
+- **不同 owner 的寫入限制**：不同 `--work` 綁到**不同工作區**時可並行；同一工作區同一時間只允許一個 writer owner，第二個獨立 owner 會收到 `WORKSPACE_OCCUPIED`。只需查另一個工作區的資料時，用 `--in`（[A06](../scenarios/A06-cross-workspace-snapshot-read.md)）。
 
 ## 三件事互不推論
 

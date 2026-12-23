@@ -22,7 +22,7 @@
 | Aliases | plan workspace import, update existing workspace, downgrade workspace, apply fork to parent |
 | 對應 Skill | lantide:workspace-portability |
 | 僅可直接呼叫 | 否 |
-| Descriptor digest | `sha256:29b2e90a0066b5b5a52c7319903adc397a9bcf0cc4fbc2e03b5ea6519e610a5c` |
+| Descriptor digest | `sha256:f06494ae2d6eb1094334f0dbdc1d2f9b0eaab3814ca7a8c5cbfc945b55501dde` |
 
 ## 用法
 
@@ -89,6 +89,13 @@ bash ./lantide.sh call plan_workspace_import @request.json
         "fork"
       ]
     },
+    "mcp_source_mode": {
+      "type": "string",
+      "enum": [
+        "match_global",
+        "keep"
+      ]
+    },
     "execution_plan_ref": {
       "type": "object",
       "description": "Optional formal evidence context. Include project_id, file_name, and plan_revision_digest only when this query belongs to an executing plan. When supplied, purpose is required. Omit both for exploration.",
@@ -126,7 +133,7 @@ bash ./lantide.sh call plan_workspace_import @request.json
 }
 ```
 
-暴露 schema digest `sha256:dab581087e8ae1804cf6358a27a5d7ed42ef7fc1e45777693bd547bc5379738d`；請求 schema digest `sha256:dab581087e8ae1804cf6358a27a5d7ed42ef7fc1e45777693bd547bc5379738d`。搜尋能力的 `inputSchema` 不含 CLI 代管欄位。
+暴露 schema digest `sha256:1c5fe958bd11d3a0d036b6d1a1e9759516857e704a614b776e6e4a54ff25cc6b`；請求 schema digest `sha256:1c5fe958bd11d3a0d036b6d1a1e9759516857e704a614b776e6e4a54ff25cc6b`。搜尋能力的 `inputSchema` 不含 CLI 代管欄位。
 
 ## 說明
 

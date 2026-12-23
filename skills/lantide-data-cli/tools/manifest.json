@@ -3,10 +3,10 @@
   "generator": "lantide_cli_skill/scripts/generate_tool_reference.py",
   "checker": "lantide_cli_skill/scripts/check_tool_reference.py",
   "source": {
-    "app_version": "0.4.6",
+    "app_version": "0.4.7",
     "server": {
       "name": "lantide-data",
-      "version": "0.4.6"
+      "version": "0.4.7"
     },
     "inventory_version": 1,
     "inventory_unknown_policy_tools": []
@@ -548,7 +548,7 @@
     {
       "path": "index.md",
       "bytes": 35202,
-      "sha256": "sha256:ad4bca398f669bbc3464cdce982201637cb2b5b0b8022fc21aebc3107434164e"
+      "sha256": "sha256:5c21c29fe697950a9a879f2e1234a8a377e8d0c44ed659500d441e446c93780d"
     },
     {
       "path": "insert_html_chunk.md",
@@ -757,8 +757,8 @@
     },
     {
       "path": "plan_workspace_import.md",
-      "bytes": 6479,
-      "sha256": "sha256:04643fb0bd76a8b921ac4fb4f0b54228caa65e3dd4cf026712f75414b435519b"
+      "bytes": 6598,
+      "sha256": "sha256:7878cbc65b89507125d33a26bebc908cdac17d6a9f26569894316a837da00135"
     },
     {
       "path": "prepare_external_ref.md",
@@ -9242,7 +9242,7 @@
     {
       "name": "plan_workspace_import",
       "file": "plan_workspace_import.md",
-      "sha256": "sha256:04643fb0bd76a8b921ac4fb4f0b54228caa65e3dd4cf026712f75414b435519b",
+      "sha256": "sha256:7878cbc65b89507125d33a26bebc908cdac17d6a9f26569894316a837da00135",
       "category": "long-tail",
       "app_capability": false,
       "domain": "plan",
@@ -9250,7 +9250,7 @@
       "risk": "high",
       "direct_only": false,
       "descriptor_digests": [
-        "sha256:29b2e90a0066b5b5a52c7319903adc397a9bcf0cc4fbc2e03b5ea6519e610a5c"
+        "sha256:f06494ae2d6eb1094334f0dbdc1d2f9b0eaab3814ca7a8c5cbfc945b55501dde"
       ],
       "context_gated": "yes",
       "result_contract": false,
@@ -9312,7 +9312,7 @@
         }
       },
       "request_schema_digests": [
-        "sha256:dab581087e8ae1804cf6358a27a5d7ed42ef7fc1e45777693bd547bc5379738d"
+        "sha256:1c5fe958bd11d3a0d036b6d1a1e9759516857e704a614b776e6e4a54ff25cc6b"
       ]
     },
     {

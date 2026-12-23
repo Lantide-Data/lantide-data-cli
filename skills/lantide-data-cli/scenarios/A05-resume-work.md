@@ -25,7 +25,7 @@
    bash ./lantide.sh resume --work review --expect-workspace sales
    ```
 
-   `resume` 用已保存的 key 讀 context；`workspace_id` 必須與 `--expect-workspace` 相符。
+   `resume` 用已保存的 key 讀 context；`workspace_id` 必須與 `--expect-workspace` 相符。既有綁定有效且沒有未完成的轉移時，只讀確認，不拿工作鎖；需要恢復失效綁定或收尾時才拿鎖。
 
 3. 讀工作區 manifest：
 
@@ -72,7 +72,7 @@
 | 有未完成的切區（`local_transition.kind: "switch"`） | `resume` 會核對並收尾。若後端仍停在舊工作區，會回 `CLI_WORK_SWITCH_UNCERTAIN`：等進行中的切換結束，再重試**同一個** `switch` |
 | 有未完成的綁定時呼叫工作工具 | `CLI_WORK_BINDING_UNCERTAIN`：先處理完那次綁定；探索讀取不受影響 |
 | `CLI_RESULT_UNKNOWN` | 請求已送出但沒有可驗證的回執：先 `status` 或查對應 operation，不重送 |
-| `CLI_WORK_BUSY` | 鎖被持有；確認鎖目錄 `pid` 的程序已停止再處理 |
+| `resume` 回 `CLI_WORK_BUSY` | 另一程序正持有工作鎖。等該操作完成，再用回執 `next_action` 的 work 和預期工作區執行 `status`；不要重綁或清除活動中的鎖 |
 | manifest 回 `CURSOR_RESET_REQUIRED` | 從 manifest 重新開始讀 |
 | `coverage` 為 `baseline_only` 或有 `coverage_gap` | 揭露缺少的歷史，改以目前正文為準 |
 | manifest 標示 `drift` | 重讀現況，不要把歷史語意當成現在的事實 |

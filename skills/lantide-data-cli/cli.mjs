@@ -264,6 +264,22 @@ async function main(argv) {
       expected(actual,opts['expect-workspace']);
       return contextView(data,work,pending);
     }
+    // A clean resume just confirms an existing binding. Do not contend with other readers.
+    if(work?.key&&!pending) {
+      let data;
+      try { data=await checkBound(work,catalog); }
+      catch(err) { if(!staleOwner(err)||!recoverable(work,pending)) throw err; }
+      if(data) {
+        // A concurrent switch/recovery may have started or finished during the check.
+        const transition=readState(transitionFile), saved=readState(workFile);
+        if(!transition&&saved?.key===work.key&&saved.workspace===work.workspace) {
+          const actual=data?.context_identity?.bound_workspace;
+          expected(actual,work.workspace); expected(actual,opts['expect-workspace']);
+          return contextView(data,work);
+        }
+      }
+    }
+    const statusWorkspace=opts['expect-workspace']??work?.workspace;
     return locked(`mutation.${profile}.${workName}`,async()=>{
       const saved=readState(workFile), current=readState(transitionFile);
       if(!saved?.key) fail('CLI_WORK_MISSING',current?'Initial binding result is unknown; only the exact original command can recover it.':'No saved owner for this work. Do not bind to resume an old work.');
@@ -307,6 +323,9 @@ async function main(argv) {
         }
       }
       return contextView(data,saved,current?.kind==='switch'?undefined:current);
+    },{
+      busyMessage:'Another work operation is in progress. Wait for it to finish, then run status with the same --work and --expect-workspace. Do not bind again or remove an active lock.',
+      busyFields:{next_action:{command:'status',work:workName,...(statusWorkspace?{expected_workspace_id:statusWorkspace}:{})}},
     });
   }
   if(cmd==='describe') {

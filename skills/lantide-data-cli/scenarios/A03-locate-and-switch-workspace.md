@@ -12,8 +12,9 @@
 ## 流程
 
 1. 先決定這次要用的 `--work` 名稱，再看目前狀態：
-   - **新開工作／與其他 session 並行**：自訂專屬 `--work`（如 `--work sales-q4`），不要共用 `default` 或照抄範例的 `review`；不想切換桌面視窗可加上 `--keep-gui`。
+   - **獨立工作**：自訂專屬 `--work`（如 `--work sales-q4`），不要共用 `default` 或照抄範例的 `review`；不想切換桌面視窗可加上 `--keep-gui`。
    - **接續舊工作**：沿用原 `--work` 名稱。
+   - **已協調在同一工作區分跑不同 Plan**：依[並行規則](../concepts/identity-and-state.md#多工作與並行會話怎麼決定---work)共用已綁定的 `--work`。確認綁定有效後直接執行分配的 Plan，不走下方新綁定或切換流程。
 
    ```bash
    bash ./lantide.sh status --work <work_name>

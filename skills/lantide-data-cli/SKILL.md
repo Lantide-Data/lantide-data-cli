@@ -36,7 +36,7 @@ description: 用 Bash CLI（lantide.sh）操作本機 Lantide Data 工作區—�
 
 旗標：
 
-- `--work NAME`：本機工作名稱，預設 `default`。名稱只接受英數、`_`、`-`（最多 64 字元，會轉小寫）。**新開工作或與其他 session 並行時，務必依任務／工作區自訂獨立的 `--work`（如 `--work sales-q4`），不要共用 `default` 或照抄範例的 `review`；只有接續同一份工作時才沿用原 `--work`。**
+- `--work NAME`：本機工作名稱，預設 `default`。名稱只接受英數、`_`、`-`（最多 64 字元，會轉小寫）。**獨立工作預設各用自訂的 `--work`（如 `--work sales-q4`），不要共用 `default` 或照抄範例的 `review`。** 接續同一份工作沿用原名稱；明確協調在同一工作區分跑不同 Plan 時，才依[並行規則](concepts/identity-and-state.md#多工作與並行會話怎麼決定---work)共用已綁定的 `--work`。
 - `--expect-workspace WS`：核對**目前**工作身分，不是目標。與後端回報的已綁定工作區不同就以 `WORKSPACE_BINDING_MISMATCH` 失敗。
 - `--in TARGET`：對另一個工作區做單次快照讀取，不切區、不改寫入端。
 - `--snapshot ID`、`--source-workspace-id ID`：搭配 `--in`，核對來源身分；沒有 `--in` 不能單獨使用。
@@ -50,7 +50,7 @@ description: 用 Bash CLI（lantide.sh）操作本機 Lantide Data 工作區—�
 
 stdout 只有一行 JSON。成功時直接輸出工具的結構化回執（已遮蔽憑證與 owner key）；錯誤是 `{"status":"error","code":…,"message":…}`。
 
-`status` 回 `OWNER_KEY_INVALID` 並附 `next_action.command: "resume"` 時，直接用回執的 `work` 和 `expected_workspace_id` 執行 `resume --work WORK --expect-workspace WS`。重綁成功回 `binding: "recreated"`：沿用本機名稱與工作區，但後端工作身分是新的。只要求「連上」時，核對工作區後直接回覆；不用再翻 manifest。
+`status` 回 `OWNER_KEY_INVALID` 並附 `next_action.command: "resume"` 時，用回執的 `work` 和 `expected_workspace_id` 執行 `resume --work WORK --expect-workspace WS`。共用 work 時只由一個 session 恢復，其他 session 等待並用 `status` 核對。重綁成功回 `binding: "recreated"`：沿用本機名稱與工作區，但後端工作身分是新的。只要求「連上」時，核對工作區後直接回覆；不用再翻 manifest。
 
 | 退出碼 | 意義 | 下一步 |
 | --- | --- | --- |

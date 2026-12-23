@@ -45,7 +45,9 @@ export function readState(name) {
   let stat;
   try { stat=fs.lstatSync(target); } catch(e) { if(e.code==='ENOENT') return null; throw e; }
   if (!stat.isFile()||stat.isSymbolicLink()||(!win&&(stat.uid!==process.getuid()||(stat.mode&0o077)))) fail('CLI_PRIVATE_STATE_REQUIRED','A state file is not private.');
-  return object(json(fs.readFileSync(target,'utf8')));
+  // A process can finish a binding transition and remove its intent after lstat.
+  try { return object(json(fs.readFileSync(target,'utf8'))); }
+  catch(e) { if(e.code==='ENOENT') return null; throw e; }
 }
 export function writeState(name,value) {
   const temp=path.join(home,`.${randomUUID()}.tmp`);
@@ -56,9 +58,9 @@ export function writeState(name,value) {
   } finally { fs.rmSync(temp,{force:true}); }
 }
 export function removeState(name) { fs.rmSync(path.join(home,name),{force:true}); }
-export async function locked(name,fn) {
+export async function locked(name,fn,{busyMessage='A work operation holds the lock. Do not clear it until its process is verified stopped.',busyFields}={}) {
   const target=path.join(home,`${name}.lock`);
-  try { fs.mkdirSync(target,{mode:0o700}); } catch(e) { if(e.code==='EEXIST') fail('CLI_WORK_BUSY','A work operation holds the lock. Do not clear it until its process is verified stopped.'); throw e; }
+  try { fs.mkdirSync(target,{mode:0o700}); } catch(e) { if(e.code==='EEXIST') fail('CLI_WORK_BUSY',busyMessage,busyFields); throw e; }
   try { fs.writeFileSync(path.join(target,'pid'),`${process.pid}\n`,{mode:0o600}); return await fn(); }
   finally { fs.rmSync(target,{recursive:true,force:true}); }
 }
